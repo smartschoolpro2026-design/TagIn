@@ -48,6 +48,8 @@ export default function App() {
   const [newPassword, setNewPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [isOnline, setIsOnline] = useState(() => navigator.onLine);
+  const [accountReload, setAccountReload] = useState(0);
   const [showSignIn, setShowSignIn] = useState(false);
   const [isQrEntry, setIsQrEntry] = useState(() => window.location.pathname === '/scan');
   const [roleMode, setRoleMode] = useState<'choose'|'staff'|'parent'|''>('');
@@ -88,8 +90,20 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const updateConnection = () => setIsOnline(navigator.onLine);
+    window.addEventListener('online', updateConnection);
+    window.addEventListener('offline', updateConnection);
+    return () => { window.removeEventListener('online', updateConnection); window.removeEventListener('offline', updateConnection); };
+  }, []);
+
+  useEffect(() => {
     if (!client || !session) {
       setProfile(null); setMemberships([]); setGuardianSchoolIds([]); setLoading(false); return;
+    }
+    if (!isOnline) {
+      setLoading(false);
+      setError('You are offline. Your secure account permissions could not be checked. Reconnect to the internet and retry.');
+      return;
     }
     const supabaseClient = client;
     let alive = true;
@@ -101,8 +115,11 @@ export default function App() {
         supabaseClient.from('guardians').select('school_id').eq('user_id', session.user.id),
       ]);
       if (!alive) return;
-      if (profileResult.error || membershipsResult.error) {
-        setError('We could not load your account permissions. Please try again or contact your school administrator.');
+      if (profileResult.error || membershipsResult.error || guardianResult.error) {
+        const networkFailure = !navigator.onLine || [profileResult.error, membershipsResult.error, guardianResult.error].some(e => e && /fetch|network|timeout|offline|failed to connect/i.test(e.message));
+        setError(networkFailure
+          ? 'TagIn cannot reach the server right now. Your account has not been marked inactive. Reconnect and retry to load your permissions.'
+          : 'We could not load your account permissions. Please retry or contact your school administrator.');
       } else if (!profileResult.data || !profileResult.data.is_active) {
         setError('This account is not active or has not been fully set up. Please contact your school administrator.');
       } else {
@@ -120,7 +137,7 @@ export default function App() {
     };
     void loadAccount();
     return () => { alive = false; };
-  }, [session]);
+  }, [session, isOnline, accountReload]);
 
   useEffect(() => { if (!session) { sessionStorage.removeItem('tagin:last-view'); return; } const view=showSchoolManagement?'school-management':activeWorkspace||'dashboard'; sessionStorage.setItem('tagin:last-view',view); }, [session,showSchoolManagement,activeWorkspace]);
 
@@ -373,7 +390,7 @@ export default function App() {
   if (profile?.must_change_password) {
     return <main className="auth-shell"><Brand /><section className="auth-card"><div className="auth-icon"><ShieldCheck size={25} /></div><p className="eyebrow">SECURITY CHECK</p><h1>Create your new password.</h1><p className="muted">For your protection, change the temporary password before continuing.</p><form className="auth-form" onSubmit={changePassword}><label htmlFor="new-password">New password</label><input id="new-password" type="password" autoComplete="new-password" minLength={12} placeholder="At least 12 characters" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} required />{error && <p className="form-error" role="alert">{error}</p>}<button className="primary-button" type="submit" disabled={busy}>{busy ? 'Updating…' : 'Update password'} <ArrowRight size={17} /></button></form></section></main>;
   }
-  if (!profile) return <main className="auth-shell"><Brand /><section className="auth-card"><h1>Account setup incomplete.</h1><p className="muted">{error || 'Please contact your school administrator.'}</p><button className="secondary-button" onClick={signOut}>Sign out</button></section></main>;
+  if (!profile) return <main className="auth-shell"><Brand /><section className="auth-card"><div className="auth-icon"><ShieldCheck size={25}/></div><p className="eyebrow">{!isOnline ? 'CONNECTION LOST' : 'ACCOUNT ACCESS'}</p><h1>{!isOnline ? 'You’re offline.' : error.toLowerCase().includes('cannot reach the server') ? 'Connection problem.' : 'Account setup incomplete.'}</h1><p className="muted">{error || 'Please contact your school administrator.'}</p>{(!isOnline || error.toLowerCase().includes('cannot reach the server')) && <button className="primary-button" type="button" onClick={() => { setIsOnline(navigator.onLine); setAccountReload(value => value + 1); }} disabled={!isOnline}>Retry account connection <ArrowRight size={17}/></button>}<button className="secondary-button" onClick={signOut}>Sign out</button></section></main>;
 
   const isPlatformAdmin = profile.platform_role === 'super_admin';
   const isSchoolAdmin = selectedMembership?.role === 'school_admin';
