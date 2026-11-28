@@ -572,3 +572,15 @@
  .workspace-card p{font-size:11.5px}
  .transport-panel{padding:14px}
 }
+
+
+/* Prominent scan action for staff who are authorised to record attendance. */
+.dashboard-scan-cta{margin:18px 0 8px}
+.dashboard-scan-button{display:flex;align-items:center;gap:15px;width:100%;min-height:92px;padding:18px 20px;border:0;border-radius:16px;background:linear-gradient(110deg,#176b4b,#245f46);color:#fff;text-align:left;box-shadow:0 8px 22px #176b4b20;cursor:pointer}
+.dashboard-scan-button:focus-visible{outline:3px solid #8ac9a5;outline-offset:3px}
+.dashboard-scan-icon{display:grid;place-items:center;width:52px;height:52px;flex:0 0 52px;border:1px solid #ffffff45;border-radius:13px;background:#ffffff19;color:#fff}
+.dashboard-scan-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}
+.dashboard-scan-copy strong{font-size:19px;font-weight:850;letter-spacing:.045em}
+.dashboard-scan-copy small{max-width:520px;color:#e1f1e7;font-size:12px;line-height:1.45}
+.dashboard-scan-arrow{flex:0 0 auto;color:#e1f1e7}
+@media(max-width:520px){.dashboard-scan-cta{margin:14px 0 6px}.dashboard-scan-button{min-height:88px;padding:15px 14px;gap:12px;border-radius:14px}.dashboard-scan-icon{width:46px;height:46px;flex-basis:46px}.dashboard-scan-copy strong{font-size:17px}.dashboard-scan-copy small{font-size:11px}.dashboard-scan-arrow{width:18px}}
