@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { ArrowRight, Eye, EyeOff, GraduationCap, LockKeyhole, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff, LockKeyhole, ShieldCheck } from 'lucide-react';
 import type { SupabaseClient, Session } from '@supabase/supabase-js';
 
 type SchoolPortal = { id: string; name: string; slug: string; status: 'active' | 'suspended' };
