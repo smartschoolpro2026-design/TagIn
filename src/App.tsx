@@ -53,7 +53,7 @@ export default function App() {
   const [accountReload, setAccountReload] = useState(0);
   const [showSignIn, setShowSignIn] = useState(false);
   const [isQrEntry, setIsQrEntry] = useState(() => window.location.pathname === '/scan');
-  const [schoolPortalSlug] = useState(() => window.location.pathname.match(/^\\/s\\/([a-z0-9-]+)\\/?$/)?.[1] ?? '');
+  const [schoolPortalSlug] = useState(() => { const parts = window.location.pathname.split('/').filter(Boolean); return parts[0] === 's' && /^[a-z0-9-]+$/.test(parts[1] ?? '') ? parts[1] : ''; });
   const [roleMode, setRoleMode] = useState<'choose'|'staff'|'parent'|''>('');
   const [error, setError] = useState('');
   const [showSchoolManagement, setShowSchoolManagement] = useState(() => sessionStorage.getItem('tagin:last-view') === 'school-management');
