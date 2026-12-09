@@ -26,7 +26,7 @@ type Profile = {
   is_active: boolean;
   must_change_password: boolean;
 };
-type School = { id: string; name: string; slug: string; address: string | null; status: 'active' | 'suspended'; created_at: string };
+type School = { id: string; name: string; slug: string; address: string | null; logo_url: string | null; status: 'active' | 'suspended'; created_at: string };
 type Membership = {
   id: string;
   school_id: string;
@@ -205,7 +205,7 @@ export default function App() {
     if (!client || profile?.platform_role !== 'super_admin' || !showSchoolManagement) return;
     let alive = true;
     const loadSchools = async () => {
-      const { data, error: loadError } = await client.from('schools').select('id,name,slug,address,status,created_at').order('created_at', { ascending: false });
+      const { data, error: loadError } = await client.from('schools').select('id,name,slug,address,logo_url,status,created_at').order('created_at', { ascending: false });
       if (!alive) return;
       if (loadError) setError('Could not load schools. Please try again.');
       else setSchools((data ?? []) as School[]);
@@ -317,7 +317,7 @@ export default function App() {
       return;
     }
     setBusy(true); setError('');
-    const { data, error: insertError } = await client.from('schools').insert({ name, slug, address: schoolAddressInput.trim() || null }).select('id,name,slug,address,status,created_at').single();
+    const { data, error: insertError } = await client.from('schools').insert({ name, slug, address: schoolAddressInput.trim() || null }).select('id,name,slug,address,logo_url,status,created_at').single();
     if (insertError) setError(insertError.code === '23505' ? 'That school URL slug is already in use. Choose another.' : 'Could not create the school. Please check the details and try again.');
     else if (data) {
       setSchools((current) => [data as School, ...current]);
@@ -355,9 +355,25 @@ export default function App() {
     } else {
       setDemoCredentials(data);
       setSchools(current => current.some(item => item.id === data.school.id) ? current : [{
-        id: data.school.id, name: data.school.name, slug: data.school.slug, address: 'Demo address · Ikeja, Lagos, Nigeria', status: 'active', created_at: new Date().toISOString()
+        id: data.school.id, name: data.school.name, slug: data.school.slug, address: 'Demo address · Ikeja, Lagos, Nigeria', logo_url: null, status: 'active', created_at: new Date().toISOString()
       }, ...current]);
     }
+    setBusy(false);
+  }
+
+  async function uploadSchoolLogo(school: School, file: File | undefined) {
+    if (!client || profile?.platform_role !== 'super_admin' || !file) return;
+    const allowed = ['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml'];
+    if (!allowed.includes(file.type) || file.size > 2 * 1024 * 1024) { setError('Choose a PNG, JPG, WebP or SVG logo no larger than 2 MB.'); return; }
+    setBusy(true); setError('');
+    const safeName = file.name.toLowerCase().replace(/[^a-z0-9.-]+/g, '-').slice(-80) || 'school-logo';
+    const path = school.id + '/' + Date.now() + '-' + safeName;
+    const { error: uploadError } = await client.storage.from('school-branding').upload(path, file, { contentType: file.type, upsert: false });
+    if (uploadError) { setError('The school logo could not be uploaded. Please try another image.'); setBusy(false); return; }
+    const { data: publicUrl } = client.storage.from('school-branding').getPublicUrl(path);
+    const { data, error: updateError } = await client.from('schools').update({ logo_url: publicUrl.publicUrl }).eq('id', school.id).select('id,name,slug,address,logo_url,status,created_at').single();
+    if (updateError || !data) setError('The logo was uploaded, but the school record could not be updated. Please try again.');
+    else setSchools(current => current.map(item => item.id === school.id ? data as School : item));
     setBusy(false);
   }
 
@@ -365,7 +381,7 @@ export default function App() {
     if (!client || profile?.platform_role !== 'super_admin') return;
     setBusy(true); setError('');
     const nextStatus = school.status === 'active' ? 'suspended' : 'active';
-    const { data, error: updateError } = await client.from('schools').update({ status: nextStatus }).eq('id', school.id).select('id,name,slug,address,status,created_at').single();
+    const { data, error: updateError } = await client.from('schools').update({ status: nextStatus }).eq('id', school.id).select('id,name,slug,address,logo_url,status,created_at').single();
     if (updateError) setError('Could not update this school status. Please try again.');
     else if (data) setSchools((current) => current.map((item) => item.id === school.id ? data as School : item));
     setBusy(false);
