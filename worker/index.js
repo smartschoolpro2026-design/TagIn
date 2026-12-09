@@ -2,6 +2,27 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // Public, read-only lookup for the branding displayed on a school portal.
+    const schoolPortalMatch = url.pathname.match(/^\\/api\\/public\\/school\\/([a-z0-9-]+)\\/?$/);
+    if (schoolPortalMatch) {
+      if (request.method !== "GET") return new Response(null, { status: 405, headers: { "Allow": "GET" } });
+      const slug = schoolPortalMatch[1];
+      const upstreamUrl = new URL("/functions/v1/get-school-portal", env.SUPABASE_URL);
+      upstreamUrl.searchParams.set("slug", slug);
+      try {
+        const upstream = await fetch(upstreamUrl, {
+          method: "GET",
+          headers: { "apikey": env.SUPABASE_PUBLISHABLE_KEY, "x-client-info": "tagin-school-portal/1.0" },
+        });
+        return new Response(upstream.body, {
+          status: upstream.status,
+          headers: { "Content-Type": upstream.headers.get("Content-Type") || "application/json", "Cache-Control": "public, max-age=60" },
+        });
+      } catch {
+        return Response.json({ error: "School portal service unavailable" }, { status: 503, headers: { "Cache-Control": "no-store" } });
+      }
+    }
+
     // Keep this proxy deliberately narrow: it can call only TagIn's phone-login
     // function. It never accepts a caller-supplied upstream URL or logs credentials.
     if (url.pathname === "/api/auth/phone-password-login") {
