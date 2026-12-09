@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { ArrowRight, Eye, EyeOff, LockKeyhole, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff, LockKeyhole } from 'lucide-react';
 import type { SupabaseClient, Session } from '@supabase/supabase-js';
 
 type SchoolPortal = { id: string; name: string; slug: string; logo_url: string | null; status: 'active' | 'suspended' };
@@ -52,13 +52,10 @@ export function SchoolPortalLogin({ client, slug }: Props) {
   const initials = school?.name.split(/\\s+/).filter(Boolean).slice(0, 2).map(word => word[0]).join('').toUpperCase() || 'S';
   return <main className="school-portal-shell">
     <section className="school-portal-card">
-      <a className="school-portal-brand" href="/" aria-label="TagIn home"><span>TagIn</span></a>
       {loading ? <div className="school-portal-loading">Loading school portal…</div> : school ? <>
         <header className="school-portal-identity">
           {school.logo_url ? <img className="school-portal-logo-image" src={school.logo_url} alt={`${school.name} logo`} /> : <div className="school-portal-logo" aria-hidden="true">{initials}</div>}
-          <p className="school-portal-kicker">SCHOOL PORTAL</p>
           <h1>{school.name}</h1>
-          <p>Secure access for your school community</p>
         </header>
         {school.status !== 'active' ? <div className="school-portal-error" role="alert">This school portal is currently unavailable. Please contact the school administrator.</div> : <form className="school-portal-form" onSubmit={signIn}>
           <label htmlFor="school-portal-phone">Phone number</label>
@@ -74,7 +71,6 @@ export function SchoolPortalLogin({ client, slug }: Props) {
           <p className="school-portal-forgot"><LockKeyhole size={15}/> Forgot password? Contact your school administrator.</p>
         </form>}
       </> : <div className="school-portal-error" role="alert">{error || 'This school portal could not be loaded.'}</div>}
-      <footer className="school-portal-footer"><ShieldCheck size={14}/> Powered by TagIn · Secure school access</footer>
     </section>
   </main>;
 }
