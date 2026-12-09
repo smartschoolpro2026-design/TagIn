@@ -32,7 +32,7 @@ async function recordLoginAttempt(admin: ReturnType<typeof createClient>, phone:
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return jsonResponse(405, { error: "Method not allowed" });
-  let body: { phone?: unknown; password?: unknown };
+  let body: { phone?: unknown; password?: unknown; schoolSlug?: unknown };
   try { body = await req.json(); } catch { return jsonResponse(400, { error: "Invalid request" }); }
   const phone = normalizePhone(body.phone);
   const password = typeof body.password === "string" ? body.password : "";
@@ -71,5 +71,21 @@ Deno.serve(async (req: Request) => {
   if (profile.must_change_password && profile.temporary_password_expires_at && new Date(profile.temporary_password_expires_at).getTime() < Date.now()) {
     return jsonResponse(403, { error: "This temporary password has expired. Contact your school administrator to request a new one." });
   }
+
+  if (body.schoolSlug !== undefined) {
+    const schoolSlug = typeof body.schoolSlug === "string" ? body.schoolSlug.trim().toLowerCase() : "";
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(schoolSlug)) {
+      return jsonResponse(400, { error: "This school portal link is invalid." });
+    }
+    const { data: school, error: schoolError } = await admin.from("schools").select("id,status").eq("slug", schoolSlug).maybeSingle();
+    if (schoolError) return jsonResponse(503, { error: "We could not verify this school portal. Please try again." });
+    if (!school || school.status !== "active") return jsonResponse(403, { error: "This school portal is unavailable." });
+    const [{ data: membership }, { data: guardian }] = await Promise.all([
+      admin.from("school_memberships").select("id").eq("school_id", school.id).eq("user_id", data.user.id).eq("status", "active").maybeSingle(),
+      admin.from("guardians").select("id").eq("school_id", school.id).eq("user_id", data.user.id).maybeSingle(),
+    ]);
+    if (!membership && !guardian) return jsonResponse(403, { error: "This account is not assigned to this school's portal. Check that you are using the correct school link." });
+  }
+
   return jsonResponse(200, { session: data.session });
 });
