@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowRight, Eye, EyeOff, LockKeyhole, ShieldCheck } from 'lucide-react';
 import type { SupabaseClient, Session } from '@supabase/supabase-js';
 
-type SchoolPortal = { id: string; name: string; slug: string; status: 'active' | 'suspended' };
+type SchoolPortal = { id: string; name: string; slug: string; logo_url: string | null; status: 'active' | 'suspended' };
 type Props = { client: SupabaseClient; slug: string };
 
 export function SchoolPortalLogin({ client, slug }: Props) {
@@ -55,7 +55,7 @@ export function SchoolPortalLogin({ client, slug }: Props) {
       <a className="school-portal-brand" href="/" aria-label="TagIn home"><span>TagIn</span></a>
       {loading ? <div className="school-portal-loading">Loading school portal…</div> : school ? <>
         <header className="school-portal-identity">
-          <div className="school-portal-logo" aria-hidden="true">{initials}</div>
+          {school.logo_url ? <img className="school-portal-logo-image" src={school.logo_url} alt={`${school.name} logo`} /> : <div className="school-portal-logo" aria-hidden="true">{initials}</div>}
           <p className="school-portal-kicker">SCHOOL PORTAL</p>
           <h1>{school.name}</h1>
           <p>Secure access for your school community</p>
