@@ -71,6 +71,7 @@ export function SchoolPortalLogin({ client, slug }: Props) {
           <p className="school-portal-forgot"><LockKeyhole size={15}/> Forgot password? Contact your school administrator.</p>
         </form>}
       </> : <div className="school-portal-error" role="alert">{error || 'This school portal could not be loaded.'}</div>}
+      <footer className="school-portal-footer">Powered by TagIn · Secure school access</footer>
     </section>
   </main>;
 }
