@@ -3,7 +3,9 @@ export default {
     const url = new URL(request.url);
 
     // Public, read-only lookup for the branding displayed on a school portal.
-    const schoolPortalMatch = url.pathname.match(/^\\/api\\/public\\/school\\/([a-z0-9-]+)\\/?$/);
+    const schoolPortalPath = "/api/public/school/";
+    const schoolPortalSlug = url.pathname.startsWith(schoolPortalPath) ? url.pathname.slice(schoolPortalPath.length).replace(/\/$/, "") : "";
+    const schoolPortalMatch = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(schoolPortalSlug) ? [null, schoolPortalSlug] : null;
     if (schoolPortalMatch) {
       if (request.method !== "GET") return new Response(null, { status: 405, headers: { "Allow": "GET" } });
       const slug = schoolPortalMatch[1];
