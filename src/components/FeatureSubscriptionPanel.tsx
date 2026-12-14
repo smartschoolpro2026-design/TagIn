@@ -149,7 +149,7 @@ export function FeatureSubscriptionPanel(props: Props) {
 
   return (
     <section className="feature-panel">
-      <div className="feature-panel-heading"><div><p className="eyebrow">TAGIN MODULES</p><h2>Available features</h2><p className="muted">Optional services can be requested for your school. Activated features become available to the right staff and family accounts.</p></div><ShieldCheck size={24}/></div>
+      <div className="feature-panel-heading"><div><h2>Additional features</h2><p className="muted">Optional services can be requested for your school. Activated features become available to the right staff and family accounts.</p></div><ShieldCheck size={24}/></div>
       {error && <p className="form-error" role="alert">{error}</p>}
       {notice && <p className="feature-notice" role="status">{notice}</p>}
       <div className="feature-card-grid">
