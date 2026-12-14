@@ -1954,3 +1954,77 @@ body .workspace-shell .workspace-topbar .account-actions > .sign-out-button::aft
   background: none !important;
   box-shadow: none !important;
 }
+
+
+/* Platform admin mobile/header corrections based on the supplied phone screenshots. */
+body .workspace-shell .workspace-topbar{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+body .platform-admin-welcome .school-admin-role{
+  margin:10px 0 0!important;
+  color:#42536f!important;
+  font-size:16px!important;
+  font-weight:800!important;
+  line-height:1.45!important;
+  opacity:1!important;
+  text-shadow:none!important;
+}
+.management-heading-actions{
+  display:flex!important;
+  flex:0 1 360px!important;
+  min-width:0!important;
+  align-items:stretch!important;
+  justify-content:flex-end!important;
+  gap:10px!important;
+}
+.management-heading-actions > button{
+  min-width:0!important;
+  max-width:100%!important;
+  white-space:normal!important;
+  line-height:1.35!important;
+  text-align:center!important;
+}
+@media(max-width:700px){
+  body .workspace-shell .workspace-topbar{
+    min-height:58px!important;
+    height:auto!important;
+    padding:12px 0!important;
+  }
+  .management-heading{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    gap:14px!important;
+  }
+  .management-heading > div:first-child{
+    width:100%!important;
+    min-width:0!important;
+  }
+  .management-heading h1{
+    font-size:clamp(27px,8vw,36px)!important;
+    line-height:1.15!important;
+    overflow-wrap:anywhere!important;
+  }
+  .management-heading-actions{
+    display:grid!important;
+    width:100%!important;
+    max-width:none!important;
+    flex:1 1 auto!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:9px!important;
+  }
+  .management-heading-actions > button{
+    display:flex!important;
+    width:100%!important;
+    min-height:46px!important;
+    margin:0!important;
+    padding:11px 14px!important;
+    justify-content:center!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+  }
+}
