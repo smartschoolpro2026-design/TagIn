@@ -233,15 +233,29 @@ export function AttendanceWorkspace({client,schoolId,schoolName,actorName,canChe
    {cameraError&&<p className="form-error" role="alert">{cameraError}</p>}
   {pendingDepartureChoice&&<div className="attendance-pickup-verify"><div className="attendance-pickup-details"><p className="eyebrow">ALREADY CHECKED IN</p><h3>{pendingDepartureChoice.full_name}</h3><p>No new arrival was recorded. Latest arrival: <strong>{latest?new Date(latest.created_at).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'Recorded'}</strong></p><button className="attendance-checkout" type="button" onClick={()=>void beginDepartureVerification(pendingDepartureChoice)}>Begin departure verification</button><button className="attendance-scan-close" type="button" onClick={()=>setPendingDepartureChoice(null)}>Cancel</button></div></div>}
   {pendingBusDeparture&&<div className="attendance-pickup-verify"><div className="attendance-pickup-photo"><BusFront size={28}/></div><div className="attendance-pickup-details"><p className="eyebrow">SCHOOL DEPARTURE</p><h3>{pendingBusDeparture.full_name}</h3><p>Assigned route: <strong>{pendingBusDeparture.routeName}</strong></p><p>Choose the correct departure method. Bus departure must be followed by a driver or assistant boarding scan.</p><button className="attendance-checkout" type="button" disabled={pickupBusy} onClick={()=>void confirmBusDeparture()}>{pickupBusy?'Recording departure…':'Check out for school bus'}</button><button className="attendance-checkin" type="button" disabled={pickupBusy} onClick={()=>void continueParentPickup()}>Parent / authorised pickup instead</button><button className="attendance-scan-close" type="button" disabled={pickupBusy} onClick={()=>setPendingBusDeparture(null)}>Cancel</button></div></div>}
-  {pendingStudentRelease&&<div className="attendance-pickup-verify">
+  {pendingStudentRelease&&<div className="attendance-pickup-verify attendance-departure-verify">
    <div className="attendance-pickup-details">
-    <p className="eyebrow">STUDENT BAG TAG VERIFIED</p>
-    <h3>{pendingStudentRelease.full_name}</h3>
-    <p>Confirm the identity of the person physically present at the gate. Select the matching registered record below.</p>
-    {!pendingStudentRelease.is_checked_in&&<p className="attendance-pickup-warning">This student is not currently checked in, so collection cannot be recorded.</p>}
-    {(pendingStudentRelease.guardians??[]).length>0&&<>{pendingStudentRelease.guardians.map((g:any)=><label className="attendance-collector-option" key={g.guardian_id}><input type="radio" name="tagin-parent-guardian" checked={selectedGuardianId===g.guardian_id} onChange={()=>setSelectedGuardianId(g.guardian_id)}/><span><strong>{g.relationship||'Parent / guardian'}</strong></span></label>)}<button className="attendance-checkin" type="button" disabled={pickupBusy||!pendingStudentRelease.is_checked_in||!selectedGuardianId} onClick={()=>void confirmStudentRelease(true)}>{pickupBusy?'Recording release…':'Confirm parent pickup'}</button></>}
-    {(pendingStudentRelease.authorized_collectors??[]).length>0&&<><p className="attendance-pickup-warning">PARENT-AUTHORISED PICKUP PEOPLE</p>{pendingStudentRelease.authorized_collectors.map((p:any)=><label className="attendance-collector-option" key={p.collector_id}><input type="radio" name="tagin-authorised-collector" checked={selectedCollectorId===p.collector_id} onChange={()=>setSelectedCollectorId(p.collector_id)}/>{p.photoUrl&&<img src={p.photoUrl} alt={p.collector_name}/>}<span><strong>{p.collector_name}</strong><small>{p.relationship||'Authorised pickup'}{p.phone?' · '+p.phone:''} · {p.authorization_type==='ongoing'?'Ongoing permission':'Temporary permission'}</small></span></label>)}<p>Compare the person at the gate with the selected photo before confirming release.</p><button className="attendance-checkout" type="button" disabled={pickupBusy||!pendingStudentRelease.is_checked_in||!selectedCollectorId} onClick={()=>void confirmStudentRelease(false)}>{pickupBusy?'Recording release…':'Confirm authorised person collected'}</button></>}
-    {(pendingStudentRelease.guardians??[]).length===0&&(pendingStudentRelease.authorized_collectors??[]).length===0&&<p className="attendance-pickup-warning">NO ACTIVE PARENT OR PICKUP AUTHORISATION FOUND. Contact the school office to verify before releasing the child.</p>}
+    <div className="attendance-release-heading">
+     <div><p className="eyebrow">DEPARTURE VERIFICATION</p><h3>{pendingStudentRelease.full_name}</h3></div>
+     <span className={'attendance-release-status '+(pendingStudentRelease.is_checked_in?'active':'inactive')}>{pendingStudentRelease.is_checked_in?'Checked in':'Not checked in'}</span>
+    </div>
+    {!pendingStudentRelease.is_checked_in&&<p className="attendance-pickup-warning">Student is not checked in. Pickup cannot be confirmed.</p>}
+    {(pendingStudentRelease.authorized_collectors??[]).length>0&&<section className="attendance-pickup-auth-section">
+     <h4 className="attendance-pickup-auth-title">PICKUP AUTHORISATION</h4>
+     <p className="attendance-pickup-auth-subtitle">Select the authorised person and verify their photo.</p>
+     {pendingStudentRelease.authorized_collectors.map((p:any)=><label className="attendance-collector-option attendance-authorised-person" key={p.collector_id}>
+      <input type="radio" name="tagin-authorised-collector" checked={selectedCollectorId===p.collector_id} onChange={()=>setSelectedCollectorId(p.collector_id)}/>
+      {p.photoUrl?<img className="attendance-collector-photo" src={p.photoUrl} alt={'Registered photo of '+p.collector_name}/>:<span className="attendance-collector-no-photo"><UserRound size={28}/></span>}
+      <span className="attendance-collector-copy"><strong>{p.relationship||'Authorised pickup'} — {p.collector_name}</strong><small>{p.authorization_type==='ongoing'?'Ongoing authorisation':'Temporary authorisation'}</small></span>
+     </label>)}
+     <button className="attendance-checkout" type="button" disabled={pickupBusy||!pendingStudentRelease.is_checked_in||!selectedCollectorId} onClick={()=>void confirmStudentRelease(false)}>{pickupBusy?'Recording…':'Confirm pickup'}</button>
+    </section>}
+    {(pendingStudentRelease.guardians??[]).length>0&&<section className="attendance-pickup-auth-section attendance-parent-pickup-section">
+     <h4 className="attendance-pickup-auth-title">PARENT / GUARDIAN PICKUP</h4>
+     {pendingStudentRelease.guardians.map((g:any)=><label className="attendance-collector-option attendance-parent-option" key={g.guardian_id}><input type="radio" name="tagin-parent-guardian" checked={selectedGuardianId===g.guardian_id} onChange={()=>setSelectedGuardianId(g.guardian_id)}/><span className="attendance-collector-copy"><strong>{g.relationship||'Parent / guardian'}</strong></span></label>)}
+     <button className="attendance-checkin" type="button" disabled={pickupBusy||!pendingStudentRelease.is_checked_in||!selectedGuardianId} onClick={()=>void confirmStudentRelease(true)}>{pickupBusy?'Recording…':'Confirm parent pickup'}</button>
+    </section>}
+    {(pendingStudentRelease.guardians??[]).length===0&&(pendingStudentRelease.authorized_collectors??[]).length===0&&<p className="attendance-pickup-warning">NO ACTIVE PICKUP AUTHORISATION FOUND. Contact the school office before releasing the student.</p>}
     <button className="attendance-scan-close" type="button" disabled={pickupBusy} onClick={()=>setPendingStudentRelease(null)}>Cancel</button>
    </div>
   </div>}
