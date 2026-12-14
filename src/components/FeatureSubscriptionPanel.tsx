@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ArrowLeft, BookOpen, BusFront, CalendarDays, CheckCircle2, Clock3, LockKeyhole, RefreshCw, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, BookOpen, BusFront, CalendarDays, LockKeyhole, RefreshCw, ShieldCheck } from 'lucide-react';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 type FeatureKey = 'assessments' | 'timetable' | 'transport';
