@@ -2106,3 +2106,55 @@ body .platform-admin-welcome .school-admin-role{
 .workspace-sticky-heading{position:sticky!important;top:0!important;z-index:50!important;display:flex!important;align-items:center!important;min-height:64px!important;margin:0 calc(-1 * clamp(18px,3.5vw,48px)) 20px!important;padding:12px clamp(18px,3.5vw,48px)!important;border-bottom:1px solid rgba(122,132,178,.22)!important;background:rgba(255,255,255,.96)!important;color:#172554!important;box-shadow:0 5px 18px rgba(31,39,83,.07)!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important}
 .workspace-sticky-heading span{font:850 clamp(19px,2.2vw,25px)/1.25 Manrope,sans-serif!important;letter-spacing:-.035em!important}
 @media(max-width:700px){.workspace-sticky-heading{min-height:56px!important;margin-left:-16px!important;margin-right:-16px!important;margin-bottom:16px!important;padding:10px 16px!important}.workspace-sticky-heading span{font-size:19px!important}}
+
+
+/* Demo School accessibility pass: keep all interface copy readable across modules. */
+body .workspace-shell.demo-school-theme{
+  color:#172b23!important;
+  -webkit-font-smoothing:antialiased!important;
+}
+body .workspace-shell.demo-school-theme :is(h1,h2,h3,h4,h5,h6,p,span,small,strong,em,label,legend,li,dt,dd,th,td,caption,figcaption){
+  color:#243b2e!important;
+  text-shadow:none!important;
+  opacity:1!important;
+}
+body .workspace-shell.demo-school-theme :is(.eyebrow,.muted,.subtle,.helper-text,.description,.empty-state,.school-admin-role){
+  color:#425b49!important;
+  opacity:1!important;
+}
+body .workspace-shell.demo-school-theme :is(a,.link-button){
+  color:#185b39!important;
+  opacity:1!important;
+}
+body .workspace-shell.demo-school-theme :is(input,select,textarea){
+  color:#1b3025!important;
+  background:#fff!important;
+  border-color:#aebfae!important;
+  opacity:1!important;
+}
+body .workspace-shell.demo-school-theme :is(input,textarea)::placeholder{
+  color:#66796b!important;
+  opacity:1!important;
+}
+body .workspace-shell.demo-school-theme :is(button,.button){
+  opacity:1!important;
+}
+body .workspace-shell.demo-school-theme :is(.primary-button,.module-action,.school-portal-submit,.transport-scan-button){
+  color:#fff!important;
+}
+body .workspace-shell.demo-school-theme :is(.secondary-button,.icon-button,.school-actions-menu>summary){
+  color:#234532!important;
+}
+body .workspace-shell.demo-school-theme :is(.workspace-card,.workspace-card-button,.management-panel,.student-panel,.family-panel,.staff-panel,.transport-panel,.attendance-panel,.report-card,.report-stat-card,.audit-panel,.school-create-form,.school-create-drawer,.school-directory-row,.school-overview-card,.code-note){
+  color:#243b2e!important;
+}
+body .workspace-shell.demo-school-theme :is(table,th,td){
+  color:#243b2e!important;
+}
+body .workspace-shell.demo-school-theme :is(.status-pill,.status-badge,.student-status){
+  opacity:1!important;
+}
+body .workspace-shell.demo-school-theme :is(.form-error,[role="alert"]){
+  color:#922b3b!important;
+  opacity:1!important;
+}
