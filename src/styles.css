@@ -1014,3 +1014,24 @@
 .parent-menu-item:nth-child(3n) .parent-menu-icon{background:linear-gradient(135deg,#ffe4e6,#ffedd5);color:#be123c}
 .family-summary>article{border:1px solid #dbe4ff;border-radius:16px;background:linear-gradient(135deg,#eff6ff,#f5f3ff)}
 .transport-panel h2,.teacher-register-panel h2,.family-list-panel h2{color:#1e2b62}
+
+
+/* Demo School green identity: coordinated green family of tones, not competing card colours. */
+.family-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0 20px}
+.family-summary-card{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:5px;padding:17px 18px;border:1px solid #d5e7d8;border-radius:17px;background:linear-gradient(145deg,#f4faf4,#eaf4eb);color:#244b35;text-align:left;cursor:pointer;box-shadow:0 7px 18px rgba(34,86,54,.06);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.family-summary-students{background:linear-gradient(145deg,#f0f8f1,#e3f0e5);border-color:#cce1d0}
+.family-summary-children{background:linear-gradient(145deg,#f7faf2,#edf3e5);border-color:#dbe5ca}
+.family-summary-card:hover,.family-summary-card.selected{transform:translateY(-2px);border-color:#6b9b72;box-shadow:0 11px 23px rgba(34,86,54,.12)}
+.family-summary-card:focus-visible{outline:3px solid rgba(57,115,75,.25);outline-offset:2px}
+.family-summary-card>span{color:#587760;font-size:12px;font-weight:700}
+.family-summary-card>strong{color:#1f5135;font:800 29px Manrope,sans-serif;font-variant-numeric:tabular-nums}
+.family-summary-card>small{display:flex;align-items:center;gap:5px;margin-top:4px;color:#55745d;font-size:10.5px;font-weight:600}
+.family-results-actions{display:flex;align-items:center;gap:10px}
+.family-results-actions>span{color:#55745d;font-size:12px;font-weight:700;white-space:nowrap}
+.family-summary-results{border-color:#d6e6d7;background:linear-gradient(150deg,#fff,#f5faf5)}
+.family-summary-results .staff-entry-avatar{background:#e2f0e4;color:#28623e}
+@media(max-width:680px){.family-summary{grid-template-columns:1fr;gap:9px}.family-summary-card{padding:14px 16px}.family-summary-card>strong{font-size:25px}.family-results-actions{align-items:flex-end;flex-direction:column;gap:6px}.family-results-actions .secondary-button{padding:7px 10px}}
+/* Keep admin module cards within the Demo School green brand palette. */
+.workspace-card,.workspace-card:nth-child(4n+2),.workspace-card:nth-child(4n+3),.workspace-card:nth-child(4n){background:linear-gradient(145deg,#fff 0%,#f0f7f0 100%);border-color:#d9e8da}
+.workspace-card-icon,.workspace-card:nth-child(4n+2) .workspace-card-icon,.workspace-card:nth-child(4n+3) .workspace-card-icon{background:linear-gradient(135deg,#dceee0,#cce5d2);color:#28633f}
+.module-action{background:linear-gradient(110deg,#2f7548,#1e5a3a);box-shadow:0 6px 14px rgba(35,100,57,.16)}
