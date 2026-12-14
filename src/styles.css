@@ -1868,3 +1868,49 @@ body .school-admin-welcome .school-welcome-brand>strong{
     font-weight:900!important;
   }
 }
+
+
+/* Final requested cleanup: plain school name and an unboxed sign-out action. */
+body .workspace-shell .school-welcome-brand>strong,
+body .workspace-shell .school-admin-welcome .school-welcome-brand>strong{
+  border:0!important;
+  border-bottom:0!important;
+  box-shadow:none!important;
+  background:none!important;
+  background-image:none!important;
+  text-decoration:none!important;
+  text-decoration-line:none!important;
+  padding:2px 0!important;
+}
+body .workspace-shell .school-welcome-brand>strong::before,
+body .workspace-shell .school-welcome-brand>strong::after,
+body .workspace-shell .school-admin-welcome .school-welcome-brand>strong::before,
+body .workspace-shell .school-admin-welcome .school-welcome-brand>strong::after{
+  content:none!important;
+  display:none!important;
+  border:0!important;
+  background:none!important;
+  box-shadow:none!important;
+}
+.workspace-topbar{
+  border-bottom:0!important;
+}
+.workspace-topbar .sign-out-button{
+  display:inline-flex!important;
+  min-height:0!important;
+  padding:4px 0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#243a69!important;
+  box-shadow:none!important;
+  outline-offset:4px!important;
+}
+.workspace-topbar .sign-out-button:hover:not(:disabled),
+.workspace-topbar .sign-out-button:focus-visible{
+  border:0!important;
+  background:transparent!important;
+  color:#315f48!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
