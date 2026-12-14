@@ -708,3 +708,19 @@
  .attendance-release-modal .attendance-collector-option{gap:10px!important;padding:8px!important}
  .attendance-release-modal .attendance-collector-photo{width:124px!important;height:166px!important;max-width:44%!important;max-height:166px!important}
 }
+
+
+/* Structured pickup authorisation section on the gate departure screen */
+.attendance-pickup-auth-section{margin:10px 0 12px;padding:10px;border:1px solid #d8e5dc;border-radius:12px;background:#f8fbf9}
+.attendance-pickup-auth-title{margin:0 0 8px!important;color:#176044;font-size:12px!important;font-weight:850;letter-spacing:.07em}
+.attendance-pickup-auth-subtitle{margin:0 0 8px!important;color:#617268;font-size:11px!important}
+.attendance-authorised-person{align-items:center!important}
+.attendance-authorised-person .attendance-collector-photo{width:148px!important;height:184px!important;max-width:44%!important;max-height:184px!important;object-fit:contain!important;object-position:center!important;background:#eef3ef!important;border-radius:8px!important}
+.attendance-authorised-person .attendance-collector-copy strong{font-size:15px!important;line-height:1.35}
+.attendance-authorised-person .attendance-collector-copy small{font-size:11px!important}
+.attendance-parent-pickup-section{background:#fbfcfb;border-color:#e6ebe7}
+.attendance-parent-pickup-section .attendance-pickup-auth-title{color:#52665a}
+.attendance-parent-option{padding:7px 9px!important;margin:5px 0!important}
+.attendance-departure-verify .attendance-release-heading{align-items:center}
+.attendance-departure-verify .attendance-release-heading .eyebrow{margin:0 0 3px}
+@media(max-width:600px){.attendance-authorised-person .attendance-collector-photo{width:124px!important;height:164px!important;max-width:45%!important;max-height:164px!important}.attendance-pickup-auth-section{padding:8px;margin:8px 0 10px}}
