@@ -56,6 +56,8 @@ export function SchoolPortalLogin({ client, slug }: Props) {
         <header className="school-portal-identity">
           {school.logo_url ? <img className="school-portal-logo-image" src={school.logo_url} alt={`${school.name} logo`} /> : <div className="school-portal-logo" aria-hidden="true">{initials}</div>}
           <h1>{school.name}</h1>
+          <p className="school-portal-welcome-title">Welcome to {school.name}</p>
+          <p className="school-portal-welcome-copy">Sign in to access your school workspace.</p>
         </header>
         {school.status !== 'active' ? <div className="school-portal-error" role="alert">This school portal is currently unavailable. Please contact the school administrator.</div> : <form className="school-portal-form" onSubmit={signIn}>
           <label htmlFor="school-portal-phone">Phone number</label>
