@@ -638,3 +638,28 @@
 .attendance-scanner-modal .attendance-pickup-warning{margin:10px 0!important}
 .attendance-scanner-modal .attendance-pickup-details button{width:100%;margin:8px 0 0}
 @media(max-width:600px){.attendance-scanner-modal{padding:8px}.attendance-scanner-modal .attendance-pickup-verify{width:100%;padding:13px;border-radius:13px}.attendance-scanner-modal .attendance-collector-option img{width:48px;height:48px;flex-basis:48px;max-width:48px}.attendance-scanner-modal .attendance-collector-option{gap:8px;padding:8px}}
+
+
+/* Gate departure verification: compact, readable cards contained in scanner frame */
+.attendance-release-modal{padding:clamp(8px,2vw,16px);background:rgba(4,14,10,.82)}
+.attendance-release-modal .attendance-pickup-verify{display:block;width:min(100%,560px);max-height:100%;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:clamp(13px,3vw,20px);border:1px solid #cfe1d5;border-radius:16px;background:#fff;color:#20382d;box-shadow:0 16px 44px rgba(0,0,0,.35)}
+.attendance-release-modal .attendance-pickup-details{width:100%;min-width:0}
+.attendance-release-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.attendance-release-heading h3{margin:2px 0 3px!important;font-size:clamp(19px,4vw,24px)!important;overflow-wrap:anywhere}
+.attendance-release-student-meta{margin:0!important;color:#6b7b71;font-size:12px!important}
+.attendance-release-status{flex:0 0 auto;padding:6px 9px;border-radius:999px;font-size:10px;font-weight:800;white-space:nowrap}
+.attendance-release-status.active{background:#e5f5eb;color:#17633f}
+.attendance-release-status.inactive{background:#fff0e9;color:#a04b24}
+.attendance-release-instruction{margin:10px 0 14px!important;color:#4c5e53;font-size:13px!important;line-height:1.5}
+.attendance-release-modal .attendance-pickup-warning{margin:10px 0!important;padding:9px 11px}
+.attendance-release-modal .attendance-collector-option{display:flex;align-items:center;gap:10px;width:100%;min-width:0;margin:8px 0;padding:9px 10px;border:1px solid #dce7df;border-radius:12px;background:#fbfdfb;color:#263d32;cursor:pointer}
+.attendance-release-modal .attendance-collector-option:has(input:checked){border-color:#13815f;background:#eff8f2;box-shadow:0 0 0 1px #13815f inset}
+.attendance-release-modal .attendance-collector-option input{flex:0 0 18px;width:18px;height:18px;margin:0;accent-color:#087a59}
+.attendance-release-modal .attendance-collector-thumb{display:grid!important;place-items:center;flex:0 0 52px!important;width:52px!important;height:52px!important;max-width:52px!important;overflow:hidden;border-radius:10px;background:#e7f0e9;color:#527461}
+.attendance-release-modal .attendance-collector-thumb img{display:block!important;width:52px!important;height:52px!important;max-width:52px!important;max-height:52px!important;object-fit:cover!important;border-radius:10px}
+.attendance-release-modal .attendance-collector-copy{display:block;flex:1;min-width:0;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.attendance-release-modal .attendance-collector-copy strong{display:block;font-size:14px;color:#20382d}
+.attendance-release-modal .attendance-collector-copy small{display:block;margin-top:2px;color:#64766a;font-size:11px;line-height:1.35}
+.attendance-release-modal .attendance-collector-copy em{display:inline-block;margin-top:5px;color:#176b50;font-size:10px;font-style:normal;font-weight:700}
+.attendance-release-modal .attendance-pickup-details button{width:100%;min-height:44px;margin:7px 0 0}
+@media(max-width:600px){.attendance-release-modal{padding:7px}.attendance-release-modal .attendance-pickup-verify{width:100%;padding:12px;border-radius:13px}.attendance-release-modal .attendance-collector-thumb,.attendance-release-modal .attendance-collector-thumb img{width:46px!important;height:46px!important;max-width:46px!important;max-height:46px!important;flex-basis:46px!important}.attendance-release-heading{gap:6px}}
