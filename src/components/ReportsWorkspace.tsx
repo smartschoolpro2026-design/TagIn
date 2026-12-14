@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { ArrowLeft, RefreshCw, Download, TrendingUp, Users, School, BusFront, ClipboardCheck } from 'lucide-react';
+import { ArrowLeft, RefreshCw, Download, School, BusFront, ClipboardCheck } from 'lucide-react';
 
 type Props = {
   client: SupabaseClient;
