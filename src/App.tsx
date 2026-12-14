@@ -84,7 +84,7 @@ export default function App() {
       if (_event === 'SIGNED_IN' && nextSession) {
         window.setTimeout(() => { void client.rpc('record_auth_activity', { p_event: 'login' }); }, 0);
       }
-      if (!nextSession) { setProfile(null); setMemberships([]); setGuardianSchoolIds([]); setSchoolId(''); setRoleMode(''); setShowSignIn(false); }
+      if (!nextSession) { setProfile(null); setMemberships([]); setGuardianSchoolIds([]); setSchoolId(''); setRoleMode(''); }
     });
     return () => { alive = false; subscription.unsubscribe(); };
   }, []);
