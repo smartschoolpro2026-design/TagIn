@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { ArrowRight, Eye, EyeOff, LockKeyhole } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff } from 'lucide-react';
 import type { SupabaseClient, Session } from '@supabase/supabase-js';
 
 type SchoolPortal = { id: string; name: string; slug: string; logo_url: string | null; status: 'active' | 'suspended' };
@@ -68,7 +68,7 @@ export function SchoolPortalLogin({ client, slug }: Props) {
           <label className="school-portal-remember"><input type="checkbox"/> <span>Keep me logged in</span></label>
           {error && <p className="school-portal-error" role="alert">{error}</p>}
           <button className="school-portal-submit" type="submit" disabled={busy}>{busy ? 'Signing in…' : 'SIGN IN'} <ArrowRight size={17}/></button>
-          <p className="school-portal-forgot"><LockKeyhole size={15}/> Forgot password? Contact your school administrator.</p>
+          <p className="school-portal-forgot">Need help signing in? <button type="button" className="forgot-password-link" onClick={() => setError("Password recovery is managed securely by your school. Please contact your school administrator with your registered phone number. Never share your current password.")}>Forgot password?</button></p>
         </form>}
       </> : <div className="school-portal-error" role="alert">{error || 'This school portal could not be loaded.'}</div>}
       <footer className="school-portal-footer">Powered by TagIn · Secure school access</footer>
