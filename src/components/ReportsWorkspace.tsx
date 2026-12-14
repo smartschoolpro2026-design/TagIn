@@ -109,10 +109,10 @@ export function ReportsWorkspace({ client, mode, schoolId, schoolName, userId, m
   }, []);
   const drilldownRows = useMemo(() => {
     const q = drilldownSearch.trim().toLowerCase();
-    if (drilldown === 'students' || drilldown === 'class') return students.filter(s => (drilldown !== 'class' || s.class_id === drilldownClassId) && (!q || (s.full_name + ' ' + (classes.find(c => c.id === s.class_id)?.class_name ?? s.class_name ?? '')).toLowerCase().includes(q))).map(s => ({ id: s.id, name: s.full_name, detail: [classes.find(c => c.id === s.class_id)?.class_name ?? s.class_name ?? s.level ?? 'Unassigned', s.active === false ? 'Inactive' : 'Active'].join(' · '), time: '' }));
+    if (drilldown === 'students' || drilldown === 'class') return students.filter(s => (mode !== 'school' || s.active !== false) && (drilldown !== 'class' || s.class_id === drilldownClassId) && (!q || (s.full_name + ' ' + (classes.find(c => c.id === s.class_id)?.class_name ?? s.class_name ?? '')).toLowerCase().includes(q))).map(s => ({ id: s.id, name: s.full_name, detail: [classes.find(c => c.id === s.class_id)?.class_name ?? s.class_name ?? s.level ?? 'Unassigned', s.active === false ? 'Inactive' : 'Active'].join(' · '), time: '' }));
     const source = drilldown === 'arrivals' ? attendance.filter(e => e.event_type === 'check_in') : drilldown === 'departures' ? attendance.filter(e => e.event_type === 'check_out') : transport;
     return source.filter(e => { const student = students.find(s => s.id === e.student_id); return !!student && (!q || (student.full_name + ' ' + (student.class_name ?? '')).toLowerCase().includes(q)); }).map(e => ({ id: e.id, name: students.find(s => s.id === e.student_id)?.full_name ?? 'Student', detail: (classes.find(c => c.id === students.find(s => s.id === e.student_id)?.class_id)?.class_name ?? students.find(s => s.id === e.student_id)?.class_name ?? 'Class not assigned') + ' · ' + eventLabel(e.event_type), time: dateLabel(e.created_at) }));
-  }, [drilldown, drilldownClassId, drilldownSearch, students, classes, attendance, transport]);
+  }, [drilldown, drilldownClassId, drilldownSearch, students, classes, attendance, transport, mode]);
   function openDrilldown(kind: Drilldown, classId = '') { setDrilldown(kind); setDrilldownClassId(classId); setDrilldownSearch(''); }
   function exportCsv() {
     const rows = [['Date and time', 'Record type', 'Event', 'Student', 'Class', 'School']];
