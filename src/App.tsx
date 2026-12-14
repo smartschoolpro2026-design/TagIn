@@ -19,8 +19,9 @@ import { ActivityAuditWorkspace } from './components/ActivityAuditWorkspace';
 import { TeacherWorkspace } from './components/TeacherWorkspace';
 import { SchoolPortalLogin } from './components/SchoolPortalLogin';
 import { ReportsWorkspace } from './components/ReportsWorkspace';
+import { AttendanceReportWorkspace } from './components/AttendanceReportWorkspace';
 
-type Workspace = 'teacher' | 'students' | 'attendance' | 'staff' | 'families' | 'family' | 'transport-admin' | 'transport-driver' | 'timetable-admin' | 'timetable-teacher' | 'timetable-parent' | 'scores-admin' | 'scores-teacher' | 'scores-parent' | 'students-advanced' | 'attendance-scan' | 'activity-audit' | 'platform-qr' | 'reports' | '';
+type Workspace = 'teacher' | 'students' | 'attendance' | 'staff' | 'families' | 'family' | 'transport-admin' | 'transport-driver' | 'timetable-admin' | 'timetable-teacher' | 'timetable-parent' | 'scores-admin' | 'scores-teacher' | 'scores-parent' | 'students-advanced' | 'attendance-scan' | 'activity-audit' | 'platform-qr' | 'reports' | 'attendance-report' | '';
 type Profile = {
   full_name: string;
   platform_role: 'user' | 'super_admin';
@@ -58,7 +59,7 @@ export default function App() {
   const [roleMode, setRoleMode] = useState<'choose'|'staff'|'parent'|''>('');
   const [error, setError] = useState('');
   const [showSchoolManagement, setShowSchoolManagement] = useState(() => sessionStorage.getItem('tagin:last-view') === 'school-management');
-  const [activeWorkspace, setActiveWorkspace] = useState<Workspace>(() => { const saved=sessionStorage.getItem('tagin:last-view') ?? ''; const allowed: Workspace[]=['teacher','students','attendance','staff','families','family','transport-admin','transport-driver','timetable-admin','timetable-teacher','timetable-parent','scores-admin','scores-teacher','scores-parent','students-advanced','attendance-scan','activity-audit','platform-qr','reports']; return allowed.includes(saved as Workspace)?saved as Workspace:''; });
+  const [activeWorkspace, setActiveWorkspace] = useState<Workspace>(() => { const saved=sessionStorage.getItem('tagin:last-view') ?? ''; const allowed: Workspace[]=['teacher','students','attendance','staff','families','family','transport-admin','transport-driver','timetable-admin','timetable-teacher','timetable-parent','scores-admin','scores-teacher','scores-parent','students-advanced','attendance-scan','activity-audit','platform-qr','reports','attendance-report']; return allowed.includes(saved as Workspace)?saved as Workspace:''; });
   const [schools, setSchools] = useState<School[]>([]);
   const [platformQrSchool, setPlatformQrSchool] = useState<{ id: string; name: string } | null>(null);
   const [schoolNameInput, setSchoolNameInput] = useState('');
@@ -435,8 +436,10 @@ export default function App() {
   return <main className="workspace-shell">
     <header className="workspace-topbar"><Brand /><div className="account-actions">{(canCheckIn || canCheckOut) && activeWorkspace === '' && <button className="icon-button qr-header-button" type="button" onClick={() => setActiveWorkspace('attendance-scan')} aria-label="Scan student QR code" title="Scan student QR code"><svg className="tagin-scan-icon" viewBox="0 0 64 64" width="25" height="25" fill="none" aria-hidden="true"><path d="M8 20V11a3 3 0 0 1 3-3h9M44 8h9a3 3 0 0 1 3 3v9M56 44v9a3 3 0 0 1-3 3h-9M20 56h-9a3 3 0 0 1-3-3v-9M21 25h22v5M21 39h22v-5M8 32h48" stroke="currentColor" strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round"/></svg></button>}{!isSchoolAdmin && !isParent && <span className="user-chip">{profile.full_name}</span>}{hasMultipleWorkspaces&&<button className="secondary-button" type="button" onClick={()=>setRoleMode('choose')}>Switch workspace</button>}<button className="icon-button" onClick={signOut} disabled={busy} aria-label="Sign out"><LogOut size={18} /></button></div></header>
     <KeepAlive cacheKey={`${currentView}:${roleMode}:${selectedMembership?.id ?? 'none'}:${session.user.id}`}>
-    {activeWorkspace === 'reports' && session ? (
-      <ReportsWorkspace client={client!} mode={isPlatformAdmin ? 'platform' : isParent ? 'parent' : selectedMembership?.role === 'staff' ? 'teacher' : 'school'} schoolId={selectedMembership?.school_id} schoolName={schoolName} userId={session.user.id} membershipId={selectedMembership?.id} onBack={() => setActiveWorkspace('')} />
+    {activeWorkspace === 'attendance-report' && isSchoolAdmin && selectedMembership ? (
+      <AttendanceReportWorkspace client={client!} schoolId={selectedMembership.school_id} schoolName={schoolName} onBack={() => setActiveWorkspace('')} />
+    ) : activeWorkspace === 'reports' && session ? (
+      <ReportsWorkspace client={client!} mode={isPlatformAdmin ? 'platform' : isParent ? 'parent' : selectedMembership?.role === 'staff' ? 'teacher' : 'school'} schoolId={selectedMembership?.school_id} schoolName={schoolName} userId={session.user.id} membershipId={selectedMembership?.id} onOpenAttendance={isSchoolAdmin ? () => setActiveWorkspace('attendance-report') : undefined} onBack={() => setActiveWorkspace('')} />
     ) : activeWorkspace === '' && isParent && session ? (
       <ParentDashboard client={client!} userId={session.user.id} parentName={profile.full_name} onOpen={(view) => setActiveWorkspace(view)} />
     ) : activeWorkspace === 'activity-audit' && session && (isPlatformAdmin || isSchoolAdmin) ? (
@@ -503,6 +506,7 @@ export default function App() {
           {selectedMembership?.role === 'bus_staff' && <WorkspaceCard icon={<BusFront />} title="My bus route" description="Driver or assistant: scan students at each transport handover." actionLabel="Open bus crew workspace" onAction={() => setActiveWorkspace('transport-driver')} />}
           {(isPlatformAdmin || isSchoolAdmin) && <WorkspaceCard icon={<ShieldCheck />} title="Activity & Audit Centre" description={isPlatformAdmin ? "Investigate actions and record changes across every registered school." : "Review who changed records and who performed school activities."} actionLabel="View activity logs" onAction={() => setActiveWorkspace('activity-audit')} />}
           {(isPlatformAdmin || isSchoolAdmin || isUnifiedStaff || selectedMembership?.role === 'gate_staff' || selectedMembership?.role === 'bus_staff') && <WorkspaceCard icon={<ClipboardList />} title="Reports and overview" description="Review attendance, student movement and operational activity." actionLabel="Open reports" onAction={() => setActiveWorkspace('reports')} />}
+          {isSchoolAdmin && <WorkspaceCard icon={<ClipboardList />} title="Attendance Report" description="Review daily attendance by class, see student arrival and departure times, and export class reports." actionLabel="Open attendance report" onAction={() => setActiveWorkspace('attendance-report')} />}
           {isParent && !isAttendanceOnlyDemo && (selectedMembership?.role === 'parent' || guardianSchoolIds.length > 0) && <WorkspaceCard icon={<Award />} title="Children's results" description="View published assessment scores and teacher remarks for your linked children." actionLabel="View results" onAction={() => setActiveWorkspace('scores-parent')} />}
           {isParent && !isAttendanceOnlyDemo && (selectedMembership?.role === 'parent' || guardianSchoolIds.length > 0) && <WorkspaceCard icon={<CalendarDays />} title="Children's timetable" description="View the weekly class schedule for your linked children." actionLabel="View timetable" onAction={() => setActiveWorkspace('timetable-parent')} />}
           {isParent && <WorkspaceCard icon={<Bell />} title="Family updates" description="View your linked children's school arrival, departure, and attendance notifications." actionLabel="Open family portal" onAction={() => setActiveWorkspace('family')} />}
