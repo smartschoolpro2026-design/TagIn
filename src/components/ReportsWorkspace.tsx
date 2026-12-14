@@ -26,6 +26,7 @@ export function ReportsWorkspace({ client, mode, schoolId, schoolName, userId, m
   const [transport, setTransport] = useState<TransportRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [visibleActivityCount, setVisibleActivityCount] = useState(20);
   const since = useMemo(() => { const d = new Date(); d.setDate(d.getDate() - Number(range)); return d.toISOString(); }, [range]);
 
   async function load() {
@@ -81,7 +82,7 @@ export function ReportsWorkspace({ client, mode, schoolId, schoolName, userId, m
       setError(e instanceof Error ? e.message : 'Reports could not be loaded. Please refresh.');
     } finally { setLoading(false); }
   }
-  useEffect(() => { void load(); }, [client, mode, schoolId, userId, membershipId, since]);
+  useEffect(() => { void load(); setVisibleActivityCount(20); }, [client, mode, schoolId, userId, membershipId, since]);
   const activeStudents = students.filter(s => s.active !== false).length;
   const arrivals = attendance.filter(e => e.event_type === 'check_in').length;
   const departures = attendance.filter(e => e.event_type === 'check_out').length;
@@ -91,6 +92,22 @@ export function ReportsWorkspace({ client, mode, schoolId, schoolName, userId, m
     return { ...s, studentCount: roster.filter(x => x.active !== false).length, arrivals: scans.filter(x => x.event_type === 'check_in').length, departures: scans.filter(x => x.event_type === 'check_out').length, transport: transport.filter(x => x.school_id === s.id).length };
   });
   const title = mode === 'platform' ? 'Platform reports & overview' : mode === 'school' ? 'School reports & overview' : mode === 'teacher' ? 'Class attendance reports' : 'Child activity & journey history';
+  const activityRows = useMemo(() => [...attendance.map(e => ({ ...e, kind: 'Attendance' })), ...transport.map(e => ({ ...e, kind: 'Transport' }))].sort((a, b) => b.created_at.localeCompare(a.created_at)), [attendance, transport]);
+  const visibleActivity = activityRows.slice(0, visibleActivityCount);
+  const activityGroups = visibleActivity.reduce<Array<{ key: string; label: string; items: typeof visibleActivity }>>((groups, item) => {
+    const date = new Date(item.created_at);
+    const key = date.toLocaleDateString();
+    let group = groups.find(entry => entry.key === key);
+    if (!group) {
+      const today = new Date().toLocaleDateString();
+      const yesterdayDate = new Date(); yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+      const yesterday = yesterdayDate.toLocaleDateString();
+      group = { key, label: key === today ? 'Today' : key === yesterday ? 'Yesterday' : date.toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), items: [] };
+      groups.push(group);
+    }
+    group.items.push(item);
+    return groups;
+  }, []);
   function exportCsv() {
     const rows = [['Date and time', 'Record type', 'Event', 'Student', 'School']];
     const names = new Map(students.map(s => [s.id, s.full_name]));
@@ -107,7 +124,9 @@ export function ReportsWorkspace({ client, mode, schoolId, schoolName, userId, m
     {loading ? <p className="empty-state">Preparing your reports…</p> : <>
       <div className="teacher-class-summary reports-metrics"><article><span>{mode === 'platform' ? 'Registered schools' : 'Students in scope'}</span><strong>{mode === 'platform' ? schools.length : activeStudents}</strong></article><article><span>Arrival scans</span><strong>{arrivals}</strong></article><article><span>Departure scans</span><strong>{departures}</strong></article><article><span>Transport updates</span><strong>{transport.length}</strong></article></div>
       {mode === 'platform' && <><h2>School performance overview</h2>{schoolSummaries.length ? <div className="teacher-student-list">{schoolSummaries.map(s => <article key={s.id}><span className="teacher-student-avatar"><School size={17}/></span><div><strong>{s.name}</strong><small>{s.status} · {s.studentCount} active students</small><small>{s.arrivals} arrivals · {s.departures} departures · {s.transport} transport updates</small></div><span className="student-status">{s.status}</span></article>)}</div> : <p className="empty-state">No schools are available in this report.</p>}</>}
-      <h2>Recent activity</h2>{!attendance.length && !transport.length ? <p className="empty-state">No attendance or transport activity was recorded in this period.</p> : <div className="teacher-student-list">{[...attendance.map(e=>({...e,kind:'Attendance'})),...transport.map(e=>({...e,kind:'Transport'}))].sort((a,b)=>b.created_at.localeCompare(a.created_at)).slice(0,100).map(e=><article key={e.kind+e.id}><span className="teacher-student-avatar">{e.kind==='Attendance'?<ClipboardCheck size={17}/>:<BusFront size={17}/>}</span><div><strong>{eventLabel(e.event_type)}</strong><small>{students.find(s=>s.id===e.student_id)?.full_name ?? 'Student'} · {schools.find(s=>s.id===e.school_id)?.name ?? schoolName ?? 'School'}</small><small>{dateLabel(e.created_at)}</small></div><span className="student-status">{e.kind}</span></article>)}</div>}
+      <div className="reports-activity-heading"><div><h2>Recent activity</h2><p className="muted">Showing {visibleActivity.length.toLocaleString()} of {activityRows.length.toLocaleString()} activities</p></div></div>
+      {!activityRows.length ? <p className="empty-state">No attendance or transport activity was recorded in this period.</p> : <div className="reports-activity-groups">{activityGroups.map(group => <section className="reports-activity-day" key={group.key}><h3>{group.label}<span>{group.items.length} {group.items.length === 1 ? 'activity' : 'activities'}</span></h3><div className="teacher-student-list">{group.items.map(e=><article key={e.kind+e.id}><span className="teacher-student-avatar">{e.kind==='Attendance'?<ClipboardCheck size={17}/>:<BusFront size={17}/>}</span><div><strong>{eventLabel(e.event_type)}</strong><small>{students.find(s=>s.id===e.student_id)?.full_name ?? 'Student'} · {schools.find(s=>s.id===e.school_id)?.name ?? schoolName ?? 'School'}</small><small>{dateLabel(e.created_at)}</small></div><span className="student-status">{e.kind}</span></article>)}</div></section>)}</div>}
+      {visibleActivity.length < activityRows.length && <div className="reports-load-more"><button className="secondary-button" type="button" onClick={() => setVisibleActivityCount(count => Math.min(count + 20, activityRows.length))}>Load 20 more activities</button></div>}
     </>}
   </section>;
 }
