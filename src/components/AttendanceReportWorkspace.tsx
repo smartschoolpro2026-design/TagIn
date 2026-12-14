@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { ArrowLeft, CalendarDays, RefreshCw, Users, LogIn, LogOut, Clock3, Search, Download } from 'lucide-react';
+import { ArrowLeft, CalendarDays, RefreshCw, Users, LogIn, LogOut, Search, Download } from 'lucide-react';
 
 type Props = { client: SupabaseClient; schoolId: string; schoolName: string; onBack: () => void };
 type ClassRow = { id: string; class_name: string; level: string | null };
