@@ -1695,3 +1695,29 @@ body .workspace-section .workspace-card-button:focus-visible{
 .school-row-actions .school-action-admin{background:#e6f7f7!important;border-color:#b8e6e4!important;color:#167a7b!important}
 .school-row-actions .school-action-admin.is-open{background:#fff5df!important;border-color:#f2d89b!important;color:#94620c!important}
 @media(max-width:600px){.school-row-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch!important}.school-row-actions .school-action-button{width:100%!important;min-width:0!important}}
+
+
+/* High-contrast school identity and workspace typography */
+.school-admin-welcome{background:linear-gradient(115deg,#e8f1ea 0%,#f7faf7 68%,#e7f0e8 100%);border-color:#cbdccd}
+.school-identity-copy .eyebrow{color:#315f48;font-size:12px;font-weight:800;letter-spacing:1.35px}
+.school-identity-copy h1{color:#12382d}
+.school-identity-copy .school-admin-name{color:#244638;font-size:clamp(18px,2vw,22px);font-weight:800;line-height:1.4}
+.school-identity-copy .school-admin-role{color:#365d49;font-size:15px;font-weight:700;line-height:1.5}
+.school-identity-mark{background:#dcebdd;color:#245d40;border:1px solid #c7ddca}
+.workspace-section>.eyebrow{color:#315f48;font-size:12px;font-weight:800}
+.workspace-section h2{color:#153a2f;line-height:1.25}
+.workspace-card h3{color:#1e4435}
+.workspace-card p{color:#52695d}
+.workspace-card .coming-soon{color:#356b49}
+.school-workspace-brand>span:not(.school-workspace-brand-fallback){color:#183d30;font-weight:800}
+.school-workspace-brand small{color:#52695d;font-weight:600}
+.workspace-meta .meta-label{color:#52695d}
+.workspace-meta strong,.workspace-meta select{color:#1e4937}
+@media(max-width:700px){
+  .school-admin-welcome{padding:28px 20px;margin-top:18px;gap:16px}
+  .school-identity-copy h1{font-size:clamp(29px,8vw,38px);line-height:1.16}
+  .school-identity-copy .school-admin-name{font-size:18px}
+  .school-identity-copy .school-admin-role{font-size:14px}
+  .workspace-section{padding:34px 0 42px}
+  .workspace-section h2{font-size:clamp(23px,6vw,28px)}
+}
