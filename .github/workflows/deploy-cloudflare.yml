@@ -15,6 +15,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -37,4 +38,3 @@ jobs:
           accountId: 29d87186e44e5f660341e2e5cb428627
           wranglerVersion: "4.168.0"
           command: deploy
-# Deployment pipeline verified after credential refresh.
