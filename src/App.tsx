@@ -567,5 +567,8 @@ function Brand() {
   </a>;
 }
 function WorkspaceCard({ icon, title, description, actionLabel, onAction }: { icon: ReactNode; title: string; description: string; actionLabel?: string; onAction?: () => void }) {
-  return <article className="workspace-card"><div className="workspace-card-icon">{icon}</div><h3>{title}</h3><p>{description}</p>{onAction ? <button className="module-action" type="button" onClick={onAction}>{actionLabel ?? 'Open module'} <ArrowRight size={14} /></button> : <span className="coming-soon">MODULE IN DEVELOPMENT</span>}</article>;
+  const content = <><div className="workspace-card-icon">{icon}</div><h3>{title}</h3><p>{description}</p><span className="module-action">{actionLabel ?? 'Open module'} <ArrowRight size={14} /></span></>;
+  return onAction
+    ? <button className="workspace-card workspace-card-button" type="button" onClick={onAction} aria-label={`${title}. ${actionLabel ?? 'Open module'}`}>{content}</button>
+    : <article className="workspace-card"><div className="workspace-card-icon">{icon}</div><h3>{title}</h3><p>{description}</p><span className="coming-soon">MODULE IN DEVELOPMENT</span></article>;
 }
