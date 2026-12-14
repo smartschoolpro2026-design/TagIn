@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import {
-  ArrowRight, Award, Bell, BookOpen, BusFront, CalendarDays, CheckCircle2, ClipboardList, GraduationCap, HeartHandshake, ShieldCheck,
+  ArrowRight, Bell, BookOpen, CheckCircle2, ClipboardList, GraduationCap, HeartHandshake, ShieldCheck,
   Eye, EyeOff, LogOut, QrCode, Users, Search, Plus, ChevronLeft, ChevronRight,
 } from 'lucide-react';
 import type { Session } from '@supabase/supabase-js';
@@ -515,7 +515,6 @@ export default function App() {
   const schoolPageSize = 12;
   const schoolPageCount = Math.max(1, Math.ceil(filteredSchools.length / schoolPageSize));
   const visibleSchools = filteredSchools.slice((schoolPage - 1) * schoolPageSize, schoolPage * schoolPageSize);
-  const isAttendanceOnlyDemo = selectedMembership?.schools?.slug === 'tagin-demo-academy' || schoolName === 'TagIn Demo Academy';
   const workspaceTitles: Record<string, string> = {
     'attendance-report': 'Attendance Report', reports: 'Reports', 'activity-audit': 'Activity & Audit',
     'scores-admin': 'Scores & Assessments', 'scores-teacher': 'My Assessments', 'scores-parent': 'Children’s Results',
@@ -666,7 +665,7 @@ export default function App() {
         {isPlatformAdmin ? <section className="welcome-panel platform-admin-welcome"><div className="school-identity-copy"><h1>Welcome, {profile.full_name.split(" ")[0]}.</h1><p className="school-admin-role">{role}</p></div></section> : <section className="welcome-panel school-admin-welcome"><div className="school-identity-copy">{!isSchoolAdmin && <p className="eyebrow">{isParent ? "PARENT" : "SCHOOL WORKSPACE"}</p>}<h1>Welcome, {profile.full_name.split(" ")[0]}.</h1><p className="school-admin-role">{role}</p></div><div className="school-welcome-brand"><div className="welcome-mark school-identity-mark">{schoolLogoUrl ? <img src={schoolLogoUrl} alt={schoolName + " logo"} /> : <GraduationCap size={46} />}</div><strong>{schoolName}</strong></div></section>}
         {error && <p className="form-error" role="alert">{error}</p>}
         <section className="workspace-section"><p className="eyebrow">YOUR WORKSPACE</p><h2>{isPlatformAdmin ? 'Platform overview' : isSchoolAdmin ? 'School Admin Workspace' : isParent ? 'Parent / Guardian Workspace' : selectedMembership?.role === 'gate_staff' ? 'Gate Staff Workspace' : selectedMembership?.role === 'bus_staff' ? 'Bus Staff Workspace' : isUnifiedStaff ? `${staffJobTitle || 'School Staff'} Workspace` : `${role.replace(/^./, character => character.toUpperCase())} Workspace`}</h2><div className="workspace-grid">
-          {(selectedMembership || isParent && guardianSchoolIds[0]) && <FeatureSubscriptionPanel client={client!} schoolId={selectedMembership?.school_id ?? guardianSchoolIds[0]} schoolName={selectedMembership?.schools?.name ?? schoolName} userId={session.user.id} mode="school" membershipRole={selectedMembership?.role ?? (isParent ? 'parent' : 'staff')} onOpenFeature={openSchoolFeature} />}
+          {(selectedMembership?.role !== 'gate_staff' && (selectedMembership || isParent && guardianSchoolIds[0])) && <FeatureSubscriptionPanel client={client!} schoolId={selectedMembership?.school_id ?? guardianSchoolIds[0]} schoolName={selectedMembership?.schools?.name ?? schoolName} userId={session.user.id} mode="school" membershipRole={selectedMembership?.role ?? (isParent ? 'parent' : 'staff')} onOpenFeature={openSchoolFeature} />}
           {isPlatformAdmin && <WorkspaceCard icon={<ShieldCheck />} title="School management" description="Create and manage school workspaces and administrators." actionLabel="Manage schools" onAction={() => { setError(''); setShowSchoolManagement(true); }} />}
           {isSchoolAdmin && <WorkspaceCard icon={<Users />} title="Student Management" description="Register students, assign classes and teachers, manage student records and access advanced options." actionLabel="Manage students" onAction={() => setActiveWorkspace('students')} />}
           {isUnifiedStaff && <WorkspaceCard icon={<BookOpen />} title="My classes" description="Open your assigned class registers and add new students to your classes." actionLabel="Open my classes" onAction={() => setActiveWorkspace('teacher')} />}
