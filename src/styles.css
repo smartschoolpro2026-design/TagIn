@@ -620,3 +620,21 @@
 .school-logo-upload{position:relative;overflow:hidden;cursor:pointer}
 .school-logo-upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .school-portal-logo-image{width:104px;height:104px;object-fit:contain;margin-bottom:15px;border:1px solid #e8ece8;border-radius:18px;background:#fff;padding:8px}
+
+
+/* Compact, contained departure verification panel */
+.attendance-scanner-modal{padding:12px;overflow:hidden}
+.attendance-scanner-modal .attendance-pickup-verify{display:block;width:min(100%,560px);max-height:100%;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:18px;border-radius:16px}
+.attendance-scanner-modal .attendance-pickup-details{width:100%;min-width:0}
+.attendance-scanner-modal .attendance-pickup-details h3{font-size:clamp(19px,4vw,23px);line-height:1.2}
+.attendance-scanner-modal .attendance-pickup-details>p{line-height:1.45}
+.attendance-scanner-modal .attendance-collector-option{display:flex;align-items:center;gap:10px;width:100%;min-width:0;margin:8px 0;padding:10px;border:1px solid #dce7df;border-radius:12px;background:#fbfdfb;color:#263d32;cursor:pointer}
+.attendance-scanner-modal .attendance-collector-option:has(input:checked){border-color:#13815f;background:#eff8f2;box-shadow:0 0 0 1px #13815f inset}
+.attendance-scanner-modal .attendance-collector-option input{flex:0 0 18px;width:18px;height:18px;margin:0;accent-color:#087a59}
+.attendance-scanner-modal .attendance-collector-option img{display:block;flex:0 0 54px;width:54px;height:54px;max-width:54px;object-fit:cover;border-radius:10px;background:#e7f0e9}
+.attendance-scanner-modal .attendance-collector-option span{display:block;flex:1;min-width:0;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.attendance-scanner-modal .attendance-collector-option strong{display:block;font-size:14px}
+.attendance-scanner-modal .attendance-collector-option small{display:block;margin-top:3px;color:#65766b;font-size:11px;line-height:1.35}
+.attendance-scanner-modal .attendance-pickup-warning{margin:10px 0!important}
+.attendance-scanner-modal .attendance-pickup-details button{width:100%;margin:8px 0 0}
+@media(max-width:600px){.attendance-scanner-modal{padding:8px}.attendance-scanner-modal .attendance-pickup-verify{width:100%;padding:13px;border-radius:13px}.attendance-scanner-modal .attendance-collector-option img{width:48px;height:48px;flex-basis:48px;max-width:48px}.attendance-scanner-modal .attendance-collector-option{gap:8px;padding:8px}}
