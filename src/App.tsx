@@ -511,7 +511,7 @@ export default function App() {
 }
 
 function openWhatsAppInvitation(phoneNumber: string, message: string) {
-  const digits = phoneNumber.replace(/\\D/g, '');
+  const digits = phoneNumber.replace(/\D/g, '');
   const internationalNumber = digits.startsWith('0') ? `234${digits.slice(1)}` : digits;
   if (internationalNumber.length < 10) {
     window.alert('Please check the recipient phone number before opening WhatsApp.');
