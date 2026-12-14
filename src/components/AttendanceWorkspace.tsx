@@ -1,7 +1,7 @@
 import { useEffect,useMemo,useRef,useState } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { ArrowLeft,BusFront,Camera,CheckCircle2,LogIn,LogOut,Search,ShieldCheck,UserRound,X } from 'lucide-react';
-type Student={id:string;full_name:string;class_name:string|null;level:string|null};
+type Student={id:string;full_name:string;class_name:string|null;level:string|null;uses_bus:boolean};
 type Event={id:string;student_id:string;event_type:'check_in'|'check_out';created_at:string;collected_by_name:string|null;scanned_by:string};
 type Props={client:SupabaseClient;schoolId:string;schoolName:string;actorName:string;canCheckIn:boolean;canCheckOut:boolean;onBack:()=>void;startInScanMode?:boolean};
 type DetectedCode={rawValue:string};
@@ -80,7 +80,7 @@ export function AttendanceWorkspace({client,schoolId,schoolName,actorName,canChe
    const tokenHash=Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');
    const {data:tag,error:tagError}=await client.from('tags').select('id,student_id').eq('school_id',schoolId).eq('token_hash',tokenHash).eq('status','active').maybeSingle();
    if(tagError||!tag){setCameraError('This QR code is not active for this school. Ask the school administrator to verify the student tag.');return;}
-   const {data:student,error:studentError}=await client.from('students').select('id,full_name,class_name,level').eq('id',tag.student_id).eq('school_id',schoolId).eq('active',true).maybeSingle();
+   const {data:student,error:studentError}=await client.from('students').select('id,full_name,class_name,level,uses_bus').eq('id',tag.student_id).eq('school_id',schoolId).eq('active',true).maybeSingle();
    if(studentError||!student){setCameraError('The QR code does not match an active student in this school.');return;}
    setScanActive(false);
    const verifiedStudent=student as Student;
@@ -96,8 +96,9 @@ export function AttendanceWorkspace({client,schoolId,schoolName,actorName,canChe
      .eq('event_type','arrived_at_school').gte('created_at',dayStart.toISOString())
      .order('created_at',{ascending:false}).limit(1).maybeSingle();
     const routeName=(busArrival as any)?.transport_routes?.name;
-    const arrivalLabel=busArrival ? 'Arrived by school bus'+(routeName?' · '+routeName:'') : 'No bus drop-off recorded · verify independent arrival';
-    setSelected(verifiedStudent);setLatest(checkInEvent as Event);setNotice(verifiedStudent.full_name+' checked in successfully. '+arrivalLabel+'.');await refreshRecent();return;
+    const arrivalLabel=busArrival ? 'Arrived by school bus'+(routeName?' · '+routeName:'') : verifiedStudent.uses_bus ? 'No bus drop-off recorded · verify independent arrival' : 'Independent arrival';
+    const arrivalTime=new Date((checkInEvent as Event).created_at).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+    setSelected(verifiedStudent);setLatest(checkInEvent as Event);setNotice(verifiedStudent.full_name+' checked in successfully at '+arrivalTime+'. '+arrivalLabel+'.');await refreshRecent();return;
    }
    const {data:busAssignments,error:busAssignmentError}=await client.from('transport_route_students')
     .select('route_id,transport_routes(name)')
@@ -193,7 +194,7 @@ export function AttendanceWorkspace({client,schoolId,schoolName,actorName,canChe
   setPickupBusy(false);
  }
  async function refreshRecent(){const {data}=await client.from('scan_events').select('id,student_id,event_type,created_at,collected_by_name,scanned_by').eq('school_id',schoolId).in('event_type',['check_in','check_out']).order('created_at',{ascending:false}).limit(12);setRecent((data??[]) as Event[]);}
- useEffect(()=>{let alive=true;async function load(){setLoading(true);const [s,e]=await Promise.all([client.from('students').select('id,full_name,class_name,level').eq('school_id',schoolId).eq('active',true).order('full_name'),client.from('scan_events').select('id,student_id,event_type,created_at,collected_by_name,scanned_by').eq('school_id',schoolId).in('event_type',['check_in','check_out']).order('created_at',{ascending:false}).limit(12)]);if(!alive)return;if(s.error)setError('Could not load this school’s student register.');else setStudents((s.data??[]) as Student[]);if(e.error)setError('Attendance history is not available to this account.');else setRecent((e.data??[]) as Event[]);setLoading(false);}void load();return()=>{alive=false;}},[client,schoolId]);
+ useEffect(()=>{let alive=true;async function load(){setLoading(true);const [s,e]=await Promise.all([client.from('students').select('id,full_name,class_name,level,uses_bus').eq('school_id',schoolId).eq('active',true).order('full_name'),client.from('scan_events').select('id,student_id,event_type,created_at,collected_by_name,scanned_by').eq('school_id',schoolId).in('event_type',['check_in','check_out']).order('created_at',{ascending:false}).limit(12)]);if(!alive)return;if(s.error)setError('Could not load this school’s student register.');else setStudents((s.data??[]) as Student[]);if(e.error)setError('Attendance history is not available to this account.');else setRecent((e.data??[]) as Event[]);setLoading(false);}void load();return()=>{alive=false;}},[client,schoolId]);
  const filtered=useMemo(()=>{const q=search.trim().toLowerCase();return students.filter(s=>!q||[s.full_name,s.class_name??'',s.level??''].some(v=>v.toLowerCase().includes(q))).slice(0,40)},[students,search]);
  async function choose(s:Student){setSelected(s);setLatest(null);setCollector('');setError('');setNotice('');setChecking(true);const {data,error:e}=await client.from('scan_events').select('id,student_id,event_type,created_at,collected_by_name,scanned_by').eq('school_id',schoolId).eq('student_id',s.id).in('event_type',['check_in','check_out']).order('created_at',{ascending:false}).limit(1).maybeSingle();if(e)setError('Could not verify latest attendance status. No action can be recorded.');else setLatest(data as Event|null);setChecking(false);}
  async function record(action:'check_in'|'check_out'){if(!selected||busy||checking)return;if(action==='check_out'&&!collector.trim()){setError('Enter the name of the person collecting the student.');return;}setBusy(true);setError('');setNotice('');const {data,error:e}=await client.rpc('record_attendance_event',{p_school_id:schoolId,p_student_id:selected.id,p_event_type:action,p_collected_by_name:action==='check_out'?collector.trim():null});if(e){const m=e.message??'';setError(m.includes('already checked in')?'Duplicate prevented: this student is already checked in.':m.includes('does not have an active')?'This student has no active school check-in.':m.includes('not permitted')?'Your account is not permitted to perform this action.':'Attendance could not be recorded. Please try again.');}else{setLatest(data as Event);setCollector('');setNotice(selected.full_name+' has been '+(action==='check_in'?'checked in':'checked out')+' successfully.');await refreshRecent();}setBusy(false);}
