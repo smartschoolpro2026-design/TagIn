@@ -1616,3 +1616,35 @@ body .workspace-section .workspace-card-button:focus-visible{
   body .workspace-section .workspace-card-button{min-height:0!important;padding:21px!important}
   body .workspace-section .workspace-card p{font-size:14px!important;line-height:1.6!important}
 }
+
+
+/* Platform administrator: high-contrast welcome and soft colour-reflection card depth. */
+body .platform-admin-welcome{
+  background:linear-gradient(120deg,#f4f7ff 0%,#edf3ff 58%,#f4f0ff 100%)!important;
+  border:1px solid #d9e2f4!important;
+  box-shadow:0 10px 28px rgba(37,58,105,.09)!important;
+}
+body .platform-admin-welcome .school-identity-copy h1,
+body .platform-admin-welcome h1{
+  color:#14264b!important;
+  font-size:clamp(27px,3.2vw,36px)!important;
+  font-weight:900!important;
+  text-shadow:none!important;
+}
+body .workspace-section .workspace-card,
+body .workspace-section .workspace-card-button{
+  position:relative!important;
+  isolation:isolate!important;
+  box-shadow:
+    0 8px 18px rgba(29,48,91,.07),
+    0 15px 30px -17px rgba(55,105,220,.34),
+    0 23px 34px -25px rgba(132,91,211,.34)!important;
+}
+body .workspace-section .workspace-card-button:hover,
+body .workspace-section .workspace-card-button:focus-visible{
+  box-shadow:
+    0 11px 22px rgba(29,48,91,.09),
+    0 19px 34px -15px rgba(55,105,220,.42),
+    0 27px 40px -22px rgba(132,91,211,.4)!important;
+  transform:translateY(-2px)!important;
+}
