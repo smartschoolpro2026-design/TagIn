@@ -38,9 +38,12 @@ export function FeatureSubscriptionPanel(props: Props) {
   const load = useCallback(async () => {
     setLoading(true);
     setError('');
+    const requestQuery = mode === 'platform' || membershipRole === 'school_admin'
+      ? client.from('school_feature_requests').select('id,feature_key,status,requested_at,request_note,admin_note').eq('school_id', schoolId).order('requested_at', { ascending: false }).limit(30)
+      : Promise.resolve({ data: [], error: null });
     const [entitlementResult, requestResult] = await Promise.all([
       client.from('school_feature_entitlements').select('feature_key,is_active,expires_at').eq('school_id', schoolId),
-      client.from('school_feature_requests').select('id,feature_key,status,requested_at,request_note,admin_note').eq('school_id', schoolId).order('requested_at', { ascending: false }).limit(30),
+      requestQuery,
     ]);
     if (entitlementResult.error || requestResult.error) {
       setError('Feature access could not be loaded. Please refresh or contact TagIn support.');
