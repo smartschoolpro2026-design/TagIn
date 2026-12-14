@@ -2100,3 +2100,9 @@ body .platform-admin-welcome .school-admin-role{
  .school-overview-card strong{font-size:19px!important}
  .school-directory-row .school-row-brand strong{font-size:14px!important}
 }
+
+
+/* Persistent section identity: the active feature stays visible while its page scrolls. */
+.workspace-sticky-heading{position:sticky!important;top:0!important;z-index:50!important;display:flex!important;align-items:center!important;min-height:64px!important;margin:0 calc(-1 * clamp(18px,3.5vw,48px)) 20px!important;padding:12px clamp(18px,3.5vw,48px)!important;border-bottom:1px solid rgba(122,132,178,.22)!important;background:rgba(255,255,255,.96)!important;color:#172554!important;box-shadow:0 5px 18px rgba(31,39,83,.07)!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important}
+.workspace-sticky-heading span{font:850 clamp(19px,2.2vw,25px)/1.25 Manrope,sans-serif!important;letter-spacing:-.035em!important}
+@media(max-width:700px){.workspace-sticky-heading{min-height:56px!important;margin-left:-16px!important;margin-right:-16px!important;margin-bottom:16px!important;padding:10px 16px!important}.workspace-sticky-heading span{font-size:19px!important}}
