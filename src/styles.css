@@ -980,3 +980,24 @@
 .reports-clickable-metrics>button:nth-child(6n+5){background:linear-gradient(135deg,#fef3c7,#fffbeb)}
 .reports-clickable-metrics>button:nth-child(6n){background:linear-gradient(135deg,#cffafe,#f0fdfa)}
 @media(max-width:680px){.parent-welcome,.family-heading,.teacher-workspace-heading,.staff-heading,.student-page-heading,.transport-heading{padding:18px;border-radius:18px}.teacher-class-summary,.staff-stats,.transport-stats,.student-summary{gap:9px}.teacher-class-summary article,.staff-stats article,.transport-stats article,.student-summary>div{border-radius:14px}}
+
+
+/* Role selection and dashboard module cards use the same visual language. */
+.workspace-shell{background:radial-gradient(ellipse at 10% 8%,rgba(99,102,241,.10),transparent 34%),radial-gradient(ellipse at 92% 20%,rgba(20,184,166,.09),transparent 32%),#f7f8ff}
+.workspace-section>h2{color:#172554}
+.workspace-card{border:1px solid #dce4fb;border-radius:20px;background:linear-gradient(145deg,#fff 0%,#f2f5ff 100%);box-shadow:0 10px 26px rgba(31,41,90,.08);transition:transform .18s ease,box-shadow .18s ease}
+.workspace-card:nth-child(4n+2){background:linear-gradient(145deg,#fff 0%,#ecfeff 100%);border-color:#c9f1ed}
+.workspace-card:nth-child(4n+3){background:linear-gradient(145deg,#fff 0%,#fff1f2 100%);border-color:#fed7dc}
+.workspace-card:nth-child(4n){background:linear-gradient(145deg,#fff 0%,#f5f3ff 100%);border-color:#ddd6fe}
+.workspace-card:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(49,46,129,.13)}
+.workspace-card-icon{background:linear-gradient(135deg,#dbeafe,#ede9fe);color:#4338ca;border-radius:15px}
+.workspace-card:nth-child(4n+2) .workspace-card-icon{background:linear-gradient(135deg,#ccfbf1,#cffafe);color:#0f766e}
+.workspace-card:nth-child(4n+3) .workspace-card-icon{background:linear-gradient(135deg,#ffe4e6,#ffedd5);color:#be123c}
+.module-action{border-radius:12px;background:linear-gradient(110deg,#2563eb,#6d28d9);color:#fff;box-shadow:0 6px 14px rgba(79,70,229,.18)}
+.module-action:hover{filter:brightness(1.07)}
+.workspace-meta{border:1px solid #dce4fb;border-radius:17px;background:linear-gradient(110deg,#eff6ff,#f0fdfa)}
+.dashboard-scan-cta{border-radius:20px;overflow:hidden}
+.dashboard-scan-button{background:linear-gradient(115deg,#1e3a8a,#5b21b6 58%,#0f766e);border:1px solid rgba(255,255,255,.15);box-shadow:0 12px 26px rgba(49,46,129,.18)}
+.dashboard-scan-icon{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:15px}
+.workspace-topbar{border-bottom-color:#e0e7ff}
+.workspace-topbar .icon-button{border:1px solid #dbe4ff;background:linear-gradient(135deg,#eff6ff,#f5f3ff);color:#3730a3}
