@@ -49,13 +49,15 @@ export function AttendanceReportWorkspace({ client, schoolId, schoolName, onBack
   };
   const rows = useMemo(() => students.map(student => {
     const own = events.filter(event => event.student_id === student.id);
-    const arrival = own.filter(event => event.event_type === 'check_in').at(-1);
-    const departure = own.filter(event => event.event_type === 'check_out').at(-1);
-    const latest = own.at(-1);
+    const arrivals = own.filter(event => event.event_type === 'check_in');
+    const departures = own.filter(event => event.event_type === 'check_out');
+    const arrival = arrivals[arrivals.length - 1];
+    const departure = departures[departures.length - 1];
+    const latest = own[own.length - 1];
     const status: StatusFilter = latest?.event_type === 'check_in' ? 'present' : latest?.event_type === 'check_out' ? 'departed' : 'no-arrival';
     return { ...student, classLabel: className(student), arrivalAt: arrival?.created_at, departureAt: departure?.created_at, latestAt: latest?.created_at, status };
   }), [students, events, classes]);
-  const filtered = rows.filter(row => (classFilter === 'all' || row.class_id === classFilter) && (statusFilter === 'all' || row.status === statusFilter) && (!search.trim() || (row.full_name + ' ' + row.classLabel).toLowerCase().includes(search.trim().toLowerCase())));
+  const filtered = rows.filter(row => (classFilter === 'all' || (classFilter === 'unassigned' ? !row.class_id : row.class_id === classFilter)) && (statusFilter === 'all' || row.status === statusFilter) && (!search.trim() || (row.full_name + ' ' + row.classLabel).toLowerCase().includes(search.trim().toLowerCase())));
   const present = rows.filter(row => row.status === 'present').length;
   const departed = rows.filter(row => row.status === 'departed').length;
   const noArrival = rows.filter(row => row.status === 'no-arrival').length;
