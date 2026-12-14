@@ -1648,3 +1648,27 @@ body .workspace-section .workspace-card-button:focus-visible{
     0 27px 40px -22px rgba(132,91,211,.4)!important;
   transform:translateY(-2px)!important;
 }
+
+
+/* Remove the straight multicolour strip; keep colour as a soft rounded glow beneath each tile. */
+body .workspace-section .workspace-card-button::after{
+  content:none!important;
+  display:none!important;
+}
+body .workspace-section .workspace-card,
+body .workspace-section .workspace-card-button{
+  border-radius:20px!important;
+  box-shadow:
+    0 7px 16px rgba(29,48,91,.055),
+    0 13px 24px -13px rgba(82,119,232,.27),
+    0 20px 30px -20px rgba(134,97,216,.28),
+    0 25px 34px -27px rgba(40,169,158,.24)!important;
+}
+body .workspace-section .workspace-card-button:hover,
+body .workspace-section .workspace-card-button:focus-visible{
+  box-shadow:
+    0 9px 18px rgba(29,48,91,.07),
+    0 16px 28px -12px rgba(82,119,232,.32),
+    0 23px 34px -18px rgba(134,97,216,.32),
+    0 28px 38px -24px rgba(40,169,158,.28)!important;
+}
