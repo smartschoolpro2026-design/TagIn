@@ -149,13 +149,13 @@ export default function App() {
 
   const navigationReady = useRef(false);
   const restoringNavigation = useRef(false);
-  const currentView = !session ? (showSignIn ? 'signin' : 'home') : showSchoolManagement ? 'school-management' : activeWorkspace || 'dashboard';
+  const currentView = !session ? (schoolPortalSlug ? 'signin' : showSignIn ? 'signin' : 'home') : showSchoolManagement ? 'school-management' : activeWorkspace || 'dashboard';
 
   useEffect(() => {
     // Keep a same-page history entry so Android's hardware Back button is
     // handled by TagIn instead of immediately leaving the app on first entry.
     const navigationUrl = currentView === 'signin'
-      ? '/signin'
+      ? (schoolPortalSlug ? `/s/${schoolPortalSlug}` : '/signin')
       : currentView === 'home' || window.location.pathname === '/signin'
         ? '/'
         : window.location.href;
