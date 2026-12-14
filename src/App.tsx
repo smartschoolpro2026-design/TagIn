@@ -434,6 +434,7 @@ export default function App() {
   if (hasMultipleWorkspaces && roleMode === 'choose') return <main className="auth-shell"><Brand /><section className="auth-card"><div className="auth-icon"><Users size={25}/></div><p className="eyebrow">ONE TAGIN ACCOUNT · TWO WORKSPACES</p><h1>Where would you like to go?</h1><p className="muted">Your account is connected to this school as both a staff member and a parent. Choose the workspace you want to open.</p><button className="primary-button" type="button" onClick={()=>{const staffMembership=memberships.find((item)=>['staff','gate_staff','bus_staff'].includes(item.role));if(staffMembership)setSchoolId(staffMembership.school_id);setRoleMode('staff');}}>Teacher / Staff workspace <ArrowRight size={17}/></button><button className="secondary-button" type="button" onClick={()=>{const parentMembership=memberships.find((item)=>item.role==='parent');setSchoolId(parentMembership?.school_id??guardianSchoolIds[0]??schoolId);setRoleMode('parent');}}>Parent / Guardian workspace <ArrowRight size={17}/></button><button className="login-home-link" type="button" onClick={signOut}>Sign out</button></section></main>;
   return <main className="workspace-shell">
     <header className="workspace-topbar"><Brand /><div className="account-actions">{(canCheckIn || canCheckOut) && activeWorkspace === '' && <button className="icon-button qr-header-button" type="button" onClick={() => setActiveWorkspace('attendance-scan')} aria-label="Scan student QR code" title="Scan student QR code"><svg className="tagin-scan-icon" viewBox="0 0 64 64" width="25" height="25" fill="none" aria-hidden="true"><path d="M8 20V11a3 3 0 0 1 3-3h9M44 8h9a3 3 0 0 1 3 3v9M56 44v9a3 3 0 0 1-3 3h-9M20 56h-9a3 3 0 0 1-3-3v-9M21 25h22v5M21 39h22v-5M8 32h48" stroke="currentColor" strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round"/></svg></button>}{!isSchoolAdmin && !isParent && <span className="user-chip">{profile.full_name}</span>}{hasMultipleWorkspaces&&<button className="secondary-button" type="button" onClick={()=>setRoleMode('choose')}>Switch workspace</button>}<button className="icon-button" onClick={signOut} disabled={busy} aria-label="Sign out"><LogOut size={18} /></button></div></header>
+    <KeepAlive cacheKey={`${currentView}:${roleMode}:${selectedMembership?.id ?? 'none'}:${session.user.id}`}>
     {activeWorkspace === 'reports' && session ? (
       <ReportsWorkspace client={client!} mode={isPlatformAdmin ? 'platform' : isParent ? 'parent' : selectedMembership?.role === 'staff' ? 'teacher' : 'school'} schoolId={selectedMembership?.school_id} schoolName={schoolName} userId={session.user.id} membershipId={selectedMembership?.id} onBack={() => setActiveWorkspace('')} />
     ) : activeWorkspace === '' && isParent && session ? (
@@ -465,7 +466,7 @@ export default function App() {
     ) : activeWorkspace === 'teacher' && selectedMembership?.role === 'staff' ? (
       <TeacherWorkspace client={client!} schoolId={selectedMembership.school_id} schoolName={schoolName} membershipId={selectedMembership.id} onBack={() => setActiveWorkspace('')} />
     ) : (activeWorkspace === 'attendance' || activeWorkspace === 'attendance-scan') && selectedMembership && session ? (
-      <AttendanceWorkspace client={client!} schoolId={selectedMembership.school_id} schoolName={selectedMembership.schools?.name ?? 'Your school'} actorName={profile.full_name} canCheckIn={canCheckIn} canCheckOut={canCheckOut} startInScanMode={activeWorkspace === 'attendance-scan'} onBack={() => setActiveWorkspace('')} />
+      <AttendanceWorkspace client={client!} schoolId={selectedMembership.school_id} schoolName={selectedMembership.schools?.name ?? 'Your school'} actorName={profile.full_name} canCheckIn={canCheckIn} canCheckOut={canCheckOut} startInScanMode={activeWorkspace === 'attendance-scan'} isActive={activeWorkspace === 'attendance' || activeWorkspace === 'attendance-scan'} onBack={() => setActiveWorkspace('')} />
     ) : activeWorkspace === 'students-advanced' && isSchoolAdmin && selectedMembership && session ? (
       <AdvancedStudentWorkspace client={client!} schoolId={selectedMembership.school_id} schoolName={selectedMembership.schools?.name ?? 'Your school'} userId={session.user.id} onBack={() => setActiveWorkspace('')} />
     ) : activeWorkspace === 'students' && isSchoolAdmin && selectedMembership ? (
@@ -509,8 +510,40 @@ export default function App() {
         </div></section>
       </>
     )}
+    </KeepAlive>
     <footer className="workspace-footer"><span>TagIn · Safer school journeys</span><span><CheckCircle2 size={14} /> Secure session</span></footer>
   </main>;
+}
+
+
+function KeepAlive({ cacheKey, children }: { cacheKey: string; children: ReactNode }) {
+  const [cache, setCache] = useState<Record<string, ReactNode>>({});
+  const scrollPositions = useRef(new Map<string, number>());
+  const activeKey = useRef(cacheKey);
+
+  useEffect(() => {
+    const rememberScroll = () => scrollPositions.current.set(activeKey.current, window.scrollY);
+    window.addEventListener('scroll', rememberScroll, { passive: true });
+    return () => window.removeEventListener('scroll', rememberScroll);
+  }, []);
+
+  useEffect(() => {
+    if (activeKey.current === cacheKey) return;
+    scrollPositions.current.set(activeKey.current, window.scrollY);
+    activeKey.current = cacheKey;
+    window.requestAnimationFrame(() => {
+      window.scrollTo({ top: scrollPositions.current.get(cacheKey) ?? 0, behavior: 'auto' });
+    });
+  }, [cacheKey]);
+
+  useEffect(() => {
+    setCache(current => current[cacheKey] === children ? current : { ...current, [cacheKey]: children });
+  }, [cacheKey, children]);
+
+  const entries = { ...cache, [cacheKey]: children };
+  return <>{Object.entries(entries).map(([key, page]) => (
+    <div key={key} style={{ display: key === cacheKey ? 'contents' : 'none' }}>{page}</div>
+  ))}</>;
 }
 
 function openWhatsAppInvitation(phoneNumber: string, message: string) {
