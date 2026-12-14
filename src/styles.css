@@ -724,3 +724,16 @@
 .attendance-departure-verify .attendance-release-heading{align-items:center}
 .attendance-departure-verify .attendance-release-heading .eyebrow{margin:0 0 3px}
 @media(max-width:600px){.attendance-authorised-person .attendance-collector-photo{width:124px!important;height:164px!important;max-width:45%!important;max-height:164px!important}.attendance-pickup-auth-section{padding:8px;margin:8px 0 10px}}
+
+
+/* Reports activity feed: compact daily groups with progressive disclosure. */
+.reports-activity-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:26px}
+.reports-activity-heading h2{margin-bottom:4px}
+.reports-activity-heading p{margin:0;font-size:13px}
+.reports-activity-day{margin:16px 0 22px}
+.reports-activity-day>h3{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px;padding:9px 12px;border-radius:10px;background:var(--surface-soft,#f3f5f7);font-size:14px;font-weight:700}
+.reports-activity-day>h3 span{font-size:12px;font-weight:500;color:var(--muted,#667085)}
+.reports-activity-groups .teacher-student-list{gap:7px}
+.reports-activity-groups .teacher-student-list article{padding:10px 12px;min-height:62px}
+.reports-load-more{display:flex;justify-content:center;padding:8px 0 22px}
+@media(max-width:600px){.reports-activity-day>h3{position:sticky;top:0;z-index:2}.reports-activity-groups .teacher-student-list article{gap:9px;padding:9px}.reports-activity-groups .student-status{font-size:10px}}
