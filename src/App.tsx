@@ -34,7 +34,7 @@ type Membership = {
   school_id: string;
   role: 'school_admin' | 'staff' | 'gate_staff' | 'bus_staff' | 'parent';
   status: 'active' | 'inactive';
-  schools: { name: string; slug: string } | null;
+  schools: { name: string; slug: string; logo_url: string | null } | null;
 };
 export default function App() {
   const client = supabase;
@@ -61,6 +61,7 @@ export default function App() {
   const [showSchoolManagement, setShowSchoolManagement] = useState(() => sessionStorage.getItem('tagin:last-view') === 'school-management');
   const [activeWorkspace, setActiveWorkspace] = useState<Workspace>(() => { const saved=sessionStorage.getItem('tagin:last-view') ?? ''; const allowed: Workspace[]=['teacher','students','attendance','staff','families','family','transport-admin','transport-driver','timetable-admin','timetable-teacher','timetable-parent','scores-admin','scores-teacher','scores-parent','students-advanced','attendance-scan','activity-audit','platform-qr','reports','attendance-report']; return allowed.includes(saved as Workspace)?saved as Workspace:''; });
   const [schools, setSchools] = useState<School[]>([]);
+  const [guardianSchoolBrand, setGuardianSchoolBrand] = useState<{ name: string; slug: string; logo_url: string | null } | null>(null);
   const [platformQrSchool, setPlatformQrSchool] = useState<{ id: string; name: string } | null>(null);
   const [schoolNameInput, setSchoolNameInput] = useState('');
   const [schoolSlugInput, setSchoolSlugInput] = useState('');
@@ -115,7 +116,7 @@ export default function App() {
       setLoading(true); setError('');
       const [profileResult, membershipsResult, guardianResult] = await Promise.all([
         supabaseClient.from('profiles').select('full_name, platform_role, is_active, must_change_password').eq('id', session.user.id).maybeSingle(),
-        supabaseClient.from('school_memberships').select('id, school_id, role, status, schools(name, slug)').eq('user_id', session.user.id).eq('status', 'active'),
+        supabaseClient.from('school_memberships').select('id, school_id, role, status, schools(name, slug, logo_url)').eq('user_id', session.user.id).eq('status', 'active'),
         supabaseClient.from('guardians').select('school_id').eq('user_id', session.user.id),
       ]);
       if (!alive) return;
@@ -207,6 +208,17 @@ export default function App() {
     if(roleMode==='parent') return inSchool.find((membership)=>membership.role==='parent') ?? memberships.find((membership)=>membership.role==='parent') ?? inSchool[0] ?? memberships[0];
     return inSchool[0] ?? memberships[0];
   },[memberships,schoolId,roleMode]);
+
+  useEffect(() => {
+    if (!client || selectedMembership || !guardianSchoolIds.length) { setGuardianSchoolBrand(null); return; }
+    let alive = true;
+    const loadGuardianSchoolBrand = async () => {
+      const { data } = await client.from('schools').select('name,slug,logo_url').eq('id', schoolId || guardianSchoolIds[0]).maybeSingle();
+      if (alive) setGuardianSchoolBrand(data ?? null);
+    };
+    void loadGuardianSchoolBrand();
+    return () => { alive = false; };
+  }, [client, selectedMembership?.school_id, schoolId, guardianSchoolIds.join(',')]);
 
   useEffect(() => {
     if (!client || profile?.platform_role !== 'super_admin' || !showSchoolManagement) return;
@@ -435,11 +447,12 @@ export default function App() {
       : isUnifiedStaff
         ? `School staff · ${staffJobTitle}`
         : selectedMembership?.role?.replaceAll('_', ' ') ?? 'School member';
-  const schoolName = selectedMembership?.schools?.name ?? (isPlatformAdmin ? 'All schools' : 'No active school');
+  const schoolName = selectedMembership?.schools?.name ?? guardianSchoolBrand?.name ?? (isPlatformAdmin ? 'All schools' : 'No active school');
+  const schoolLogoUrl = selectedMembership?.schools?.logo_url ?? guardianSchoolBrand?.logo_url ?? null;
   const isAttendanceOnlyDemo = selectedMembership?.schools?.slug === 'tagin-demo-academy' || schoolName === 'TagIn Demo Academy';
   if (hasMultipleWorkspaces && roleMode === 'choose') return <main className="auth-shell"><Brand /><section className="auth-card"><div className="auth-icon"><Users size={25}/></div><p className="eyebrow">ONE TAGIN ACCOUNT · TWO WORKSPACES</p><h1>Where would you like to go?</h1><p className="muted">Your account is connected to this school as both a staff member and a parent. Choose the workspace you want to open.</p><button className="primary-button" type="button" onClick={()=>{const staffMembership=memberships.find((item)=>['staff','gate_staff','bus_staff'].includes(item.role));if(staffMembership)setSchoolId(staffMembership.school_id);setRoleMode('staff');}}>Teacher / Staff workspace <ArrowRight size={17}/></button><button className="secondary-button" type="button" onClick={()=>{const parentMembership=memberships.find((item)=>item.role==='parent');setSchoolId(parentMembership?.school_id??guardianSchoolIds[0]??schoolId);setRoleMode('parent');}}>Parent / Guardian workspace <ArrowRight size={17}/></button><button className="login-home-link" type="button" onClick={signOut}>Sign out</button></section></main>;
   return <main className="workspace-shell">
-    <header className="workspace-topbar"><Brand /><div className="account-actions">{(canCheckIn || canCheckOut) && activeWorkspace === '' && <button className="icon-button qr-header-button" type="button" onClick={() => setActiveWorkspace('attendance-scan')} aria-label="Scan student QR code" title="Scan student QR code"><svg className="tagin-scan-icon" viewBox="0 0 64 64" width="25" height="25" fill="none" aria-hidden="true"><path d="M8 20V11a3 3 0 0 1 3-3h9M44 8h9a3 3 0 0 1 3 3v9M56 44v9a3 3 0 0 1-3 3h-9M20 56h-9a3 3 0 0 1-3-3v-9M21 25h22v5M21 39h22v-5M8 32h48" stroke="currentColor" strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round"/></svg></button>}{!isSchoolAdmin && !isParent && <span className="user-chip">{profile.full_name}</span>}{hasMultipleWorkspaces&&<button className="secondary-button" type="button" onClick={()=>setRoleMode('choose')}>Switch workspace</button>}<button className="icon-button" onClick={signOut} disabled={busy} aria-label="Sign out"><LogOut size={18} /></button></div></header>
+    <header className="workspace-topbar">{!isPlatformAdmin && (selectedMembership || guardianSchoolBrand) ? <div className="school-workspace-brand">{schoolLogoUrl ? <img src={schoolLogoUrl} alt={schoolName + " logo"} /> : <span className="school-workspace-brand-fallback">{schoolName.slice(0,1).toUpperCase()}</span>}<span>{schoolName}</span><small>Powered by TagIn</small></div> : <Brand />}<div className="account-actions">{(canCheckIn || canCheckOut) && activeWorkspace === '' && <button className="icon-button qr-header-button" type="button" onClick={() => setActiveWorkspace('attendance-scan')} aria-label="Scan student QR code" title="Scan student QR code"><svg className="tagin-scan-icon" viewBox="0 0 64 64" width="25" height="25" fill="none" aria-hidden="true"><path d="M8 20V11a3 3 0 0 1 3-3h9M44 8h9a3 3 0 0 1 3 3v9M56 44v9a3 3 0 0 1-3 3h-9M20 56h-9a3 3 0 0 1-3-3v-9M21 25h22v5M21 39h22v-5M8 32h48" stroke="currentColor" strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round"/></svg></button>}{!isSchoolAdmin && !isParent && <span className="user-chip">{profile.full_name}</span>}{hasMultipleWorkspaces&&<button className="secondary-button" type="button" onClick={()=>setRoleMode('choose')}>Switch workspace</button>}<button className="icon-button" onClick={signOut} disabled={busy} aria-label="Sign out"><LogOut size={18} /></button></div></header>
     <KeepAlive cacheKey={`${currentView}:${roleMode}:${selectedMembership?.id ?? 'none'}:${session.user.id}`}>
     {activeWorkspace === 'attendance-report' && isSchoolAdmin && selectedMembership ? (
       <AttendanceReportWorkspace client={client!} schoolId={selectedMembership.school_id} schoolName={schoolName} onBack={() => setActiveWorkspace('')} />
@@ -491,7 +504,7 @@ export default function App() {
       </section>
     ) : (
       <>
-        <section className={`welcome-panel ${isSchoolAdmin ? 'school-admin-welcome' : ''}`}>{isSchoolAdmin ? <><div className="school-identity-copy"><p className="eyebrow">SCHOOL WORKSPACE</p><h1>{schoolName}</h1><p className="school-admin-name">{profile.full_name}</p><p className="school-admin-role">School Admin</p></div><div className="welcome-mark school-identity-mark"><GraduationCap size={46} /></div></> : <><div><p className="eyebrow">{isUnifiedStaff?'TEACHER / STAFF WORKSPACE':'YOUR TAGIN WORKSPACE'}</p><h1>Hello, {profile.full_name.split(' ')[0]}.</h1><p className="muted">Your school day, connected.</p></div><div className="welcome-mark"><GraduationCap size={42} /></div></>}</section>
+        <section className={"welcome-panel school-admin-welcome"}><div className="school-identity-copy"><p className="eyebrow">{isParent ? "FAMILY WORKSPACE" : isSchoolAdmin ? "SCHOOL ADMINISTRATION" : "SCHOOL WORKSPACE"}</p><h1>Welcome, {profile.full_name.split(" ")[0]}.</h1><p className="school-admin-name">{schoolName}</p><p className="school-admin-role">{role}</p></div><div className="welcome-mark school-identity-mark">{schoolLogoUrl ? <img src={schoolLogoUrl} alt={schoolName + " logo"} /> : <GraduationCap size={46} />}</div></section>
         {(canCheckIn || canCheckOut) && <section className="dashboard-scan-cta"><button className="dashboard-scan-button" type="button" onClick={() => setActiveWorkspace('attendance-scan')}><span className="dashboard-scan-icon"><QrCode size={27}/></span><span className="dashboard-scan-copy"><strong>SCAN HERE</strong><small>Scan a student QR code for arrival, departure or pickup verification.</small></span><ArrowRight className="dashboard-scan-arrow" size={21}/></button></section>}
         {!isSchoolAdmin && <section className="workspace-meta"><div><span className="meta-label">ACCESS LEVEL</span><strong>{role}</strong></div><div><span className="meta-label">SCHOOL</span>{memberships.length > 1 ? <select aria-label="Select school" value={selectedMembership?.school_id ?? ""} onChange={(event) => setSchoolId(event.target.value)}>{memberships.map((item) => <option key={item.school_id} value={item.school_id}>{item.schools?.name ?? item.school_id}</option>)}</select> : <strong>{schoolName}</strong>}</div></section>}
         {error && <p className="form-error" role="alert">{error}</p>}
