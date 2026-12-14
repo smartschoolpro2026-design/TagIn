@@ -75,6 +75,7 @@ export function FeatureSubscriptionPanel(props: Props) {
     const { error: saveError } = await client.from('school_feature_entitlements').upsert({
       school_id: schoolId, feature_key: key, is_active: active,
       activated_at: active ? new Date().toISOString() : null,
+      expires_at: null,
       updated_by: userId, updated_at: new Date().toISOString(),
     }, { onConflict: 'school_id,feature_key' });
     if (saveError) setError('The feature setting could not be saved. Please try again.');
@@ -90,7 +91,7 @@ export function FeatureSubscriptionPanel(props: Props) {
     if (decision === 'approved') {
       const { error: entitlementError } = await client.from('school_feature_entitlements').upsert({
         school_id: schoolId, feature_key: request.feature_key, is_active: true,
-        activated_at: new Date().toISOString(), updated_by: userId, updated_at: new Date().toISOString(),
+        activated_at: new Date().toISOString(), expires_at: null, updated_by: userId, updated_at: new Date().toISOString(),
       }, { onConflict: 'school_id,feature_key' });
       if (entitlementError) { setError('The feature could not be activated. The request remains pending.'); setBusyKey(''); return; }
     }
