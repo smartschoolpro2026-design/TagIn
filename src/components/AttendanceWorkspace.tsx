@@ -1,7 +1,7 @@
 import { useEffect,useMemo,useRef,useState } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { ArrowLeft,BusFront,Camera,CheckCircle2,LogIn,LogOut,Search,ShieldCheck,UserRound,X } from 'lucide-react';
-type Student={id:string;full_name:string;class_name:string|null;level:string|null;uses_bus:boolean};
+type Student={id:string;full_name:string;class_name:string|null;level:string|null;uses_bus?:boolean};
 type Event={id:string;student_id:string;event_type:'check_in'|'check_out';created_at:string;collected_by_name:string|null;scanned_by:string};
 type Props={client:SupabaseClient;schoolId:string;schoolName:string;actorName:string;canCheckIn:boolean;canCheckOut:boolean;onBack:()=>void;startInScanMode?:boolean};
 type DetectedCode={rawValue:string};
