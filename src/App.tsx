@@ -537,8 +537,8 @@ function KeepAlive({ cacheKey, children }: { cacheKey: string; children: ReactNo
   }, [cacheKey]);
 
   useEffect(() => {
-    setCache(current => current[cacheKey] === children ? current : { ...current, [cacheKey]: children });
-  }, [cacheKey, children]);
+    setCache(current => current[cacheKey] ? current : { ...current, [cacheKey]: children });
+  }, [cacheKey]);
 
   const entries = { ...cache, [cacheKey]: children };
   return <>{Object.entries(entries).map(([key, page]) => (
