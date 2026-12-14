@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: tagin-cloudflare-production
+  group: tagin-cloudflare-production-v2
   cancel-in-progress: true
 
 jobs:
