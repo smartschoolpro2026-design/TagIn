@@ -1721,3 +1721,68 @@ body .workspace-section .workspace-card-button:focus-visible{
   .workspace-section{padding:34px 0 42px}
   .workspace-section h2{font-size:clamp(23px,6vw,28px)}
 }
+
+
+/* Final workspace readability corrections: override legacy welcome styles with the correct contrast. */
+body .school-admin-welcome .school-identity-copy .eyebrow{
+  color:#315f48!important;
+  text-shadow:none!important;
+  opacity:1!important;
+}
+body .school-admin-welcome .school-identity-copy h1{
+  color:#12382d!important;
+  text-shadow:none!important;
+  opacity:1!important;
+}
+body .school-admin-welcome .school-identity-copy .school-admin-name{
+  color:#244638!important;
+  text-shadow:none!important;
+  opacity:1!important;
+}
+body .school-admin-welcome .school-identity-copy .school-admin-role{
+  color:#365d49!important;
+  text-shadow:none!important;
+  opacity:1!important;
+}
+body .platform-admin-welcome .school-identity-copy h1{
+  color:#14264b!important;
+  text-shadow:none!important;
+}
+body .workspace-meta .meta-label{
+  color:#42536f!important;
+  font-weight:800!important;
+  opacity:1!important;
+}
+body .workspace-meta strong,
+body .workspace-meta select{
+  color:#1d3156!important;
+  font-weight:800!important;
+  opacity:1!important;
+}
+body .workspace-section>.eyebrow{
+  color:#29466f!important;
+  font-weight:850!important;
+  opacity:1!important;
+}
+body .workspace-section h2{
+  color:#14264b!important;
+  opacity:1!important;
+}
+body .workspace-section .workspace-grid{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))!important;
+  gap:24px!important;
+}
+body .workspace-section .workspace-card h3{
+  color:#142449!important;
+  opacity:1!important;
+}
+body .workspace-section .workspace-card p{
+  color:#354766!important;
+  opacity:1!important;
+}
+@media(max-width:700px){
+  body .workspace-section .workspace-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:16px!important;
+  }
+}
