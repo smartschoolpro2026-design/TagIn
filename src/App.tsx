@@ -20,8 +20,9 @@ import { TeacherWorkspace } from './components/TeacherWorkspace';
 import { SchoolPortalLogin } from './components/SchoolPortalLogin';
 import { ReportsWorkspace } from './components/ReportsWorkspace';
 import { AttendanceReportWorkspace } from './components/AttendanceReportWorkspace';
+import { FeatureSubscriptionPanel, FeatureLockedNotice } from './components/FeatureSubscriptionPanel';
 
-type Workspace = 'teacher' | 'students' | 'attendance' | 'staff' | 'families' | 'family' | 'transport-admin' | 'transport-driver' | 'timetable-admin' | 'timetable-teacher' | 'timetable-parent' | 'scores-admin' | 'scores-teacher' | 'scores-parent' | 'students-advanced' | 'attendance-scan' | 'activity-audit' | 'platform-qr' | 'reports' | 'attendance-report' | '';
+type Workspace = 'teacher' | 'students' | 'attendance' | 'staff' | 'families' | 'family' | 'transport-admin' | 'transport-driver' | 'timetable-admin' | 'timetable-teacher' | 'timetable-parent' | 'scores-admin' | 'scores-teacher' | 'scores-parent' | 'students-advanced' | 'attendance-scan' | 'activity-audit' | 'platform-qr' | 'reports' | 'attendance-report' | 'platform-features' | '';
 type Profile = {
   full_name: string;
   platform_role: 'user' | 'super_admin';
@@ -76,6 +77,9 @@ export default function App() {
   const [adminPhone, setAdminPhone] = useState('');
   const [createdAdmin, setCreatedAdmin] = useState<{ fullName: string; phone: string; temporaryPassword: string } | null>(null);
   const [demoCredentials, setDemoCredentials] = useState<{ school: { id: string; name: string; slug: string }; credentials: { role: string; fullName: string; phone: string; password: string }[]; summary: Record<string, unknown>; note: string } | null>(null);
+  const [platformFeatureSchool, setPlatformFeatureSchool] = useState<{ id: string; name: string } | null>(null);
+  const [schoolFeatureAccess, setSchoolFeatureAccess] = useState<Record<string, boolean>>({});
+  const [featureAccessLoaded, setFeatureAccessLoaded] = useState(false);
 
   useEffect(() => {
     if (!client) { setLoading(false); return; }
@@ -213,6 +217,26 @@ export default function App() {
     if(roleMode==='parent') return inSchool.find((membership)=>membership.role==='parent') ?? memberships.find((membership)=>membership.role==='parent') ?? inSchool[0] ?? memberships[0];
     return inSchool[0] ?? memberships[0];
   },[memberships,schoolId,roleMode]);
+
+  useEffect(() => {
+    const targetSchoolId = selectedMembership?.school_id ?? guardianSchoolIds[0] ?? '';
+    if (!client || !targetSchoolId) { setSchoolFeatureAccess({}); setFeatureAccessLoaded(true); return; }
+    let alive = true;
+    setFeatureAccessLoaded(false);
+    const loadFeatureAccess = async () => {
+      const { data, error: featureError } = await client.from('school_feature_entitlements').select('feature_key,is_active,expires_at').eq('school_id', targetSchoolId);
+      if (!alive) return;
+      if (featureError) setSchoolFeatureAccess({});
+      else {
+        const next: Record<string, boolean> = {};
+        for (const item of data ?? []) next[item.feature_key] = Boolean(item.is_active && (!item.expires_at || new Date(item.expires_at).getTime() > Date.now()));
+        setSchoolFeatureAccess(next);
+      }
+      setFeatureAccessLoaded(true);
+    };
+    void loadFeatureAccess();
+    return () => { alive = false; };
+  }, [client, selectedMembership?.school_id, guardianSchoolIds.join(','), accountReload]);
 
   const filteredSchools = useMemo(() => {
     const query = schoolSearch.trim().toLowerCase();
@@ -499,15 +523,27 @@ export default function App() {
     'transport-admin': 'Transport Management', 'transport-driver': 'Transport', families: 'Parents & Guardians',
     family: 'My Family', staff: 'Staff Management', teacher: 'My Classes', attendance: 'Attendance',
     'attendance-scan': 'Attendance Scanner', 'students-advanced': 'Student Management',
-    students: 'Student Management', 'platform-qr': 'Manage QR Access'
+    students: 'Student Management', 'platform-qr': 'Manage QR Access', 'platform-features': 'School Feature Access'
   };
   const stickySectionTitle = showSchoolManagement ? 'School Management' : workspaceTitles[activeWorkspace] ?? '';
+  const requiredFeatureForWorkspace = activeWorkspace.startsWith('scores-') ? 'assessments' : activeWorkspace.startsWith('timetable-') ? 'timetable' : activeWorkspace.startsWith('transport-') ? 'transport' : null;
+  const openSchoolFeature = (key: 'assessments' | 'timetable' | 'transport') => {
+    if (key === 'assessments') setActiveWorkspace(isSchoolAdmin ? 'scores-admin' : isParent ? 'scores-parent' : 'scores-teacher');
+    else if (key === 'timetable') setActiveWorkspace(isSchoolAdmin ? 'timetable-admin' : isParent ? 'timetable-parent' : 'timetable-teacher');
+    else setActiveWorkspace(isSchoolAdmin ? 'transport-admin' : 'transport-driver');
+  };
   if (hasMultipleWorkspaces && roleMode === 'choose') return <main className="auth-shell"><Brand /><section className="auth-card"><div className="auth-icon"><Users size={25}/></div><p className="eyebrow">ONE TAGIN ACCOUNT · TWO WORKSPACES</p><h1>Where would you like to go?</h1><p className="muted">Your account is connected to this school as both a staff member and a parent. Choose the workspace you want to open.</p><button className="primary-button" type="button" onClick={()=>{const staffMembership=memberships.find((item)=>['staff','gate_staff','bus_staff'].includes(item.role));if(staffMembership)setSchoolId(staffMembership.school_id);setRoleMode('staff');}}>Teacher / Staff workspace <ArrowRight size={17}/></button><button className="secondary-button" type="button" onClick={()=>{const parentMembership=memberships.find((item)=>item.role==='parent');setSchoolId(parentMembership?.school_id??guardianSchoolIds[0]??schoolId);setRoleMode('parent');}}>Parent / Guardian workspace <ArrowRight size={17}/></button><button className="login-home-link" type="button" onClick={signOut}>Sign out</button></section></main>;
   return <main className={"workspace-shell" + (isDemoSchool ? " demo-school-theme" : "")}>
     <header className="workspace-topbar"><div className="account-actions">{hasMultipleWorkspaces&&<button className="secondary-button" type="button" onClick={()=>setRoleMode('choose')}>Switch workspace</button>}<button className="sign-out-button" type="button" onClick={signOut} disabled={busy} aria-label="Sign out"><LogOut size={19} /><strong>SIGN OUT</strong></button></div></header>
     <KeepAlive cacheKey={`${currentView}:${roleMode}:${selectedMembership?.id ?? 'none'}:${session.user.id}`}>
        {(stickySectionTitle || activeWorkspace) && <div className="workspace-sticky-heading" role="heading" aria-level={1}><span>{stickySectionTitle || 'Workspace'}</span></div>}
-    {activeWorkspace === 'attendance-report' && isSchoolAdmin && selectedMembership ? (
+    {activeWorkspace === 'platform-features' && isPlatformAdmin && platformFeatureSchool ? (
+      <FeatureSubscriptionPanel client={client!} schoolId={platformFeatureSchool.id} schoolName={platformFeatureSchool.name} userId={session.user.id} mode="platform" onBack={() => { setActiveWorkspace(''); setShowSchoolManagement(true); setAccountReload(value => value + 1); }} />
+    ) : requiredFeatureForWorkspace && !featureAccessLoaded ? (
+      <section className="feature-locked-page"><p>Checking your school’s feature access…</p></section>
+    ) : requiredFeatureForWorkspace && !schoolFeatureAccess[requiredFeatureForWorkspace] ? (
+      <FeatureLockedNotice featureKey={requiredFeatureForWorkspace} onBack={() => setActiveWorkspace('')} />
+    ) : activeWorkspace === 'attendance-report' && isSchoolAdmin && selectedMembership ? (
       <AttendanceReportWorkspace client={client!} schoolId={selectedMembership.school_id} schoolName={schoolName} onBack={() => setActiveWorkspace('')} />
     ) : activeWorkspace === 'reports' && session ? (
       <ReportsWorkspace client={client!} mode={isPlatformAdmin ? 'platform' : isParent ? 'parent' : selectedMembership?.role === 'staff' ? 'teacher' : 'school'} schoolId={selectedMembership?.school_id} schoolName={schoolName} userId={session.user.id} membershipId={selectedMembership?.id} onOpenAttendance={isSchoolAdmin ? () => setActiveWorkspace('attendance-report') : undefined} onBack={() => setActiveWorkspace('')} />
@@ -605,6 +641,7 @@ export default function App() {
                 <div className="school-actions-popover">
                   <label className="school-menu-item">{school.logo_url ? 'Change logo' : 'Upload logo'}<input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" disabled={busy} onChange={(event) => { void uploadSchoolLogo(school, event.target.files?.[0]); event.currentTarget.value = ''; }}/></label>
                   <button type="button" className="school-menu-item" onClick={() => void copySchoolPortalLink(school)}>{copiedSchoolId === school.id ? 'Copied!' : 'Copy portal link'}</button>
+                  <button type="button" className="school-menu-item" onClick={() => { setPlatformFeatureSchool({ id: school.id, name: school.name }); setError(''); setShowSchoolManagement(false); setActiveWorkspace('platform-features'); }}>Manage feature access</button>
                   <button type="button" className="school-menu-item" disabled={busy || school.status !== 'active'} onClick={() => { setPlatformQrSchool({ id: school.id, name: school.name }); setError(''); setShowSchoolManagement(false); setActiveWorkspace('platform-qr'); }}>Student QR passes</button>
                   <button type="button" className="school-menu-item" disabled={busy} onClick={() => void toggleSchoolStatus(school)}>{school.status === 'active' ? 'Suspend school' : 'Reactivate school'}</button>
                   {school.status === 'active' && <button type="button" className="school-menu-item" onClick={() => { setAdminSchoolId(adminSchoolId === school.id ? '' : school.id); setCreatedAdmin(null); setError(''); }}> {adminSchoolId === school.id ? 'Close admin form' : 'Assign administrator'}</button>}
@@ -629,23 +666,16 @@ export default function App() {
         {isPlatformAdmin ? <section className="welcome-panel platform-admin-welcome"><div className="school-identity-copy"><h1>Welcome, {profile.full_name.split(" ")[0]}.</h1><p className="school-admin-role">{role}</p></div></section> : <section className="welcome-panel school-admin-welcome"><div className="school-identity-copy">{!isSchoolAdmin && <p className="eyebrow">{isParent ? "PARENT" : "SCHOOL WORKSPACE"}</p>}<h1>Welcome, {profile.full_name.split(" ")[0]}.</h1><p className="school-admin-role">{role}</p></div><div className="school-welcome-brand"><div className="welcome-mark school-identity-mark">{schoolLogoUrl ? <img src={schoolLogoUrl} alt={schoolName + " logo"} /> : <GraduationCap size={46} />}</div><strong>{schoolName}</strong></div></section>}
         {error && <p className="form-error" role="alert">{error}</p>}
         <section className="workspace-section"><p className="eyebrow">YOUR WORKSPACE</p><h2>{isPlatformAdmin ? 'Platform overview' : isSchoolAdmin ? 'School Admin Workspace' : isParent ? 'Parent / Guardian Workspace' : selectedMembership?.role === 'gate_staff' ? 'Gate Staff Workspace' : selectedMembership?.role === 'bus_staff' ? 'Bus Staff Workspace' : isUnifiedStaff ? `${staffJobTitle || 'School Staff'} Workspace` : `${role.replace(/^./, character => character.toUpperCase())} Workspace`}</h2><div className="workspace-grid">
+          {(selectedMembership || isParent && guardianSchoolIds[0]) && <FeatureSubscriptionPanel client={client!} schoolId={selectedMembership?.school_id ?? guardianSchoolIds[0]} schoolName={selectedMembership?.schools?.name ?? schoolName} userId={session.user.id} mode="school" membershipRole={selectedMembership?.role ?? (isParent ? 'parent' : 'staff')} onOpenFeature={openSchoolFeature} />}
           {isPlatformAdmin && <WorkspaceCard icon={<ShieldCheck />} title="School management" description="Create and manage school workspaces and administrators." actionLabel="Manage schools" onAction={() => { setError(''); setShowSchoolManagement(true); }} />}
           {isSchoolAdmin && <WorkspaceCard icon={<Users />} title="Student Management" description="Register students, assign classes and teachers, manage student records and access advanced options." actionLabel="Manage students" onAction={() => setActiveWorkspace('students')} />}
           {isUnifiedStaff && <WorkspaceCard icon={<BookOpen />} title="My classes" description="Open your assigned class registers and add new students to your classes." actionLabel="Open my classes" onAction={() => setActiveWorkspace('teacher')} />}
           {isSchoolAdmin && <WorkspaceCard icon={<Users />} title="Staff management" description="Create teacher and gate staff accounts, manage access and review staff permissions." actionLabel="Manage staff" onAction={() => setActiveWorkspace('staff')} />}
           {isSchoolAdmin && <WorkspaceCard icon={<HeartHandshake />} title="Parents and guardians" description="Create parent logins and securely link each family to its student records." actionLabel="Manage families" onAction={() => setActiveWorkspace('families')} />}
 
-          {isSchoolAdmin && !isAttendanceOnlyDemo && <WorkspaceCard icon={<Award />} title="Scores & assessments" description="Create assessments, manage class scores and publish results to parents." actionLabel="Manage assessments" onAction={() => setActiveWorkspace('scores-admin')} />}
-          {selectedMembership?.role === 'staff' && !isAttendanceOnlyDemo && <WorkspaceCard icon={<Award />} title="My assessments" description="Enter scores for assessments assigned to your teacher account." actionLabel="Open assessments" onAction={() => setActiveWorkspace('scores-teacher')} />}
-          {isSchoolAdmin && !isAttendanceOnlyDemo && <WorkspaceCard icon={<ClipboardList />} title="Timetable management" description="Create weekly class schedules, assign teachers and organise lesson times." actionLabel="Manage timetable" onAction={() => setActiveWorkspace('timetable-admin')} />}
-          {isUnifiedStaff && !isAttendanceOnlyDemo && <WorkspaceCard icon={<ClipboardList />} title="My teaching timetable" description="View the lessons assigned to your teacher account." actionLabel="View timetable" onAction={() => setActiveWorkspace('timetable-teacher')} />}
-          {isSchoolAdmin && <WorkspaceCard icon={<BusFront />} title="Transport management" description="Manage school vehicles, routes, stops, drivers and student allocations." actionLabel="Manage transport" onAction={() => setActiveWorkspace('transport-admin')} />}
-          {selectedMembership?.role === 'bus_staff' && <WorkspaceCard icon={<BusFront />} title="My bus route" description="Driver or assistant: scan students at each transport handover." actionLabel="Open bus crew workspace" onAction={() => setActiveWorkspace('transport-driver')} />}
           {(isPlatformAdmin || isSchoolAdmin) && <WorkspaceCard icon={<ShieldCheck />} title="Activity & Audit Centre" description={isPlatformAdmin ? "Investigate actions and record changes across every registered school." : "Review who changed records and who performed school activities."} actionLabel="View activity logs" onAction={() => setActiveWorkspace('activity-audit')} />}
           {(isPlatformAdmin || isSchoolAdmin || isUnifiedStaff || selectedMembership?.role === 'gate_staff' || selectedMembership?.role === 'bus_staff') && <WorkspaceCard icon={<ClipboardList />} title="Reports and overview" description="Review attendance, student movement and operational activity." actionLabel="Open reports" onAction={() => setActiveWorkspace('reports')} />}
           {isSchoolAdmin && <WorkspaceCard icon={<ClipboardList />} title="Attendance Report" description="Review daily attendance by class, see student arrival and departure times, and export class reports." actionLabel="Open attendance report" onAction={() => setActiveWorkspace('attendance-report')} />}
-          {isParent && !isAttendanceOnlyDemo && (selectedMembership?.role === 'parent' || guardianSchoolIds.length > 0) && <WorkspaceCard icon={<Award />} title="Children's results" description="View published assessment scores and teacher remarks for your linked children." actionLabel="View results" onAction={() => setActiveWorkspace('scores-parent')} />}
-          {isParent && !isAttendanceOnlyDemo && (selectedMembership?.role === 'parent' || guardianSchoolIds.length > 0) && <WorkspaceCard icon={<CalendarDays />} title="Children's timetable" description="View the weekly class schedule for your linked children." actionLabel="View timetable" onAction={() => setActiveWorkspace('timetable-parent')} />}
           {isParent && <WorkspaceCard icon={<Bell />} title="Family updates" description="View your linked children's school arrival, departure, and attendance notifications." actionLabel="Open family portal" onAction={() => setActiveWorkspace('family')} />}
           {!isPlatformAdmin && !selectedMembership && !isParent && <WorkspaceCard icon={<ShieldCheck />} title="No school assigned" description="Your account is active, but no active school membership was found. Contact your administrator." />}
         </div></section>
