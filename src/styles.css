@@ -1274,3 +1274,124 @@
 .forgot-password-link:hover{color:#258f91}
 .school-portal-card{border:1px solid #e1e5f2!important;border-radius:24px!important;box-shadow:0 24px 70px rgba(35,42,83,.13)!important}
 .school-portal-shell{background:radial-gradient(ellipse at 8% 12%,rgba(82,119,232,.15),transparent 32%),radial-gradient(ellipse at 92% 18%,rgba(40,169,158,.14),transparent 30%),linear-gradient(145deg,#fafbff,#f0f2fa)!important}
+
+
+/* TagIn sharp interface pass — crisp surfaces, readable type and consistent spacing. */
+:root{
+  --tagin-ink:#202744;
+  --tagin-muted:#64708a;
+  --tagin-line:#d9dfed;
+  --tagin-surface:#ffffff;
+  --tagin-canvas:#f5f7fc;
+  --tagin-blue:#5277e8;
+  --tagin-violet:#8060d2;
+  --tagin-teal:#238f91;
+  --tagin-coral:#d8758a;
+  --tagin-gold:#c9953f;
+}
+html{scroll-behavior:smooth}
+body{
+  color:var(--tagin-ink);
+  background:var(--tagin-canvas);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:geometricPrecision;
+}
+*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+button,input,select,textarea{font-family:'DM Sans',Arial,sans-serif}
+:focus-visible{outline:3px solid rgba(82,119,232,.34)!important;outline-offset:2px}
+.workspace-shell{max-width:1440px!important;padding-left:clamp(18px,3.5vw,48px)!important;padding-right:clamp(18px,3.5vw,48px)!important}
+.workspace-topbar{border-bottom:1px solid var(--tagin-line)!important;background:#fff}
+.welcome-panel,.welcome-panel.school-admin-welcome,.parent-welcome,.family-heading,.teacher-workspace-heading,.staff-heading,.student-page-heading,.transport-heading{
+  border:1px solid var(--tagin-line)!important;
+  border-radius:18px!important;
+  padding:clamp(22px,3vw,34px)!important;
+  margin:26px 0 22px!important;
+  background:linear-gradient(112deg,#fff 0%,#f2f4ff 48%,#eef9f7 100%)!important;
+  box-shadow:0 2px 5px rgba(28,38,76,.045)!important;
+}
+.welcome-panel h1,.welcome-panel.school-admin-welcome h1,.parent-welcome h1,.family-heading h1,.teacher-workspace-heading h1,.staff-heading h1,.student-page-heading h1,.transport-heading h1{
+  color:var(--tagin-ink)!important;
+  letter-spacing:-.035em!important;
+  line-height:1.12!important;
+  text-wrap:balance;
+}
+.eyebrow{color:#5966b4!important;letter-spacing:1.15px!important;font-weight:800!important}
+.muted,.workspace-card p{color:var(--tagin-muted)!important}
+.workspace-meta,.workspace-card,.management-panel,.family-summary-card,.staff-stat-card,.student-stat-card,.transport-stat-card,.report-card,.report-stat-card,.attendance-panel,.student-panel,.staff-panel,.family-panel,.transport-panel,.timetable-panel,.scores-panel,.audit-panel{
+  border:1px solid var(--tagin-line)!important;
+  border-radius:14px!important;
+  background:#fff!important;
+  box-shadow:0 1px 3px rgba(28,38,76,.045)!important;
+}
+.workspace-section{padding-top:28px!important}
+.workspace-section h2,.management-heading h2{color:var(--tagin-ink)!important;letter-spacing:-.025em!important}
+.workspace-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr))!important;gap:16px!important}
+.workspace-card{min-height:190px!important;padding:22px!important;text-align:left!important}
+.workspace-card-button{width:100%;color:inherit;cursor:pointer;transition:border-color .15s ease,box-shadow .15s ease!important}
+.workspace-card-button:hover,.workspace-card-button:focus-visible{
+  border-color:#aebbe9!important;
+  box-shadow:0 5px 14px rgba(46,59,116,.08)!important;
+  transform:none!important;
+}
+.workspace-card-icon{border:1px solid #dce2f4!important;background:#eef1ff!important;color:#536bc2!important}
+.workspace-card:nth-child(6n+2) .workspace-card-icon{background:#f2edff!important;border-color:#e4daf9!important;color:#805bc1!important}
+.workspace-card:nth-child(6n+3) .workspace-card-icon{background:#fff0f2!important;border-color:#f4dce2!important;color:#bd687b!important}
+.workspace-card:nth-child(6n+4) .workspace-card-icon{background:#eaf8f5!important;border-color:#d5eee8!important;color:#23877f!important}
+.workspace-card:nth-child(6n+5) .workspace-card-icon{background:#fff6e7!important;border-color:#f1e4c9!important;color:#a77831!important}
+.workspace-card h3{color:#293250!important;font-size:17px!important;letter-spacing:-.015em}
+.module-action{background:#f1f3ff!important;border:1px solid #dce1f4!important;color:#4d5fae!important;box-shadow:none!important;font-weight:750!important}
+.primary-button,.school-portal-submit,.dashboard-scan-button,.public-primary{
+  filter:none!important;
+  text-shadow:none!important;
+  box-shadow:0 2px 5px rgba(48,62,128,.12)!important;
+}
+.primary-button:hover,.school-portal-submit:hover,.dashboard-scan-button:hover,.public-primary:hover{filter:none!important;transform:translateY(-1px)}
+.secondary-button,.icon-button{
+  border:1px solid #d5dced!important;
+  background:#fff!important;
+  color:#45578f!important;
+  box-shadow:none!important;
+}
+input,select,textarea{
+  color:#202744!important;
+  border-color:#d3daea!important;
+  background:#fff!important;
+  border-radius:9px!important;
+  box-shadow:none;
+}
+input::placeholder,textarea::placeholder{color:#929bb0!important;opacity:1}
+input:focus,select:focus,textarea:focus{
+  border-color:#7188df!important;
+  box-shadow:0 0 0 3px rgba(82,119,232,.12)!important;
+  outline:none!important;
+}
+label{color:#394766!important;font-weight:650}
+table{border-collapse:separate;border-spacing:0;width:100%}
+th{color:#46547d!important;background:#f3f5fb!important;font-weight:750}
+td,th{border-color:#e1e5f0!important}
+.status-pill,.status-badge{font-weight:750!important;letter-spacing:.01em}
+.form-error{border-color:#efc9ce!important;background:#fff5f6!important;color:#a33e54!important}
+.empty-state{border:1px dashed #cbd3e6!important;border-radius:12px!important;background:#fafbff!important;color:#68738e!important;padding:22px!important}
+.workspace-footer{border-top-color:var(--tagin-line)!important;color:#7c879e!important}
+.auth-shell,.school-portal-shell{background:linear-gradient(135deg,#f7f8fd,#f1f3fb 55%,#f8f6fb)!important}
+.auth-card,.school-portal-card{
+  background:#fff!important;
+  border:1px solid #dce1ee!important;
+  border-radius:18px!important;
+  box-shadow:0 8px 24px rgba(34,43,82,.075)!important;
+}
+.public-nav{background:#fff!important}
+.public-feature-grid article:hover,.family-summary-card:hover,.family-summary-card.selected,.staff-stats button:hover{
+  transform:none!important;
+  box-shadow:0 4px 12px rgba(38,49,99,.075)!important;
+}
+.public-preview,.preview-window,.preview-float{box-shadow:0 5px 18px rgba(35,42,83,.08)!important}
+@media(max-width:700px){
+  .workspace-shell{padding-left:16px!important;padding-right:16px!important}
+  .welcome-panel,.welcome-panel.school-admin-welcome,.parent-welcome,.family-heading,.teacher-workspace-heading,.staff-heading,.student-page-heading,.transport-heading{
+    margin:16px 0!important;padding:20px!important;border-radius:14px!important
+  }
+  .workspace-card{min-height:unset!important;padding:18px!important}
+  .workspace-section{padding:26px 0 36px!important}
+  .management-panel{padding:17px!important}
+}
