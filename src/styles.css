@@ -932,3 +932,51 @@
   .attendance-class-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
   .attendance-report-workspace .attendance-report-toolbar{align-items:flex-start;flex-direction:column}
 }
+
+
+/* Unified TagIn dashboard design system — applied across every role workspace. */
+:root{--tagin-ink:#172554;--tagin-blue:#2563eb;--tagin-violet:#6d28d9;--tagin-teal:#0f9f9a;--tagin-coral:#f97365;--tagin-surface:#f6f8ff}
+.parent-dashboard,.family-workspace,.teacher-workspace,.staff-workspace,.student-directory,.transport-workspace,.attendance-workspace,.class-management-workspace,.timetable-workspace,.scores-workspace,.activity-audit-workspace{color:#172554}
+.parent-dashboard,.family-workspace,.teacher-workspace,.staff-workspace,.student-directory,.transport-workspace{background:radial-gradient(ellipse at 8% 0%,rgba(99,102,241,.10),transparent 34%),radial-gradient(ellipse at 94% 12%,rgba(20,184,166,.09),transparent 30%)}
+.parent-welcome,.family-heading,.teacher-workspace-heading,.staff-heading,.student-page-heading,.transport-heading,.family-heading{border-radius:22px;background:linear-gradient(120deg,#172554 0%,#4338a8 55%,#0f766e 100%);color:#fff;padding:24px;box-shadow:0 14px 34px rgba(37,52,120,.16)}
+.parent-welcome h1,.teacher-workspace-heading h1,.staff-heading h1,.student-page-heading h1,.transport-heading h1,.family-heading h1{color:#fff}
+.parent-welcome p,.teacher-workspace-heading .muted,.staff-heading .muted,.student-page-heading .muted,.transport-heading .muted,.family-heading .muted{color:rgba(255,255,255,.82)}
+.parent-welcome .eyebrow,.teacher-workspace-heading .eyebrow,.staff-heading .eyebrow,.student-page-heading .eyebrow,.transport-heading .eyebrow,.family-heading .eyebrow{color:#a5f3fc}
+.parent-welcome-mark,.transport-heading-icon{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:18px}
+.parent-school-strip,.parent-child-panel,.parent-transport-updates,.parent-panel,.family-list-panel,.teacher-register-panel,.teacher-empty,.staff-create-form,.staff-list-panel,.family-child-card,.transport-panel,.student-bulk-qr-panel,.student-class-overview,.reports-drilldown,.attendance-class-card{border:1px solid rgba(148,163,184,.22);border-radius:18px;box-shadow:0 10px 28px rgba(31,41,90,.07)}
+.parent-school-strip{background:linear-gradient(110deg,#e0f2fe,#eef2ff)}
+.parent-child-panel{background:linear-gradient(145deg,#fff,#f2f5ff)}
+.parent-transport-updates{background:linear-gradient(145deg,#ecfeff,#f0fdfa)}
+.parent-qr-panel{border:1px solid #c7d2fe;border-radius:18px;background:linear-gradient(120deg,#eef2ff,#ecfeff)}
+.parent-panel,.family-list-panel,.teacher-register-panel,.staff-create-form,.transport-panel{background:linear-gradient(150deg,#fff,#f8faff)}
+.parent-children-grid,.family-children-grid{gap:14px}
+.parent-child-card,.family-child-card{background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #dbeafe;border-radius:17px;box-shadow:0 8px 22px rgba(37,99,235,.08)}
+.parent-child-card:nth-child(3n+2),.family-child-card:nth-child(3n+2){background:linear-gradient(135deg,#ecfeff,#f0fdfa);border-color:#ccfbf1}
+.parent-child-card:nth-child(3n),.family-child-card:nth-child(3n){background:linear-gradient(135deg,#fff1f2,#fff7ed);border-color:#fed7aa}
+.parent-transport-heading,.teacher-register-heading,.staff-list-heading,.transport-panel-title{border-radius:14px}
+.teacher-class-summary article,.staff-stats article,.transport-stats article,.student-summary>div{border:1px solid rgba(148,163,184,.22);border-radius:17px;background:linear-gradient(135deg,#eff6ff,#f5f3ff);box-shadow:0 8px 20px rgba(37,99,235,.07)}
+.teacher-class-summary article:nth-child(3n+2),.staff-stats article:nth-child(3n+2),.transport-stats article:nth-child(3n+2),.student-summary>div:nth-child(3n+2){background:linear-gradient(135deg,#ecfeff,#f0fdfa)}
+.teacher-class-summary article:nth-child(3n),.staff-stats article:nth-child(3n),.transport-stats article:nth-child(3n),.student-summary>div:nth-child(3n){background:linear-gradient(135deg,#fff1f2,#fff7ed)}
+.teacher-class-tabs button,.reports-class-grid>button,.attendance-class-grid>button{border:1px solid #dbe4ff;border-radius:14px;background:linear-gradient(135deg,#eff6ff,#f5f3ff);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.teacher-class-tabs button:nth-child(3n+2),.reports-class-grid>button:nth-child(3n+2),.attendance-class-grid>button:nth-child(3n+2){background:linear-gradient(135deg,#ecfeff,#f0fdfa);border-color:#bdeee8}
+.teacher-class-tabs button:nth-child(3n),.reports-class-grid>button:nth-child(3n),.attendance-class-grid>button:nth-child(3n){background:linear-gradient(135deg,#fff1f2,#fff7ed);border-color:#fed7aa}
+.teacher-class-tabs button:hover,.reports-class-grid>button:hover,.attendance-class-grid>button:hover,.family-child-card:hover,.parent-child-card:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(37,52,120,.12)}
+.teacher-class-tabs button.active,.reports-class-grid>button:focus-visible,.attendance-class-grid>button.selected{border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.16)}
+.teacher-student-list article,.family-entry,.transport-list-row,.transport-student-row{border-color:#e5eaf5}
+.teacher-student-avatar,.staff-entry-avatar,.transport-student-avatar,.family-child-avatar{background:linear-gradient(135deg,#dbeafe,#ede9fe);color:#4338ca;border-radius:13px}
+.primary-button,.transport-scan-button,.parent-dashboard .primary-button{background:linear-gradient(110deg,#2563eb,#6d28d9);border:0;box-shadow:0 7px 16px rgba(79,70,229,.2)}
+.primary-button:hover,.transport-scan-button:hover,.parent-dashboard .primary-button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.secondary-button{border-color:#c7d2fe;background:linear-gradient(120deg,#f8fafc,#eef2ff);color:#3730a3}
+.secondary-button:hover{border-color:#818cf8;background:#eef2ff}
+.back-link{color:inherit}
+.teacher-workspace-heading .back-link,.staff-heading .back-link,.student-page-heading .back-link,.transport-heading .back-link,.family-heading .back-link{color:#e0e7ff}
+.parent-dashboard input,.parent-dashboard select,.family-workspace input,.family-workspace select,.teacher-workspace input,.teacher-workspace select,.staff-workspace input,.staff-workspace select,.student-directory input,.student-directory select,.transport-workspace input,.transport-workspace select{border-color:#d7def0;border-radius:11px}
+.parent-dashboard input:focus,.parent-dashboard select:focus,.family-workspace input:focus,.family-workspace select:focus,.teacher-workspace input:focus,.teacher-workspace select:focus,.staff-workspace input:focus,.staff-workspace select:focus,.student-directory input:focus,.student-directory select:focus,.transport-workspace input:focus,.transport-workspace select:focus{border-color:#818cf8;box-shadow:0 0 0 3px rgba(99,102,241,.13)}
+.transport-route-summary,.transport-driver-safety,.staff-permission-note{border-radius:14px;background:linear-gradient(110deg,#eff6ff,#ecfeff);border:1px solid #dbeafe}
+.reports-clickable-metrics>button:nth-child(6n+1),.attendance-report-stats>button:nth-child(4n+1){background:linear-gradient(135deg,#dbeafe,#eef2ff)}
+.reports-clickable-metrics>button:nth-child(6n+2),.attendance-report-stats>button:nth-child(4n+2){background:linear-gradient(135deg,#ccfbf1,#ecfeff)}
+.reports-clickable-metrics>button:nth-child(6n+3),.attendance-report-stats>button:nth-child(4n+3){background:linear-gradient(135deg,#ffe4e6,#fff1f2)}
+.reports-clickable-metrics>button:nth-child(6n+4),.attendance-report-stats>button:nth-child(4n+4){background:linear-gradient(135deg,#ede9fe,#f5f3ff)}
+.reports-clickable-metrics>button:nth-child(6n+5){background:linear-gradient(135deg,#fef3c7,#fffbeb)}
+.reports-clickable-metrics>button:nth-child(6n){background:linear-gradient(135deg,#cffafe,#f0fdfa)}
+@media(max-width:680px){.parent-welcome,.family-heading,.teacher-workspace-heading,.staff-heading,.student-page-heading,.transport-heading{padding:18px;border-radius:18px}.teacher-class-summary,.staff-stats,.transport-stats,.student-summary{gap:9px}.teacher-class-summary article,.staff-stats article,.transport-stats article,.student-summary>div{border-radius:14px}}
