@@ -1258,3 +1258,19 @@
 .public-footer>span{color:#78819b!important}
 .public-footer .public-brand{color:#202644!important}
 @media(max-width:700px){.public-school-band{background:linear-gradient(145deg,#171b3b,#46559a 45%,#7755a8 75%,#167f83)!important}}
+
+/* Refined sign-in experience aligned with TagIn's multicolour identity. */
+.auth-shell{background:radial-gradient(ellipse at 8% 12%,rgba(82,119,232,.15),transparent 32%),radial-gradient(ellipse at 92% 18%,rgba(40,169,158,.14),transparent 30%),radial-gradient(ellipse at 65% 92%,rgba(134,97,216,.12),transparent 32%),linear-gradient(145deg,#fafbff,#f0f2fa 58%,#fbf7fa)!important}
+.auth-card{border:1px solid #e1e5f2!important;border-radius:24px!important;box-shadow:0 24px 70px rgba(35,42,83,.13)!important;background:rgba(255,255,255,.94)!important}
+.auth-brand-mark{display:flex;justify-content:center;margin:0 auto 18px;width:min(220px,75%);padding:12px 16px;border:1px solid #e5e7f2;border-radius:18px;background:linear-gradient(120deg,#f1f4ff,#f5efff 50%,#eaf8f5)}
+.auth-brand-mark img{display:block;width:100%;height:auto;max-height:64px;object-fit:contain}
+.auth-card h1{color:#252b4c!important;letter-spacing:-.035em}
+.auth-card .eyebrow{color:#655bb7!important}
+.auth-form input,.school-portal-form input{border:1px solid #dfe3f1!important;border-radius:12px!important;background:#fbfcff!important}
+.auth-form input:focus,.school-portal-form input:focus{border-color:#8276d2!important;box-shadow:0 0 0 3px rgba(134,97,216,.13)!important;outline:none}
+.auth-form .primary-button,.school-portal-submit{background:linear-gradient(105deg,#5277e8,#8661d8 52%,#28a99e)!important;border:0!important;box-shadow:0 10px 22px rgba(82,95,184,.2)!important}
+.login-reset-note,.school-portal-forgot{color:#78819b!important}
+.forgot-password-link{border:0;background:none;padding:0;color:#5e60bc;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.forgot-password-link:hover{color:#258f91}
+.school-portal-card{border:1px solid #e1e5f2!important;border-radius:24px!important;box-shadow:0 24px 70px rgba(35,42,83,.13)!important}
+.school-portal-shell{background:radial-gradient(ellipse at 8% 12%,rgba(82,119,232,.15),transparent 32%),radial-gradient(ellipse at 92% 18%,rgba(40,169,158,.14),transparent 30%),linear-gradient(145deg,#fafbff,#f0f2fa)!important}
