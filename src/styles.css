@@ -1678,7 +1678,7 @@ body .workspace-section .workspace-card-button:focus-visible{
 .school-row-actions{flex-wrap:wrap;justify-content:flex-end;gap:9px}
 .school-row-actions .school-action-button{
   min-height:38px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
-  padding:9px 13px!important;border:1px solid transparent!important;border-radius:11px!important;font:700 12px/1.2 inherit!important;
+  padding:9px 13px!important;border:1px solid transparent!important;border-radius:11px!important;font-family:inherit!important;font-size:12px!important;font-weight:700!important;line-height:1.2!important;
   cursor:pointer!important;transition:transform .16s ease,box-shadow .16s ease,background .16s ease!important;box-shadow:0 4px 10px rgba(28,43,75,.08)!important;
 }
 .school-row-actions .school-action-button:hover:not(:disabled),.school-row-actions .school-action-button:focus-visible:not(:disabled){transform:translateY(-2px)!important;box-shadow:0 8px 16px rgba(28,43,75,.14)!important}
