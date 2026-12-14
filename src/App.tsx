@@ -19,8 +19,9 @@ import { ActivityAuditWorkspace } from './components/ActivityAuditWorkspace';
 import { TeacherWorkspace } from './components/TeacherWorkspace';
 import { SchoolPortalLogin } from './components/SchoolPortalLogin';
 import { ReportsWorkspace } from './components/ReportsWorkspace';
+import { AttendanceReconciliationWorkspace } from './components/AttendanceReconciliationWorkspace';
 
-type Workspace = 'teacher' | 'students' | 'attendance' | 'staff' | 'families' | 'family' | 'transport-admin' | 'transport-driver' | 'timetable-admin' | 'timetable-teacher' | 'timetable-parent' | 'scores-admin' | 'scores-teacher' | 'scores-parent' | 'students-advanced' | 'attendance-scan' | 'activity-audit' | 'platform-qr' | 'reports' | '';
+type Workspace = 'teacher' | 'students' | 'attendance' | 'staff' | 'families' | 'family' | 'transport-admin' | 'transport-driver' | 'timetable-admin' | 'timetable-teacher' | 'timetable-parent' | 'scores-admin' | 'scores-teacher' | 'scores-parent' | 'students-advanced' | 'attendance-scan' | 'activity-audit' | 'platform-qr' | 'reports' | 'attendance-reconciliation' | '';
 type Profile = {
   full_name: string;
   platform_role: 'user' | 'super_admin';
@@ -58,7 +59,7 @@ export default function App() {
   const [roleMode, setRoleMode] = useState<'choose'|'staff'|'parent'|''>('');
   const [error, setError] = useState('');
   const [showSchoolManagement, setShowSchoolManagement] = useState(() => sessionStorage.getItem('tagin:last-view') === 'school-management');
-  const [activeWorkspace, setActiveWorkspace] = useState<Workspace>(() => { const saved=sessionStorage.getItem('tagin:last-view') ?? ''; const allowed: Workspace[]=['teacher','students','attendance','staff','families','family','transport-admin','transport-driver','timetable-admin','timetable-teacher','timetable-parent','scores-admin','scores-teacher','scores-parent','students-advanced','attendance-scan','activity-audit','platform-qr','reports']; return allowed.includes(saved as Workspace)?saved as Workspace:''; });
+  const [activeWorkspace, setActiveWorkspace] = useState<Workspace>(() => { const saved=sessionStorage.getItem('tagin:last-view') ?? ''; const allowed: Workspace[]=['teacher','students','attendance','staff','families','family','transport-admin','transport-driver','timetable-admin','timetable-teacher','timetable-parent','scores-admin','scores-teacher','scores-parent','students-advanced','attendance-scan','activity-audit','platform-qr','reports','attendance-reconciliation']; return allowed.includes(saved as Workspace)?saved as Workspace:''; });
   const [schools, setSchools] = useState<School[]>([]);
   const [platformQrSchool, setPlatformQrSchool] = useState<{ id: string; name: string } | null>(null);
   const [schoolNameInput, setSchoolNameInput] = useState('');
@@ -437,6 +438,8 @@ export default function App() {
     <KeepAlive cacheKey={`${currentView}:${roleMode}:${selectedMembership?.id ?? 'none'}:${session.user.id}`}>
     {activeWorkspace === 'reports' && session ? (
       <ReportsWorkspace client={client!} mode={isPlatformAdmin ? 'platform' : isParent ? 'parent' : selectedMembership?.role === 'staff' ? 'teacher' : 'school'} schoolId={selectedMembership?.school_id} schoolName={schoolName} userId={session.user.id} membershipId={selectedMembership?.id} onBack={() => setActiveWorkspace('')} />
+    ) : activeWorkspace === 'attendance-reconciliation' && isSchoolAdmin && selectedMembership ? (
+      <AttendanceReconciliationWorkspace client={client!} schoolId={selectedMembership.school_id} schoolName={schoolName} onBack={() => setActiveWorkspace('')} />
     ) : activeWorkspace === '' && isParent && session ? (
       <ParentDashboard client={client!} userId={session.user.id} parentName={profile.full_name} onOpen={(view) => setActiveWorkspace(view)} />
     ) : activeWorkspace === 'activity-audit' && session && (isPlatformAdmin || isSchoolAdmin) ? (
@@ -502,6 +505,7 @@ export default function App() {
           {isSchoolAdmin && <WorkspaceCard icon={<BusFront />} title="Transport management" description="Manage school vehicles, routes, stops, drivers and student allocations." actionLabel="Manage transport" onAction={() => setActiveWorkspace('transport-admin')} />}
           {selectedMembership?.role === 'bus_staff' && <WorkspaceCard icon={<BusFront />} title="My bus route" description="Driver or assistant: scan students at each transport handover." actionLabel="Open bus crew workspace" onAction={() => setActiveWorkspace('transport-driver')} />}
           {(isPlatformAdmin || isSchoolAdmin) && <WorkspaceCard icon={<ShieldCheck />} title="Activity & Audit Centre" description={isPlatformAdmin ? "Investigate actions and record changes across every registered school." : "Review who changed records and who performed school activities."} actionLabel="View activity logs" onAction={() => setActiveWorkspace('activity-audit')} />}
+          {isSchoolAdmin && <WorkspaceCard icon={<ClipboardList />} title="Attendance reconciliation" description="Review students still checked in and investigate unusual check-in/check-out sequences without changing records." actionLabel="Review attendance" onAction={() => setActiveWorkspace('attendance-reconciliation')} />}
           {(isPlatformAdmin || isSchoolAdmin || isUnifiedStaff || selectedMembership?.role === 'gate_staff' || selectedMembership?.role === 'bus_staff') && <WorkspaceCard icon={<ClipboardList />} title="Reports and overview" description="Review attendance, student movement and operational activity." actionLabel="Open reports" onAction={() => setActiveWorkspace('reports')} />}
           {isParent && !isAttendanceOnlyDemo && (selectedMembership?.role === 'parent' || guardianSchoolIds.length > 0) && <WorkspaceCard icon={<Award />} title="Children's results" description="View published assessment scores and teacher remarks for your linked children." actionLabel="View results" onAction={() => setActiveWorkspace('scores-parent')} />}
           {isParent && !isAttendanceOnlyDemo && (selectedMembership?.role === 'parent' || guardianSchoolIds.length > 0) && <WorkspaceCard icon={<CalendarDays />} title="Children's timetable" description="View the weekly class schedule for your linked children." actionLabel="View timetable" onAction={() => setActiveWorkspace('timetable-parent')} />}
