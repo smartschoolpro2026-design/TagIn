@@ -105,8 +105,8 @@ export function AttendanceReconciliationWorkspace({ client, schoolId, schoolName
             <small>{row.class_name || 'Class not assigned'} · {isOpen ? 'Latest event: check-in' : 'Attendance sequence anomaly'}</small>
             {row.latest_event_at && <small>{dateTime(row.latest_event_at)}{isOpen ? ' · Still checked in for ' + elapsed(row.latest_event_at) : ''}</small>}
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 6 }}>
-              {isOpen && <span className={old ? 'status-badge status-warning' : 'status-badge'}>{old ? 'Review duration' : 'Open check-in'}</span>}
-              {row.has_duplicate_checkins && <span className="status-badge status-warning">Repeated check-in sequence</span>}
+              {isOpen && <span className={old ? 'student-status pending' : 'student-status active'}>{old ? 'Review duration' : 'Open check-in'}</span>}
+              {row.has_duplicate_checkins && <span className="student-status pending">Repeated check-in sequence</span>}
               {row.has_invalid_checkouts && <span className="status-badge status-warning">Checkout without preceding check-in</span>}
             </div>
           </div>
