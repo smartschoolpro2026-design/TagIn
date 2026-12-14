@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import {
   ArrowRight, Award, Bell, BookOpen, BusFront, CalendarDays, CheckCircle2, ClipboardList, GraduationCap, HeartHandshake, ShieldCheck,
-  Eye, EyeOff, LogOut, QrCode, Users,
+  Eye, EyeOff, LogOut, QrCode, Users, Search, Plus, ChevronLeft, ChevronRight,
 } from 'lucide-react';
 import type { Session } from '@supabase/supabase-js';
 import { isSupabaseConfigured, supabase } from './lib/supabase';
@@ -62,6 +62,10 @@ export default function App() {
   const [showSchoolManagement, setShowSchoolManagement] = useState(() => sessionStorage.getItem('tagin:last-view') === 'school-management');
   const [activeWorkspace, setActiveWorkspace] = useState<Workspace>(() => { const saved=sessionStorage.getItem('tagin:last-view') ?? ''; const allowed: Workspace[]=['teacher','students','attendance','staff','families','family','transport-admin','transport-driver','timetable-admin','timetable-teacher','timetable-parent','scores-admin','scores-teacher','scores-parent','students-advanced','attendance-scan','activity-audit','platform-qr','reports','attendance-report']; return allowed.includes(saved as Workspace)?saved as Workspace:''; });
   const [schools, setSchools] = useState<School[]>([]);
+  const [showCreateSchoolForm, setShowCreateSchoolForm] = useState(false);
+  const [schoolSearch, setSchoolSearch] = useState('');
+  const [schoolStatusFilter, setSchoolStatusFilter] = useState<'all' | 'active' | 'suspended'>('all');
+  const [schoolPage, setSchoolPage] = useState(1);
   const [guardianSchoolBrand, setGuardianSchoolBrand] = useState<{ name: string; slug: string; logo_url: string | null } | null>(null);
   const [platformQrSchool, setPlatformQrSchool] = useState<{ id: string; name: string } | null>(null);
   const [schoolNameInput, setSchoolNameInput] = useState('');
@@ -473,6 +477,18 @@ export default function App() {
       : selectedMembership?.role === 'bus_staff' ? 'Bus staff' : 'School member';
   const schoolName = selectedMembership?.schools?.name ?? guardianSchoolBrand?.name ?? (isPlatformAdmin ? 'All schools' : 'No active school');
   const schoolLogoUrl = selectedMembership?.schools?.logo_url ?? guardianSchoolBrand?.logo_url ?? null;
+  const activeSchoolCount = schools.filter((school) => school.status === 'active').length;
+  const suspendedSchoolCount = schools.length - activeSchoolCount;
+  const filteredSchools = useMemo(() => {
+    const query = schoolSearch.trim().toLowerCase();
+    return schools
+      .filter((school) => schoolStatusFilter === 'all' || school.status === schoolStatusFilter)
+      .filter((school) => !query || [school.name, school.slug, school.address ?? ''].some((value) => value.toLowerCase().includes(query)))
+      .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+  }, [schools, schoolSearch, schoolStatusFilter]);
+  const schoolPageSize = 12;
+  const schoolPageCount = Math.max(1, Math.ceil(filteredSchools.length / schoolPageSize));
+  const visibleSchools = filteredSchools.slice((schoolPage - 1) * schoolPageSize, schoolPage * schoolPageSize);
   const isAttendanceOnlyDemo = selectedMembership?.schools?.slug === 'tagin-demo-academy' || schoolName === 'TagIn Demo Academy';
   if (hasMultipleWorkspaces && roleMode === 'choose') return <main className="auth-shell"><Brand /><section className="auth-card"><div className="auth-icon"><Users size={25}/></div><p className="eyebrow">ONE TAGIN ACCOUNT · TWO WORKSPACES</p><h1>Where would you like to go?</h1><p className="muted">Your account is connected to this school as both a staff member and a parent. Choose the workspace you want to open.</p><button className="primary-button" type="button" onClick={()=>{const staffMembership=memberships.find((item)=>['staff','gate_staff','bus_staff'].includes(item.role));if(staffMembership)setSchoolId(staffMembership.school_id);setRoleMode('staff');}}>Teacher / Staff workspace <ArrowRight size={17}/></button><button className="secondary-button" type="button" onClick={()=>{const parentMembership=memberships.find((item)=>item.role==='parent');setSchoolId(parentMembership?.school_id??guardianSchoolIds[0]??schoolId);setRoleMode('parent');}}>Parent / Guardian workspace <ArrowRight size={17}/></button><button className="login-home-link" type="button" onClick={signOut}>Sign out</button></section></main>;
   return <main className="workspace-shell">
@@ -518,15 +534,84 @@ export default function App() {
       <StudentDirectory client={client!} schoolId={selectedMembership.school_id} schoolName={selectedMembership.schools?.name ?? 'Your school'} userId={session?.user.id ?? ''} onBack={() => setActiveWorkspace('')} />
     ) : activeWorkspace === 'platform-qr' && isPlatformAdmin && platformQrSchool ? (
       <StudentDirectory client={client!} schoolId={platformQrSchool.id} schoolName={platformQrSchool.name} userId={session?.user.id ?? ''} canManageClasses={false} onBack={() => { setActiveWorkspace(''); setShowSchoolManagement(true); }} />
-    ) : showSchoolManagement && isPlatformAdmin ? (
-      <section className="management-panel management-page">
-        <div className="management-heading"><div><p className="eyebrow">PLATFORM ADMINISTRATION</p><h1>School management</h1><p className="muted">Create school workspaces and manage their access status.</p></div><div className="management-heading-actions"><button className="primary-button" type="button" disabled={busy} onClick={() => void createDemoSchool()}>{busy ? 'Preparing demo…' : 'Create complete demo school'} <ArrowRight size={17}/></button><button className="secondary-button" type="button" onClick={() => { setError(''); setShowSchoolManagement(false); }}>Back to dashboard</button></div></div>
+     ) : showSchoolManagement && isPlatformAdmin ? (
+      <section className="management-panel management-page school-directory-page">
+        <div className="management-heading school-directory-heading">
+          <div>
+            <p className="eyebrow">PLATFORM ADMINISTRATION</p>
+            <h1>Schools</h1>
+            <p className="muted">A central directory for every school using TagIn.</p>
+          </div>
+          <div className="management-heading-actions">
+            <button className="primary-button" type="button" onClick={() => { setShowCreateSchoolForm((open) => !open); setError(''); }}>
+              <Plus size={17}/>{showCreateSchoolForm ? 'Close form' : 'Add school'}
+            </button>
+            <button className="secondary-button" type="button" disabled={busy} onClick={() => void createDemoSchool()}>
+              {busy ? 'Preparing demo…' : 'Create demo school'}
+            </button>
+            <button className="secondary-button" type="button" onClick={() => { setError(''); setShowSchoolManagement(false); }}>Back to dashboard</button>
+          </div>
+        </div>
         {error && <p className="form-error" role="alert">{error}</p>}
-        {demoCredentials && <section className="school-create-form"><h3>Demo school is ready · {demoCredentials.school.name}</h3><p className="muted">Save these login details now. Each account opens its own TagIn workspace. These are fictional demo identities; the phone numbers are login identifiers only and cannot receive calls or SMS.</p><div className="code-note"><strong>School portal</strong><br/>https://tagin.smartschoolpro2026.workers.dev/s/{demoCredentials.school.slug}<br/><strong>Demo logins</strong>{demoCredentials.credentials.map((item, index) => <div key={item.role + item.phone} style={{ padding: '10px 0', borderBottom: index === demoCredentials.credentials.length - 1 ? 0 : '1px solid #e5e7eb' }}><strong>{item.role} · {item.fullName}</strong><br/>Phone: {item.phone}<br/>Password: <strong>{item.password}</strong></div>)}<button className="secondary-button" type="button" onClick={() => { const text = ['TagIn Demo Academy', ...demoCredentials.credentials.map(item => item.role + ' | ' + item.fullName + ' | ' + item.phone + ' | ' + item.password)].join('\n'); void navigator.clipboard?.writeText(text); }}>Copy all demo logins</button></div></section>}<form className="school-create-form" onSubmit={createSchool}><h3>Create a school</h3><label htmlFor="school-name">School name</label><input id="school-name" value={schoolNameInput} onChange={(event) => setSchoolNameInput(event.target.value)} placeholder="e.g. Greenfield Academy" required minLength={2} maxLength={160} /><label htmlFor="school-slug">School URL slug</label><input id="school-slug" value={schoolSlugInput} onChange={(event) => setSchoolSlugInput(event.target.value)} placeholder="greenfield-academy" pattern="[a-z0-9]+(-[a-z0-9]+)*" required /><label htmlFor="school-address">Address (optional)</label><input id="school-address" value={schoolAddressInput} onChange={(event) => setSchoolAddressInput(event.target.value)} placeholder="School address" /><button className="primary-button" type="submit" disabled={busy}>{busy ? 'Saving…' : 'Create school'} <ArrowRight size={17} /></button></form>
-        <div className="school-list-heading"><h3>Registered schools</h3><span>{schools.length} total</span></div>
-        {schools.length === 0 ? <p className="empty-state">No schools have been created yet.</p> : <div className="school-list">{schools.map((school) => <article className="school-entry" key={school.id}><div className="school-row"><div className="school-row-brand">{school.logo_url ? <img src={school.logo_url} alt="" /> : <span className="school-row-logo-fallback">{school.name.slice(0, 1).toUpperCase()}</span>}<div><strong>{school.name}</strong><span>https://tagin.smartschoolpro2026.workers.dev/s/{school.slug}{school.address ? ` · ${school.address}` : ''}</span></div></div><div className="school-row-actions"><label className="secondary-button school-logo-upload">{school.logo_url ? "Change logo" : "Upload logo"}<input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" disabled={busy} onChange={(event) => { void uploadSchoolLogo(school, event.target.files?.[0]); event.currentTarget.value = ""; }} /></label><span className={`status-pill ${school.status}`}>{school.status}</span><button className={`secondary-button school-action-button school-action-copy ${copiedSchoolId === school.id ? 'is-copied' : ''}`} type="button" onClick={() => void copySchoolPortalLink(school)}>{copiedSchoolId === school.id ? <><CheckCircle2 size={15}/> Copied!</> : 'Copy school portal link'}</button><button className="secondary-button school-action-button school-action-qr" type="button" disabled={busy || school.status !== 'active'} onClick={() => { setPlatformQrSchool({ id: school.id, name: school.name }); setError(''); setShowSchoolManagement(false); setActiveWorkspace('platform-qr'); }}><QrCode size={15}/> Student QR passes</button><button className={`secondary-button school-action-button school-action-status ${school.status === 'active' ? 'is-suspend' : 'is-reactivate'}`} type="button" disabled={busy} onClick={() => void toggleSchoolStatus(school)}>{school.status === 'active' ? 'Suspend' : 'Reactivate'}</button>{school.status === 'active' && <button className={`secondary-button school-action-button school-action-admin ${adminSchoolId === school.id ? 'is-open' : ''}`} type="button" disabled={busy} onClick={() => { setAdminSchoolId(adminSchoolId === school.id ? '' : school.id); setCreatedAdmin(null); setError(''); }}>{adminSchoolId === school.id ? 'Close' : 'Assign admin'}</button>}</div></div>{adminSchoolId === school.id && <form className="school-create-form school-admin-form" onSubmit={createSchoolAdmin}><h3>Assign school administrator</h3><p className="muted">Create a secure login for {school.name}. The administrator will change the temporary password at first sign-in.</p><label htmlFor={`admin-name-${school.id}`}>Administrator full name</label><input id={`admin-name-${school.id}`} value={adminFullName} onChange={(event) => setAdminFullName(event.target.value)} placeholder="Full name" required minLength={2} maxLength={160} /><label htmlFor={`admin-phone-${school.id}`}>Phone number</label><input id={`admin-phone-${school.id}`} type="tel" inputMode="tel" value={adminPhone} onChange={(event) => setAdminPhone(event.target.value)} placeholder="08012345678 or +2348012345678" required /><button className="primary-button" type="submit" disabled={busy}>{busy ? 'Creating account…' : 'Create school administrator'} <ArrowRight size={17} /></button>{createdAdmin && <div className="code-note"><strong>Administrator account created</strong><br />School portal: https://tagin.smartschoolpro2026.workers.dev/s/{school.slug}<br />Name: {createdAdmin.fullName}<br />Phone: {createdAdmin.phone}<br />Temporary password: <strong>{createdAdmin.temporaryPassword}</strong><br /><span>Share this password privately. It will not be shown again after you leave this screen.</span><button className="secondary-button" type="button" onClick={() => void navigator.clipboard?.writeText(`You have been invited to ${school.name} on TagIn. Open ${window.location.origin}/s/${school.slug} and sign in with phone ${createdAdmin.phone} and temporary password ${createdAdmin.temporaryPassword}. You will be asked to create a new password at first sign-in.`)}>Copy invitation</button><button className="primary-button" type="button" onClick={() => openWhatsAppInvitation(createdAdmin.phone, `You have been invited to ${school.name} on TagIn. Open ${window.location.origin}/s/${school.slug} and sign in with phone ${createdAdmin.phone} and temporary password ${createdAdmin.temporaryPassword}. You will be asked to create a new password at first sign-in.`)}>Send via WhatsApp</button></div>}</form>}</article>)}</div>}
+        <div className="school-overview-grid" aria-label="School overview">
+          <article className="school-overview-card"><span>Total schools</span><strong>{schools.length}</strong></article>
+          <article className="school-overview-card"><span>Active schools</span><strong>{activeSchoolCount}</strong></article>
+          <article className="school-overview-card"><span>Suspended schools</span><strong>{suspendedSchoolCount}</strong></article>
+        </div>
+        {demoCredentials && <section className="school-create-form school-demo-result">
+          <h3>Demo school is ready · {demoCredentials.school.name}</h3>
+          <p className="muted">Save these login details now. Each account opens its own TagIn workspace. These are fictional demo identities; the phone numbers are login identifiers only and cannot receive calls or SMS.</p>
+          <div className="code-note"><strong>School portal</strong><br/>https://tagin.smartschoolpro2026.workers.dev/s/{demoCredentials.school.slug}<br/><strong>Demo logins</strong>{demoCredentials.credentials.map((item, index) => <div key={item.role + item.phone} style={{ padding: '10px 0', borderBottom: index === demoCredentials.credentials.length - 1 ? 0 : '1px solid #e5e7eb' }}><strong>{item.role} · {item.fullName}</strong><br/>Phone: {item.phone}<br/>Password: <strong>{item.password}</strong></div>)}<button className="secondary-button" type="button" onClick={() => { const text = ['TagIn Demo Academy', ...demoCredentials.credentials.map(item => item.role + ' | ' + item.fullName + ' | ' + item.phone + ' | ' + item.password)].join('\n'); void navigator.clipboard?.writeText(text); }}>Copy all demo logins</button></div>
+        </section>}
+        {showCreateSchoolForm && <form className="school-create-form school-create-drawer" onSubmit={createSchool}>
+          <div className="school-form-heading"><div><h3>Add a school</h3><p className="muted">Create a new school workspace and its unique portal address.</p></div><button className="secondary-button" type="button" onClick={() => setShowCreateSchoolForm(false)}>Close</button></div>
+          <label htmlFor="school-name">School name</label><input id="school-name" value={schoolNameInput} onChange={(event) => setSchoolNameInput(event.target.value)} placeholder="e.g. Greenfield Academy" required minLength={2} maxLength={160} />
+          <label htmlFor="school-slug">School URL slug</label><input id="school-slug" value={schoolSlugInput} onChange={(event) => setSchoolSlugInput(event.target.value)} placeholder="greenfield-academy" pattern="[a-z0-9]+(-[a-z0-9]+)*" required />
+          <label htmlFor="school-address">Address (optional)</label><input id="school-address" value={schoolAddressInput} onChange={(event) => setSchoolAddressInput(event.target.value)} placeholder="School address" />
+          <button className="primary-button" type="submit" disabled={busy}>{busy ? 'Saving…' : 'Create school'} <ArrowRight size={17} /></button>
+        </form>}
+        <section className="school-directory-section">
+          <div className="school-list-heading"><div><h3>School directory</h3><p className="muted">Find a school and manage its access without crowding the page.</p></div><span>{filteredSchools.length} of {schools.length} schools</span></div>
+          <div className="school-directory-tools">
+            <label className="school-search-box"><Search size={18}/><input aria-label="Search schools" placeholder="Search by school name, URL or address" value={schoolSearch} onChange={(event) => { setSchoolSearch(event.target.value); setSchoolPage(1); }}/></label>
+            <select aria-label="Filter schools by status" value={schoolStatusFilter} onChange={(event) => { setSchoolStatusFilter(event.target.value as 'all' | 'active' | 'suspended'); setSchoolPage(1); }}>
+              <option value="all">All statuses</option><option value="active">Active</option><option value="suspended">Suspended</option>
+            </select>
+          </div>
+          {schools.length === 0 ? <p className="empty-state">No schools have been created yet. Select Add school to create the first workspace.</p>
+          : filteredSchools.length === 0 ? <p className="empty-state">No schools match this search. Try another name or status.</p>
+          : <div className="school-directory-list">{visibleSchools.map((school) => <article className="school-directory-row" key={school.id}>
+              <div className="school-directory-main">
+                <div className="school-row-brand">{school.logo_url ? <img src={school.logo_url} alt="" /> : <span className="school-row-logo-fallback">{school.name.slice(0, 1).toUpperCase()}</span>}
+                  <div><strong>{school.name}</strong><a href={`https://tagin.smartschoolpro2026.workers.dev/s/${school.slug}`} target="_blank" rel="noreferrer">/s/{school.slug}</a>{school.address && <span>{school.address}</span>}</div>
+                </div>
+                <div className="school-directory-meta"><span className={`status-pill ${school.status}`}>{school.status}</span><span>Added {new Date(school.created_at).toLocaleDateString()}</span></div>
+              </div>
+              <details className="school-actions-menu">
+                <summary aria-label={`Actions for ${school.name}`}>Actions <span aria-hidden="true">⌄</span></summary>
+                <div className="school-actions-popover">
+                  <label className="school-menu-item">{school.logo_url ? 'Change logo' : 'Upload logo'}<input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" disabled={busy} onChange={(event) => { void uploadSchoolLogo(school, event.target.files?.[0]); event.currentTarget.value = ''; }}/></label>
+                  <button type="button" className="school-menu-item" onClick={() => void copySchoolPortalLink(school)}>{copiedSchoolId === school.id ? 'Copied!' : 'Copy portal link'}</button>
+                  <button type="button" className="school-menu-item" disabled={busy || school.status !== 'active'} onClick={() => { setPlatformQrSchool({ id: school.id, name: school.name }); setError(''); setShowSchoolManagement(false); setActiveWorkspace('platform-qr'); }}>Student QR passes</button>
+                  <button type="button" className="school-menu-item" disabled={busy} onClick={() => void toggleSchoolStatus(school)}>{school.status === 'active' ? 'Suspend school' : 'Reactivate school'}</button>
+                  {school.status === 'active' && <button type="button" className="school-menu-item" onClick={() => { setAdminSchoolId(adminSchoolId === school.id ? '' : school.id); setCreatedAdmin(null); setError(''); }}> {adminSchoolId === school.id ? 'Close admin form' : 'Assign administrator'}</button>}
+                </div>
+              </details>
+              {adminSchoolId === school.id && <form className="school-create-form school-admin-form" onSubmit={createSchoolAdmin}>
+                <h3>Assign school administrator</h3><p className="muted">Create a secure login for {school.name}. The administrator will change the temporary password at first sign-in.</p>
+                <label htmlFor={`admin-name-${school.id}`}>Administrator full name</label><input id={`admin-name-${school.id}`} value={adminFullName} onChange={(event) => setAdminFullName(event.target.value)} placeholder="Full name" required minLength={2} maxLength={160}/>
+                <label htmlFor={`admin-phone-${school.id}`}>Phone number</label><input id={`admin-phone-${school.id}`} type="tel" inputMode="tel" value={adminPhone} onChange={(event) => setAdminPhone(event.target.value)} placeholder="08012345678 or +2348012345678" required/>
+                <button className="primary-button" type="submit" disabled={busy}>{busy ? 'Creating account…' : 'Create school administrator'} <ArrowRight size={17}/></button>
+                {createdAdmin && <div className="code-note"><strong>Administrator account created</strong><br/>School portal: https://tagin.smartschoolpro2026.workers.dev/s/{school.slug}<br/>Name: {createdAdmin.fullName}<br/>Phone: {createdAdmin.phone}<br/>Temporary password: <strong>{createdAdmin.temporaryPassword}</strong><br/><span>Share this password privately. It will not be shown again after you leave this screen.</span>
+                  <button className="secondary-button" type="button" onClick={() => void navigator.clipboard?.writeText(`You have been invited to ${school.name} on TagIn. Open ${window.location.origin}/s/${school.slug} and sign in with phone ${createdAdmin.phone} and temporary password ${createdAdmin.temporaryPassword}. You will be asked to create a new password at first sign-in.`)}>Copy invitation</button>
+                  <button className="primary-button" type="button" onClick={() => openWhatsAppInvitation(createdAdmin.phone, `You have been invited to ${school.name} on TagIn. Open ${window.location.origin}/s/${school.slug} and sign in with phone ${createdAdmin.phone} and temporary password ${createdAdmin.temporaryPassword}. You will be asked to create a new password at first sign-in.`)}>Send via WhatsApp</button>
+                </div>}
+              </form>}
+            </article>)}</div>}
+          {filteredSchools.length > schoolPageSize && <div className="school-directory-pagination"><span>Showing {(schoolPage - 1) * schoolPageSize + 1}–{Math.min(schoolPage * schoolPageSize, filteredSchools.length)} of {filteredSchools.length}</span><div><button className="secondary-button" type="button" disabled={schoolPage <= 1} onClick={() => setSchoolPage((page) => Math.max(1, page - 1))}><ChevronLeft size={16}/> Previous</button><span>Page {schoolPage} of {schoolPageCount}</span><button className="secondary-button" type="button" disabled={schoolPage >= schoolPageCount} onClick={() => setSchoolPage((page) => Math.min(schoolPageCount, page + 1))}>Next <ChevronRight size={16}/></button></div></div>}
+        </section>
       </section>
-    ) : (
+) : (
       <>
         {isPlatformAdmin ? <section className="welcome-panel platform-admin-welcome"><div className="school-identity-copy"><h1>Welcome, {profile.full_name.split(" ")[0]}.</h1><p className="school-admin-role">{role}</p></div></section> : <section className="welcome-panel school-admin-welcome"><div className="school-identity-copy"><p className="eyebrow">{isParent ? "PARENT" : isSchoolAdmin ? "SCHOOL ADMINISTRATION" : "SCHOOL WORKSPACE"}</p><h1>Welcome, {profile.full_name.split(" ")[0]}.</h1><p className="school-admin-role">{role}</p></div><div className="school-welcome-brand"><div className="welcome-mark school-identity-mark">{schoolLogoUrl ? <img src={schoolLogoUrl} alt={schoolName + " logo"} /> : <GraduationCap size={46} />}</div><strong>{schoolName}</strong></div></section>}
         {error && <p className="form-error" role="alert">{error}</p>}
