@@ -1,11 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" role="img" aria-labelledby="title desc">
 <title id="title">TagIn</title><desc id="desc">TagIn identity: an open doorway and forward path beside the TagIn wordmark</desc>
+<defs><linearGradient id="taginGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5277E8"/><stop offset=".38" stop-color="#8661D8"/><stop offset=".7" stop-color="#E77F91"/><stop offset="1" stop-color="#28A99E"/></linearGradient></defs>
 <g transform="translate(18 10)">
-<path d="M42 170V56Q42 12 86 12h68q44 0 44 44v114" fill="none" stroke="#123F30" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M75 156V73l76-28v111" fill="#10A65A"/>
-<path d="M142 91v15" stroke="#123F30" stroke-width="8" stroke-linecap="round"/>
-<path d="M16 184Q91 140 179 133" fill="none" stroke="#123F30" stroke-width="15" stroke-linecap="round"/>
-<path d="M91 154Q126 124 191 108" fill="none" stroke="#10A65A" stroke-width="12" stroke-linecap="round"/>
+<path d="M42 170V56Q42 12 86 12h68q44 0 44 44v114" fill="none" stroke="#252B4C" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M75 156V73l76-28v111" fill="url(#taginGradient)"/>
+<path d="M142 91v15" stroke="#252B4C" stroke-width="8" stroke-linecap="round"/>
+<path d="M16 184Q91 140 179 133" fill="none" stroke="#252B4C" stroke-width="15" stroke-linecap="round"/>
+<path d="M91 154Q126 124 191 108" fill="none" stroke="#5277E8" stroke-width="12" stroke-linecap="round"/>
 </g>
-<text x="250" y="137" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="800" letter-spacing="-6" fill="#123F30">Tag<tspan fill="#10A65A">I</tspan><tspan fill="#123F30">n</tspan></text>
+<text x="250" y="137" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="800" letter-spacing="-6" fill="#252B4C">Tag<tspan fill="url(#taginGradient)">I</tspan><tspan fill="#252B4C">n</tspan></text>
 </svg>
