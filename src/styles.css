@@ -1848,7 +1848,7 @@ body .workspace-section .workspace-card p{
 }
 
 
-/* Make the registered school name the strongest part of the school identity. */
+/* Emphasize the registered school name with clean, bold typography—no underline. */
 body .school-admin-welcome .school-welcome-brand>strong{
   color:#12382d!important;
   font-family:Manrope,sans-serif!important;
@@ -1858,13 +1858,13 @@ body .school-admin-welcome .school-welcome-brand>strong{
   letter-spacing:-.02em!important;
   text-shadow:none!important;
   opacity:1!important;
-  padding:2px 0 5px!important;
-  border-bottom:3px solid #4b8b62!important;
+  padding:2px 0!important;
+  border:0!important;
+  text-decoration:none!important;
 }
 @media(max-width:600px){
   body .school-admin-welcome .school-welcome-brand>strong{
     font-size:12px!important;
     font-weight:900!important;
-    border-bottom-width:2px!important;
   }
 }
