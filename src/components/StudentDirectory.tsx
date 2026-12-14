@@ -194,7 +194,7 @@ export function StudentDirectory({ client, schoolId, schoolName, userId, onBack,
         const { error: collectorError } = await client.from('authorized_collectors').insert({
           school_id:schoolId,student_id:savedStudentId,full_name:collectorName.trim(),
           phone:collectorPhone.trim()||null,relationship:collectorRelationship.trim()||null,
-          standing:true,authorization_type:'standing',status:'active',created_by:userId
+          standing:true,authorization_type:'ongoing',status:'active',created_by:userId
         });
         if (collectorError) throw new Error('Student and profile saved, but the authorised pickup person could not be added. Add them from Advanced Options.');
       }
