@@ -1395,3 +1395,16 @@ td,th{border-color:#e1e5f0!important}
   .workspace-section{padding:26px 0 36px!important}
   .management-panel{padding:17px!important}
 }
+
+/* School identity follows the tenant into every authenticated workspace. */
+.school-workspace-brand{min-width:0;display:flex;align-items:center;gap:10px;color:#244438;font:800 15px Manrope,sans-serif}
+.school-workspace-brand img,.school-workspace-brand-fallback{width:42px;height:42px;flex:0 0 42px;object-fit:contain;border:1px solid #e1e9e1;border-radius:11px;background:#fff;padding:4px}
+.school-workspace-brand-fallback{display:grid;place-items:center;background:#eaf2eb;color:#397253;font-size:18px}
+.school-workspace-brand>span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.school-workspace-brand small{display:block;margin-left:-4px;color:#829087;font:600 10px 'DM Sans',sans-serif;white-space:nowrap}
+.school-identity-mark{overflow:hidden;align-items:center;justify-content:center;border-radius:20px}
+.school-identity-mark img{width:100%;height:100%;padding:9px;object-fit:contain;background:#fff}
+.school-portal-identity{display:flex;flex-direction:column;align-items:center;text-align:center}
+.school-portal-welcome-title{margin:15px 0 4px;color:#17372f;font:800 25px/1.2 Manrope,sans-serif;letter-spacing:-.5px}
+.school-portal-welcome-copy{margin:0;color:#718078;font-size:14px;line-height:1.6}
+@media(max-width:600px){.school-workspace-brand{gap:7px;font-size:12px}.school-workspace-brand img,.school-workspace-brand-fallback{width:36px;height:36px;flex-basis:36px}.school-workspace-brand small{font-size:9px}.school-identity-mark{width:58px;height:58px;flex-basis:58px}}
