@@ -14,6 +14,8 @@ type Student = {
   created_at: string;
 };
 type SchoolClass = { id: string; class_name: string; level: string; teacher_membership_id: string | null };
+type RegistrationProfile = { admission_number:string; admission_date:string; academic_session:string; date_of_birth:string; gender:string; home_address:string; guardian_name:string; guardian_phone:string; guardian_email:string; guardian_relationship:string; emergency_contact_name:string; emergency_contact_phone:string; emergency_contact_relationship:string; blood_group:string; genotype:string; allergies:string; medical_history:string; special_learning_needs:string };
+const emptyRegistrationProfile: RegistrationProfile = { admission_number:'', admission_date:'', academic_session:'', date_of_birth:'', gender:'', home_address:'', guardian_name:'', guardian_phone:'', guardian_email:'', guardian_relationship:'', emergency_contact_name:'', emergency_contact_phone:'', emergency_contact_relationship:'', blood_group:'', genotype:'', allergies:'', medical_history:'', special_learning_needs:'' };
 type Teacher = { id: string; user_id: string; profiles: { full_name: string } | { full_name: string }[] | null };
 type Props = { client: SupabaseClient; schoolId: string; schoolName: string; userId: string; onBack: () => void; onOpenAdvanced?: () => void; canManageClasses?: boolean };
 
@@ -31,6 +33,14 @@ export function StudentDirectory({ client, schoolId, schoolName, userId, onBack,
   const [fullName, setFullName] = useState('');
   const [classId, setClassId] = useState('');
   const [teacherMembershipId, setTeacherMembershipId] = useState('');
+  const [registrationProfile, setRegistrationProfile] = useState<RegistrationProfile>(emptyRegistrationProfile);
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
+  const [existingPhotoPath, setExistingPhotoPath] = useState('');
+  const [collectorName, setCollectorName] = useState('');
+  const [collectorPhone, setCollectorPhone] = useState('');
+  const [collectorRelationship, setCollectorRelationship] = useState('');
+  const [subjectName, setSubjectName] = useState('');
+  const [subjectTeacherId, setSubjectTeacherId] = useState('');
   const [showNewClass, setShowNewClass] = useState(false);
   const [newClassName, setNewClassName] = useState('');
   const [newClassLevel, setNewClassLevel] = useState('');
@@ -83,16 +93,21 @@ export function StudentDirectory({ client, schoolId, schoolName, userId, onBack,
   }
   function resetForm() {
     setShowForm(false); setEditing(null); setFullName(''); setClassId(''); setTeacherMembershipId('');
+    setRegistrationProfile(emptyRegistrationProfile); setPhotoFile(null); setExistingPhotoPath('');
+    setCollectorName(''); setCollectorPhone(''); setCollectorRelationship(''); setSubjectName(''); setSubjectTeacherId('');
     setShowNewClass(false); setNewClassName(''); setNewClassLevel('');
   }
   function openNewStudent() {
     resetForm(); setShowForm(true); setError(''); setNotice('');
   }
-  function openEditStudent(student: Student) {
+  async function openEditStudent(student: Student) {
     const assignedClass = classes.find(item => item.id === student.class_id);
     setSelectedClassId(student.class_id ?? '');
     setEditing(student); setFullName(student.full_name); setClassId(student.class_id ?? '');
     setTeacherMembershipId(assignedClass?.teacher_membership_id ?? '');
+    setRegistrationProfile(emptyRegistrationProfile); setPhotoFile(null); setExistingPhotoPath('');
+    const { data } = await client.from('student_profiles').select('admission_number,admission_date,academic_session,date_of_birth,gender,home_address,guardian_name,guardian_phone,guardian_email,guardian_relationship,emergency_contact_name,emergency_contact_phone,emergency_contact_relationship,blood_group,genotype,allergies,medical_history,special_learning_needs,photo_path').eq('school_id',schoolId).eq('student_id',student.id).maybeSingle();
+    if (data) { const { photo_path, ...fields } = data as Record<string,string|null>; setRegistrationProfile({ ...emptyRegistrationProfile, ...Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v??''])) } as RegistrationProfile); setExistingPhotoPath(photo_path??''); }
     setShowNewClass(false); setShowForm(true); setError(''); setNotice('');
   }
   function changeClass(nextId: string) {
@@ -138,20 +153,59 @@ export function StudentDirectory({ client, schoolId, schoolName, userId, onBack,
         class_name: selectedClass?.class_name ?? null,
         level: selectedClass?.level ?? null
       };
+      let savedStudentId = editing?.id ?? '';
       if (editing) {
         const { data, error: updateError } = await client.from('students').update(studentValues)
           .eq('id', editing.id).eq('school_id', schoolId)
           .select('id,full_name,class_id,class_name,level,active,created_at').single();
         if (updateError || !data) throw new Error('The student could not be updated. Please check the details and try again.');
+        savedStudentId = data.id;
         setStudents(current => current.map(item => item.id === editing.id ? data as Student : item));
-        setNotice('Student details, class and teacher assignment saved.');
       } else {
         const { data, error: insertError } = await client.from('students').insert({ school_id: schoolId, ...studentValues })
           .select('id,full_name,class_id,class_name,level,active,created_at').single();
         if (insertError || !data) throw new Error(insertError?.code === '42501' ? 'Your account is not permitted to add students to this school.' : 'The student could not be saved. Please check the details and try again.');
+        savedStudentId = data.id;
         setStudents(current => [...current, data as Student].sort((a,b) => a.full_name.localeCompare(b.full_name)));
-        setNotice('Student added with the selected class and teacher.');
       }
+      let photoPath = existingPhotoPath || null;
+      if (photoFile) {
+        if (!['image/jpeg','image/png'].includes(photoFile.type) || photoFile.size > 5 * 1024 * 1024) throw new Error('Choose a JPG or PNG student photo no larger than 5 MB.');
+        const ext = photoFile.type === 'image/png' ? 'png' : 'jpg';
+        const nextPath = schoolId + '/' + savedStudentId + '/profile-' + crypto.randomUUID() + '.' + ext;
+        const { error: photoError } = await client.storage.from('tagin-student-documents').upload(nextPath,photoFile,{contentType:photoFile.type,upsert:false});
+        if (photoError) throw new Error('The student was saved, but the photo upload failed. Open Edit student and try the photo again.');
+        photoPath = nextPath;
+      }
+      const p = registrationProfile;
+      const { error: profileError } = await client.from('student_profiles').upsert({
+        school_id:schoolId,student_id:savedStudentId,admission_number:p.admission_number.trim()||null,
+        admission_date:p.admission_date||null,academic_session:p.academic_session.trim()||null,
+        date_of_birth:p.date_of_birth||null,gender:p.gender||null,home_address:p.home_address.trim()||null,
+        guardian_name:p.guardian_name.trim()||null,guardian_phone:p.guardian_phone.trim()||null,
+        guardian_email:p.guardian_email.trim()||null,guardian_relationship:p.guardian_relationship.trim()||null,
+        emergency_contact_name:p.emergency_contact_name.trim()||null,emergency_contact_phone:p.emergency_contact_phone.trim()||null,
+        emergency_contact_relationship:p.emergency_contact_relationship.trim()||null,blood_group:p.blood_group||null,
+        genotype:p.genotype||null,allergies:p.allergies.trim()||null,medical_history:p.medical_history.trim()||null,
+        special_learning_needs:p.special_learning_needs.trim()||null,photo_path:photoPath,updated_by:userId,updated_at:new Date().toISOString()
+      },{onConflict:'student_id'});
+      if (profileError) throw new Error('Student record saved, but the additional profile details could not be saved. Please edit the student and retry.');
+      if (!editing && collectorName.trim()) {
+        const { error: collectorError } = await client.from('authorized_collectors').insert({
+          school_id:schoolId,student_id:savedStudentId,full_name:collectorName.trim(),
+          phone:collectorPhone.trim()||null,relationship:collectorRelationship.trim()||null,
+          standing:true,authorization_type:'standing',status:'active',created_by:userId
+        });
+        if (collectorError) throw new Error('Student and profile saved, but the authorised pickup person could not be added. Add them from Advanced Options.');
+      }
+      if (subjectName.trim() && subjectTeacherId) {
+        const { error: subjectError } = await client.from('student_subject_teachers').upsert({
+          school_id:schoolId,student_id:savedStudentId,subject_name:subjectName.trim(),
+          teacher_membership_id:subjectTeacherId,assigned_by:userId
+        },{onConflict:'student_id,subject_name'});
+        if (subjectError) throw new Error('Student saved, but the subject teacher assignment could not be saved. Add it again from the student record.');
+      }
+      setNotice(editing ? 'Student details, profile and class assignment saved.' : 'Student registered with profile and class assignment.');
       resetForm();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'The student could not be saved.');
@@ -241,9 +295,36 @@ export function StudentDirectory({ client, schoolId, schoolName, userId, onBack,
     {showForm && <form className="student-form" onSubmit={saveStudent}>
       <div className="student-form-heading"><div><p className="eyebrow">{editing ? 'UPDATE STUDENT' : 'NEW STUDENT'}</p><h2>{editing ? 'Edit student details' : 'Add a student'}</h2><p>Complete the student details and assignments here. You do not need to visit another page.</p></div><button className="student-row-action" type="button" onClick={resetForm} aria-label="Close student form"><X size={17}/></button></div>
       <div className="student-form-grid"><div className="student-form-field-wide"><label htmlFor="student-full-name">Student full name</label><input id="student-full-name" value={fullName} onChange={event => setFullName(event.target.value)} placeholder="Enter full name" minLength={2} maxLength={160} required/></div>
+      <div><label>Admission number</label><input maxLength={60} value={registrationProfile.admission_number} onChange={e=>setRegistrationProfile(p=>({...p,admission_number:e.target.value}))} placeholder="School admission number"/></div>
+      <div><label>Admission date</label><input type="date" value={registrationProfile.admission_date} onChange={e=>setRegistrationProfile(p=>({...p,admission_date:e.target.value}))}/></div>
+      <div><label>Academic session</label><input maxLength={40} value={registrationProfile.academic_session} onChange={e=>setRegistrationProfile(p=>({...p,academic_session:e.target.value}))} placeholder="e.g. 2026/2027"/></div>
+      <div><label>Date of birth</label><input type="date" value={registrationProfile.date_of_birth} onChange={e=>setRegistrationProfile(p=>({...p,date_of_birth:e.target.value}))}/></div>
+      <div><label>Gender</label><select value={registrationProfile.gender} onChange={e=>setRegistrationProfile(p=>({...p,gender:e.target.value}))}><option value="">Select gender</option><option value="female">Female</option><option value="male">Male</option><option value="prefer_not_to_say">Prefer not to say</option></select></div>
+      <div><label>Student photo (JPG/PNG, max 5 MB)</label><input type="file" accept="image/jpeg,image/png" onChange={e=>setPhotoFile(e.target.files?.[0]??null)}/>{existingPhotoPath&&<small>Photo already on file. Choose another to replace it.</small>}</div>
       {!showNewClass ? <div><label htmlFor="student-class">Assign class</label><select id="student-class" value={classId} onChange={event => changeClass(event.target.value)} required><option value="">Choose a class</option>{classes.map(item => <option key={item.id} value={item.id}>{item.class_name}{item.level ? ' · ' + item.level : ''}</option>)}</select>{canManageClasses && <button className="student-inline-link" type="button" onClick={() => {setShowNewClass(true);setClassId('');setTeacherMembershipId('');}}>+ Add a new class</button>}</div> : <div><label htmlFor="new-student-class">New class name</label><input id="new-student-class" value={newClassName} onChange={event => setNewClassName(event.target.value)} placeholder="e.g. Primary 4" maxLength={80} required/><label htmlFor="new-student-level">Level / section (optional)</label><input id="new-student-level" value={newClassLevel} onChange={event => setNewClassLevel(event.target.value)} placeholder="e.g. Blue" maxLength={80}/><button className="student-inline-link" type="button" onClick={() => {setShowNewClass(false);setNewClassName('');setNewClassLevel('');}}>Choose an existing class instead</button></div>}
-      <div><label htmlFor="student-teacher">Assign teacher</label><select id="student-teacher" value={teacherMembershipId} onChange={event => setTeacherMembershipId(event.target.value)} required><option value="">Choose a teacher</option>{teachers.map(teacher => {const profile = Array.isArray(teacher.profiles) ? teacher.profiles[0] : teacher.profiles;return <option key={teacher.id} value={teacher.id}>{profile?.full_name ?? 'Teacher'}</option>;})}</select>{teachers.length === 0 && <p className="student-field-hint">Add a teacher in Staff management before assigning this student.</p>}</div></div>
-      {classId && !showNewClass && <p className="student-field-hint">The selected teacher becomes the class teacher for this class, and the class assignment is reflected across its student register.</p>}
+      <div><label htmlFor="student-teacher">Assign class teacher</label><select id="student-teacher" value={teacherMembershipId} onChange={event => setTeacherMembershipId(event.target.value)} required><option value="">Choose a teacher</option>{teachers.map(teacher => {const profile = Array.isArray(teacher.profiles) ? teacher.profiles[0] : teacher.profiles;return <option key={teacher.id} value={teacher.id}>{profile?.full_name ?? 'Teacher'}</option>;})}</select>{teachers.length === 0 && <p className="student-field-hint">Add a teacher in Staff management before assigning this student.</p>}</div>
+      <div><label>Subject (optional)</label><input maxLength={100} value={subjectName} onChange={e=>setSubjectName(e.target.value)} placeholder="e.g. Mathematics"/></div>
+      <div><label>Subject teacher (optional)</label><select value={subjectTeacherId} onChange={e=>setSubjectTeacherId(e.target.value)}><option value="">Choose subject teacher</option>{teachers.map(teacher=>{const profile=Array.isArray(teacher.profiles)?teacher.profiles[0]:teacher.profiles;return <option key={teacher.id} value={teacher.id}>{profile?.full_name??'Teacher'}</option>;})}</select></div>
+      <div className="student-form-field-wide"><p className="eyebrow">PARENT / GUARDIAN DETAILS</p></div>
+      <div><label>Parent / guardian full name</label><input maxLength={160} value={registrationProfile.guardian_name} onChange={e=>setRegistrationProfile(p=>({...p,guardian_name:e.target.value}))}/></div>
+      <div><label>Relationship</label><input maxLength={80} value={registrationProfile.guardian_relationship} onChange={e=>setRegistrationProfile(p=>({...p,guardian_relationship:e.target.value}))} placeholder="e.g. Mother"/></div>
+      <div><label>Phone number</label><input type="tel" maxLength={40} value={registrationProfile.guardian_phone} onChange={e=>setRegistrationProfile(p=>({...p,guardian_phone:e.target.value}))}/></div>
+      <div><label>Email (optional)</label><input type="email" maxLength={160} value={registrationProfile.guardian_email} onChange={e=>setRegistrationProfile(p=>({...p,guardian_email:e.target.value}))}/></div>
+      <div className="student-form-field-wide"><label>Home address</label><textarea rows={2} maxLength={1000} value={registrationProfile.home_address} onChange={e=>setRegistrationProfile(p=>({...p,home_address:e.target.value}))}/></div>
+      <div><label>Emergency contact name</label><input maxLength={160} value={registrationProfile.emergency_contact_name} onChange={e=>setRegistrationProfile(p=>({...p,emergency_contact_name:e.target.value}))}/></div>
+      <div><label>Emergency contact relationship</label><input maxLength={80} value={registrationProfile.emergency_contact_relationship} onChange={e=>setRegistrationProfile(p=>({...p,emergency_contact_relationship:e.target.value}))}/></div>
+      <div><label>Emergency contact phone</label><input type="tel" maxLength={40} value={registrationProfile.emergency_contact_phone} onChange={e=>setRegistrationProfile(p=>({...p,emergency_contact_phone:e.target.value}))}/></div>
+      <div className="student-form-field-wide"><p className="eyebrow">HEALTH AND LEARNING SUPPORT</p></div>
+      <div><label>Blood group</label><select value={registrationProfile.blood_group} onChange={e=>setRegistrationProfile(p=>({...p,blood_group:e.target.value}))}><option value="">Not provided</option>{['A+','A-','B+','B-','AB+','AB-','O+','O-'].map(v=><option key={v}>{v}</option>)}</select></div>
+      <div><label>Genotype</label><select value={registrationProfile.genotype} onChange={e=>setRegistrationProfile(p=>({...p,genotype:e.target.value}))}><option value="">Not provided</option>{['AA','AS','SS','AC','SC','CC','other'].map(v=><option key={v}>{v}</option>)}</select></div>
+      <div className="student-form-field-wide"><label>Allergies</label><textarea rows={2} maxLength={2000} value={registrationProfile.allergies} onChange={e=>setRegistrationProfile(p=>({...p,allergies:e.target.value}))} placeholder="List known allergies or write None"/></div>
+      <div className="student-form-field-wide"><label>Medical history / health conditions</label><textarea rows={2} maxLength={3000} value={registrationProfile.medical_history} onChange={e=>setRegistrationProfile(p=>({...p,medical_history:e.target.value}))}/></div>
+      <div className="student-form-field-wide"><label>Special learning needs</label><textarea rows={2} maxLength={2000} value={registrationProfile.special_learning_needs} onChange={e=>setRegistrationProfile(p=>({...p,special_learning_needs:e.target.value}))}/></div>
+      {!editing && <><div className="student-form-field-wide"><p className="eyebrow">AUTHORISED PICKUP PERSON (OPTIONAL)</p></div>
+      <div><label>Full name</label><input maxLength={160} value={collectorName} onChange={e=>setCollectorName(e.target.value)} placeholder="Person allowed to collect student"/></div>
+      <div><label>Relationship</label><input maxLength={80} value={collectorRelationship} onChange={e=>setCollectorRelationship(e.target.value)} placeholder="e.g. Uncle"/></div>
+      <div><label>Phone number</label><input type="tel" maxLength={40} value={collectorPhone} onChange={e=>setCollectorPhone(e.target.value)}/></div></>}</div>
+      {classId && !showNewClass && <p className="student-field-hint">The selected teacher becomes the class teacher for this class. Subject teacher assignments are stored separately for this student.</p>}
       <div className="student-form-actions"><button className="secondary-button" type="button" onClick={resetForm}>Cancel</button><button className="primary-button" type="submit" disabled={busy || teachers.length === 0}>{busy ? 'Saving…' : editing ? 'Save changes' : 'Save student'}</button></div>
     </form>}
 
