@@ -1672,3 +1672,26 @@ body .workspace-section .workspace-card-button:focus-visible{
     0 23px 34px -18px rgba(134,97,216,.32),
     0 28px 38px -24px rgba(40,169,158,.28)!important;
 }
+
+
+/* School register actions: distinct TagIn palette colours and clear click affordance. */
+.school-row-actions{flex-wrap:wrap;justify-content:flex-end;gap:9px}
+.school-row-actions .school-action-button{
+  min-height:38px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
+  padding:9px 13px!important;border:1px solid transparent!important;border-radius:11px!important;font:700 12px/1.2 inherit!important;
+  cursor:pointer!important;transition:transform .16s ease,box-shadow .16s ease,background .16s ease!important;box-shadow:0 4px 10px rgba(28,43,75,.08)!important;
+}
+.school-row-actions .school-action-button:hover:not(:disabled),.school-row-actions .school-action-button:focus-visible:not(:disabled){transform:translateY(-2px)!important;box-shadow:0 8px 16px rgba(28,43,75,.14)!important}
+.school-row-actions .school-action-button:focus-visible{outline:3px solid rgba(82,119,232,.28)!important;outline-offset:2px!important}
+.school-row-actions .school-action-button:disabled{opacity:.48!important;cursor:not-allowed!important;box-shadow:none!important}
+.school-row-actions .school-action-copy{background:#edf2ff!important;border-color:#cbd8ff!important;color:#3456b5!important}
+.school-row-actions .school-action-copy:hover:not(:disabled){background:#e1eaff!important}
+.school-row-actions .school-action-copy.is-copied{background:#e7f7ef!important;border-color:#b8e5cc!important;color:#187449!important}
+.school-row-actions .school-action-qr{background:#f0eaff!important;border-color:#d9c9ff!important;color:#7042b5!important}
+.school-row-actions .school-action-qr:hover:not(:disabled){background:#e8ddff!important}
+.school-row-actions .school-action-status.is-suspend{background:#fff0e8!important;border-color:#ffd3bd!important;color:#b34f28!important}
+.school-row-actions .school-action-status.is-suspend:hover:not(:disabled){background:#ffe5d8!important}
+.school-row-actions .school-action-status.is-reactivate{background:#e8f7ef!important;border-color:#bce6ce!important;color:#24784d!important}
+.school-row-actions .school-action-admin{background:#e6f7f7!important;border-color:#b8e6e4!important;color:#167a7b!important}
+.school-row-actions .school-action-admin.is-open{background:#fff5df!important;border-color:#f2d89b!important;color:#94620c!important}
+@media(max-width:600px){.school-row-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch!important}.school-row-actions .school-action-button{width:100%!important;min-width:0!important}}
