@@ -214,6 +214,14 @@ export default function App() {
     return inSchool[0] ?? memberships[0];
   },[memberships,schoolId,roleMode]);
 
+  const filteredSchools = useMemo(() => {
+    const query = schoolSearch.trim().toLowerCase();
+    return schools
+      .filter((school) => schoolStatusFilter === 'all' || school.status === schoolStatusFilter)
+      .filter((school) => !query || [school.name, school.slug, school.address ?? ''].some((value) => value.toLowerCase().includes(query)))
+      .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+  }, [schools, schoolSearch, schoolStatusFilter]);
+
   useEffect(() => {
     if (!client || selectedMembership || !guardianSchoolIds.length) { setGuardianSchoolBrand(null); return; }
     let alive = true;
@@ -479,13 +487,6 @@ export default function App() {
   const schoolLogoUrl = selectedMembership?.schools?.logo_url ?? guardianSchoolBrand?.logo_url ?? null;
   const activeSchoolCount = schools.filter((school) => school.status === 'active').length;
   const suspendedSchoolCount = schools.length - activeSchoolCount;
-  const filteredSchools = useMemo(() => {
-    const query = schoolSearch.trim().toLowerCase();
-    return schools
-      .filter((school) => schoolStatusFilter === 'all' || school.status === schoolStatusFilter)
-      .filter((school) => !query || [school.name, school.slug, school.address ?? ''].some((value) => value.toLowerCase().includes(query)))
-      .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
-  }, [schools, schoolSearch, schoolStatusFilter]);
   const schoolPageSize = 12;
   const schoolPageCount = Math.max(1, Math.ceil(filteredSchools.length / schoolPageSize));
   const visibleSchools = filteredSchools.slice((schoolPage - 1) * schoolPageSize, schoolPage * schoolPageSize);
