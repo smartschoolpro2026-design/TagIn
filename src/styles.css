@@ -2158,3 +2158,13 @@ body .workspace-shell.demo-school-theme :is(.form-error,[role="alert"]){
   color:#922b3b!important;
   opacity:1!important;
 }
+
+
+/* Student Management heading actions: keep both entry points clear on mobile. */
+.student-management-heading-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;flex:0 0 auto}
+.student-management-heading-actions>button{min-height:44px;white-space:nowrap}
+@media(max-width:650px){
+  .student-page-heading{align-items:stretch;flex-direction:column;gap:14px}
+  .student-management-heading-actions{display:grid;grid-template-columns:minmax(0,1fr);width:100%}
+  .student-management-heading-actions>button{width:100%;justify-content:center}
+}
