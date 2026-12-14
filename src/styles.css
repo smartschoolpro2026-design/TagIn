@@ -2028,3 +2028,75 @@ body .platform-admin-welcome .school-admin-role{
     overflow-wrap:anywhere!important;
   }
 }
+
+
+/* Platform admin school directory: compact, searchable and ready to scale. */
+.school-directory-page{max-width:1180px!important;margin:0 auto!important}
+.school-directory-heading{align-items:flex-start!important;gap:22px!important}
+.school-directory-heading .management-heading-actions{flex:0 1 auto!important;max-width:100%!important;flex-wrap:wrap!important}
+.school-overview-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;margin:24px 0 28px!important}
+.school-overview-card{display:flex!important;flex-direction:column!important;gap:8px!important;min-width:0!important;padding:18px 20px!important;border:1px solid #d7e0ef!important;border-radius:15px!important;background:#fff!important;box-shadow:0 5px 16px rgba(24,43,82,.055)!important}
+.school-overview-card span{color:#52627d!important;font-size:13px!important;font-weight:700!important}
+.school-overview-card strong{color:#15294f!important;font-size:28px!important;font-weight:900!important;line-height:1.1!important}
+.school-create-drawer{margin:0 0 26px!important;padding:22px!important;border:1px solid #ccd8ed!important;border-radius:16px!important;background:#fff!important;box-shadow:0 8px 24px rgba(27,48,91,.07)!important}
+.school-form-heading{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:12px!important}
+.school-form-heading h3{margin:0 0 4px!important}
+.school-form-heading .muted{margin:0 0 16px!important}
+.school-directory-section{margin-top:28px!important}
+.school-directory-section .school-list-heading{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:14px!important;margin-bottom:16px!important}
+.school-directory-section .school-list-heading h3{margin:0!important;color:#142449!important;font-size:22px!important;font-weight:850!important}
+.school-directory-section .school-list-heading .muted{margin:5px 0 0!important;font-size:13px!important}
+.school-directory-section .school-list-heading>span{flex:0 0 auto!important;color:#53627d!important;font-size:13px!important;font-weight:750!important}
+.school-directory-tools{display:grid!important;grid-template-columns:minmax(0,1fr) 190px!important;gap:12px!important;margin:0 0 16px!important}
+.school-search-box{display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important;min-height:46px!important;padding:0 14px!important;border:1px solid #cbd5e5!important;border-radius:11px!important;background:#fff!important;color:#62718b!important}
+.school-search-box input{width:100%!important;min-width:0!important;padding:10px 0!important;border:0!important;outline:0!important;background:transparent!important;color:#192b4c!important;font:600 14px/1.4 Manrope,sans-serif!important;box-shadow:none!important}
+.school-search-box input::placeholder{color:#8792a5!important}
+.school-directory-tools select{width:100%!important;min-width:0!important;min-height:46px!important;padding:0 12px!important;border:1px solid #cbd5e5!important;border-radius:11px!important;background:#fff!important;color:#253957!important;font:700 13px Manrope,sans-serif!important}
+.school-directory-list{display:flex!important;flex-direction:column!important;gap:10px!important}
+.school-directory-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:16px!important;min-width:0!important;padding:15px 17px!important;border:1px solid #d8e0ed!important;border-radius:14px!important;background:#fff!important;box-shadow:0 3px 12px rgba(25,43,79,.035)!important}
+.school-directory-main{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important;min-width:0!important}
+.school-directory-row .school-row-brand{display:flex!important;align-items:center!important;gap:12px!important;min-width:0!important}
+.school-directory-row .school-row-brand>div{display:flex!important;flex-direction:column!important;gap:4px!important;min-width:0!important}
+.school-directory-row .school-row-brand strong{color:#17294a!important;font-size:15px!important;font-weight:850!important;overflow-wrap:anywhere!important}
+.school-directory-row .school-row-brand a,.school-directory-row .school-row-brand span:not(.school-row-logo-fallback){color:#60708a!important;font-size:12px!important;line-height:1.4!important;overflow-wrap:anywhere!important;text-decoration:none!important}
+.school-directory-row .school-row-brand a:hover{text-decoration:underline!important}
+.school-directory-row .school-row-brand img,.school-directory-row .school-row-logo-fallback{width:44px!important;height:44px!important;flex:0 0 44px!important;border-radius:12px!important}
+.school-directory-meta{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:12px!important;flex-wrap:wrap!important;color:#65738a!important;font-size:12px!important;font-weight:650!important}
+.school-actions-menu{position:relative!important;flex:0 0 auto!important}
+.school-actions-menu>summary{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-height:39px!important;padding:8px 12px!important;border:1px solid #ccd7e8!important;border-radius:10px!important;background:#f8faff!important;color:#29436d!important;font-size:12px!important;font-weight:800!important;list-style:none!important;cursor:pointer!important}
+.school-actions-menu>summary::-webkit-details-marker{display:none!important}
+.school-actions-menu[open]>summary{border-color:#9fb3d8!important;background:#eef3ff!important}
+.school-actions-popover{position:absolute!important;z-index:20!important;top:calc(100% + 7px)!important;right:0!important;display:flex!important;flex-direction:column!important;min-width:190px!important;padding:6px!important;border:1px solid #d3dceb!important;border-radius:12px!important;background:#fff!important;box-shadow:0 12px 28px rgba(20,37,72,.16)!important}
+.school-menu-item{display:flex!important;align-items:center!important;width:100%!important;min-height:38px!important;padding:9px 10px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:#263a5b!important;text-align:left!important;font:700 12px/1.35 Manrope,sans-serif!important;text-decoration:none!important;cursor:pointer!important}
+.school-menu-item:hover:not(:disabled){background:#f0f4fc!important}
+.school-menu-item:disabled{opacity:.45!important;cursor:not-allowed!important}
+.school-menu-item input{display:none!important}
+.school-directory-row .school-admin-form{grid-column:1/-1!important;margin:4px 0 0!important}
+.school-directory-pagination{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin-top:18px!important;color:#596983!important;font-size:12px!important;font-weight:700!important}
+.school-directory-pagination>div{display:flex!important;align-items:center!important;gap:10px!important}
+.school-directory-pagination button{display:inline-flex!important;align-items:center!important;gap:5px!important;min-height:36px!important;padding:7px 10px!important}
+.school-demo-result{margin-bottom:20px!important}
+@media(max-width:760px){
+ .school-directory-heading{flex-direction:column!important;align-items:stretch!important}
+ .school-directory-heading .management-heading-actions{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important}
+ .school-directory-heading .management-heading-actions>button{width:100%!important;min-width:0!important;white-space:normal!important}
+ .school-overview-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:18px 0 22px!important}
+ .school-overview-card{padding:13px 10px!important;border-radius:12px!important}
+ .school-overview-card span{font-size:10px!important;line-height:1.3!important}
+ .school-overview-card strong{font-size:22px!important}
+ .school-directory-tools{grid-template-columns:minmax(0,1fr)!important}
+ .school-directory-row{grid-template-columns:minmax(0,1fr) auto!important;align-items:start!important;gap:10px!important;padding:13px!important}
+ .school-directory-main{grid-column:1/-1!important;flex-direction:column!important;align-items:stretch!important;gap:9px!important}
+ .school-directory-meta{justify-content:flex-start!important;padding-left:56px!important}
+ .school-actions-menu{grid-column:2!important;grid-row:1!important}
+ .school-actions-menu>summary{min-width:82px!important}
+ .school-actions-popover{right:0!important;min-width:180px!important}
+ .school-directory-pagination{align-items:flex-start!important;flex-direction:column!important}
+ .school-directory-pagination>div{width:100%!important;justify-content:space-between!important}
+}
+@media(max-width:380px){
+ .school-overview-card{padding:11px 7px!important}
+ .school-overview-card span{font-size:9px!important}
+ .school-overview-card strong{font-size:19px!important}
+ .school-directory-row .school-row-brand strong{font-size:14px!important}
+}
