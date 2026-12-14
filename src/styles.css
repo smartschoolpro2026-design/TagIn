@@ -1846,3 +1846,25 @@ body .workspace-section .workspace-card p{
   .school-welcome-brand{min-width:84px!important;max-width:118px!important;gap:6px!important}
   .school-welcome-brand>strong{font-size:11px!important}
 }
+
+
+/* Make the registered school name the strongest part of the school identity. */
+body .school-admin-welcome .school-welcome-brand>strong{
+  color:#12382d!important;
+  font-family:Manrope,sans-serif!important;
+  font-size:clamp(15px,1.6vw,19px)!important;
+  font-weight:900!important;
+  line-height:1.3!important;
+  letter-spacing:-.02em!important;
+  text-shadow:none!important;
+  opacity:1!important;
+  padding:2px 0 5px!important;
+  border-bottom:3px solid #4b8b62!important;
+}
+@media(max-width:600px){
+  body .school-admin-welcome .school-welcome-brand>strong{
+    font-size:12px!important;
+    font-weight:900!important;
+    border-bottom-width:2px!important;
+  }
+}
