@@ -454,11 +454,11 @@ export default function App() {
     ) : activeWorkspace === 'transport-driver' && selectedMembership?.role === 'bus_staff' ? (
       <TransportWorkspace client={client!} schoolId={selectedMembership.school_id} schoolName={schoolName} mode="driver" membershipId={selectedMembership.id} onBack={() => setActiveWorkspace('')} />
     ) : activeWorkspace === 'families' && isSchoolAdmin && selectedMembership ? (
-      <FamilyWorkspace client={client!} mode="admin" schoolId={selectedMembership.school_id} schoolName={schoolName} userId={session?.user.id ?? ''} onBack={() => setActiveWorkspace('')} />
+      <FamilyWorkspace client={client!} mode="admin" schoolId={selectedMembership.school_id} schoolName={schoolName} schoolSlug={selectedMembership.schools?.slug ?? ''} userId={session?.user.id ?? ''} onBack={() => setActiveWorkspace('')} />
     ) : activeWorkspace === 'family' && isParent && session ? (
       <FamilyWorkspace client={client!} mode="parent" userId={session.user.id} onBack={() => setActiveWorkspace('')} />
     ) : activeWorkspace === 'staff' && isSchoolAdmin && selectedMembership ? (
-      <StaffWorkspace client={client!} schoolId={selectedMembership.school_id} schoolName={schoolName} onBack={() => setActiveWorkspace('')} />
+      <StaffWorkspace client={client!} schoolId={selectedMembership.school_id} schoolName={schoolName} schoolSlug={selectedMembership.schools?.slug ?? ''} onBack={() => setActiveWorkspace('')} />
     ) : activeWorkspace === 'teacher' && selectedMembership?.role === 'staff' ? (
       <TeacherWorkspace client={client!} schoolId={selectedMembership.school_id} schoolName={schoolName} membershipId={selectedMembership.id} onBack={() => setActiveWorkspace('')} />
     ) : (activeWorkspace === 'attendance' || activeWorkspace === 'attendance-scan') && selectedMembership && session ? (
