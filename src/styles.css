@@ -663,3 +663,15 @@
 .attendance-release-modal .attendance-collector-copy em{display:inline-block;margin-top:5px;color:#176b50;font-size:10px;font-style:normal;font-weight:700}
 .attendance-release-modal .attendance-pickup-details button{width:100%;min-height:44px;margin:7px 0 0}
 @media(max-width:600px){.attendance-release-modal{padding:7px}.attendance-release-modal .attendance-pickup-verify{width:100%;padding:12px;border-radius:13px}.attendance-release-modal .attendance-collector-thumb,.attendance-release-modal .attendance-collector-thumb img{width:46px!important;height:46px!important;max-width:46px!important;max-height:46px!important;flex-basis:46px!important}.attendance-release-heading{gap:6px}}
+
+
+/* Keep pickup portraits clearly visible while staying inside each verification card */
+.attendance-release-modal .attendance-collector-option{align-items:center;gap:12px}
+.attendance-release-modal .attendance-collector-thumb{flex:0 0 84px!important;width:84px!important;height:84px!important;max-width:84px!important;border-radius:12px!important;border:1px solid #d5e3d9;box-shadow:0 1px 4px rgba(25,55,38,.12)}
+.attendance-release-modal .attendance-collector-thumb img{width:84px!important;height:84px!important;max-width:84px!important;max-height:84px!important;object-fit:cover!important;object-position:center!important;border-radius:11px!important}
+.attendance-release-modal .attendance-collector-copy strong{font-size:15px}
+.attendance-release-modal .attendance-collector-copy small{font-size:12px}
+@media(max-width:600px){
+ .attendance-release-modal .attendance-collector-thumb{flex-basis:76px!important;width:76px!important;height:76px!important;max-width:76px!important}
+ .attendance-release-modal .attendance-collector-thumb img{width:76px!important;height:76px!important;max-width:76px!important;max-height:76px!important}
+}
