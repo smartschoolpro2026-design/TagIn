@@ -749,3 +749,56 @@
 .reports-activity-groups .teacher-student-list{gap:4px}
 .reports-activity-groups .teacher-student-list article{min-height:54px;padding:7px 10px}
 .reports-activity-groups .teacher-student-list article small{font-size:11px}
+
+
+/* Interactive school reporting: figures open their supporting records. */
+.reports-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0}
+.reports-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:24px 0 12px}
+.reports-section-heading h2,.reports-class-overview h2{margin:0 0 4px}
+.reports-section-heading p{margin:0}
+.reports-clickable-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 24px}
+.reports-clickable-metrics>button{display:grid;gap:7px;min-width:0;padding:16px;text-align:left;border:1px solid var(--border,#e2e9e4);border-radius:13px;background:var(--surface,#fff);color:var(--text,#263b30);cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.reports-clickable-metrics>button:hover,.reports-clickable-metrics>button:focus-visible{border-color:#5d9b77;box-shadow:0 0 0 2px #5d9b7720;outline:none}
+.reports-clickable-metrics>button>span{display:flex;align-items:center;gap:8px;color:var(--muted,#68786e);font-size:12px;font-weight:650}
+.reports-clickable-metrics>button>strong{font-size:27px;line-height:1.1;font-variant-numeric:tabular-nums}
+.reports-clickable-metrics>button>small{display:flex;align-items:center;gap:4px;color:#176b50;font-size:11px;font-weight:700}
+.reports-class-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.reports-class-grid>button{display:grid;gap:6px;min-width:0;padding:13px;text-align:left;border:1px solid var(--border,#e2e9e4);border-radius:12px;background:var(--surface,#fff);color:var(--text,#263b30);cursor:pointer}
+.reports-class-grid>button:hover,.reports-class-grid>button:focus-visible{border-color:#5d9b77;outline:none}
+.reports-class-grid>button strong{font-size:14px}
+.reports-class-grid>button small,.reports-class-grid>button span{color:var(--muted,#68786e);font-size:11px}
+.reports-class-grid>button small:last-child{display:flex;align-items:center;color:#176b50;font-weight:700}
+.reports-drilldown{margin:22px 0;padding:16px;border:1px solid var(--border,#e2e9e4);border-radius:14px;background:var(--surface,#fff)}
+.reports-drilldown-search{display:grid;gap:6px;margin:12px 0;color:var(--muted,#68786e);font-size:12px;font-weight:650}
+.reports-drilldown-search input{width:100%;max-width:420px;min-height:40px;padding:8px 11px;border:1px solid var(--border,#dfe7e1);border-radius:8px;background:var(--surface,#fff);color:var(--text,#263b30)}
+.reports-recent-activity{margin:24px 0 8px;border-top:1px solid var(--border,#e2e9e4);padding-top:14px}
+.reports-recent-activity>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;color:var(--text,#263b30);font-size:14px;font-weight:750;cursor:pointer;list-style:none}
+.reports-recent-activity>summary::-webkit-details-marker{display:none}
+.reports-recent-activity>summary span{color:var(--muted,#68786e);font-size:11px;font-weight:500}
+.attendance-report-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0}
+.attendance-report-toolbar>label{display:flex;align-items:center;gap:9px;color:var(--muted,#68786e);font-size:13px;font-weight:650}
+.attendance-report-toolbar input{min-height:40px;padding:7px 10px;border:1px solid var(--border,#dfe7e1);border-radius:8px;background:var(--surface,#fff);color:var(--text,#263b30)}
+.attendance-report-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 10px}
+.attendance-report-stats button{display:grid;gap:7px;padding:13px;text-align:left;border:1px solid var(--border,#e2e9e4);border-radius:12px;background:var(--surface,#fff);color:var(--text,#263b30);cursor:pointer}
+.attendance-report-stats button.selected{border-color:#39835e;background:#f0f8f2;box-shadow:0 0 0 1px #39835e inset}
+.attendance-report-stats button span{color:var(--muted,#68786e);font-size:11px;font-weight:650}
+.attendance-report-stats button strong{font-size:25px;font-variant-numeric:tabular-nums}
+.attendance-report-note{margin:8px 0 22px;color:var(--muted,#68786e);font-size:11px;line-height:1.5}
+.attendance-class-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 24px}
+.attendance-class-card{display:grid;gap:5px;min-width:0;padding:12px;text-align:left;border:1px solid var(--border,#e2e9e4);border-radius:11px;background:var(--surface,#fff);color:var(--text,#263b30);cursor:pointer}
+.attendance-class-card.selected,.attendance-class-card:hover{border-color:#39835e;background:#f4faf5}
+.attendance-class-card strong{font-size:14px}
+.attendance-class-card small,.attendance-class-card span{font-size:11px;color:var(--muted,#68786e)}
+.attendance-report-list-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:20px 0 12px}
+.attendance-report-list-heading h2{margin:0 0 4px}
+.attendance-report-list-heading p{margin:0}
+.attendance-report-search{display:flex;align-items:center;gap:7px;max-width:300px;padding:0 10px;border:1px solid var(--border,#dfe7e1);border-radius:8px}
+.attendance-report-search input{width:100%;min-width:0;min-height:38px;border:0;outline:0;background:transparent;color:var(--text,#263b30)}
+.attendance-report-student-list article>div{min-width:0}
+.attendance-report-student-list article>div>small{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.attendance-report-separator{margin:0 5px;color:var(--muted,#98a49b)}
+.attendance-report-status.present{background:#e9f6ed;color:#176b50}
+.attendance-report-status.departed{background:#eef2f8;color:#465d85}
+.attendance-report-status.no-arrival{background:#f3f4f2;color:#66736a}
+@media(max-width:760px){.reports-clickable-metrics,.attendance-report-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.reports-class-grid,.attendance-class-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.reports-toolbar,.reports-section-heading,.attendance-report-toolbar,.attendance-report-list-heading{align-items:stretch;flex-direction:column}.reports-clickable-metrics>button{padding:12px}.reports-clickable-metrics>button>strong{font-size:23px}.reports-drilldown{padding:11px}.reports-class-grid,.attendance-class-grid{grid-template-columns:1fr 1fr}.attendance-report-search{max-width:none}.attendance-report-student-list article{align-items:flex-start}.attendance-report-student-list article .student-status{white-space:nowrap}}
