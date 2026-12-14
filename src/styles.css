@@ -1786,3 +1786,63 @@ body .workspace-section .workspace-card p{
     gap:16px!important;
   }
 }
+
+
+/* Consistent role welcome identity and explicit sign-out action. */
+.workspace-topbar{
+  justify-content:flex-end!important;
+}
+.workspace-topbar .account-actions{
+  width:100%!important;
+  justify-content:flex-end!important;
+  gap:12px!important;
+}
+.sign-out-button{
+  display:inline-flex!important;
+  min-height:42px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:9px!important;
+  padding:10px 16px!important;
+  border:1px solid #cbd5e7!important;
+  border-radius:10px!important;
+  background:#fff!important;
+  color:#243a69!important;
+  font:850 13px/1 Manrope,sans-serif!important;
+  letter-spacing:.045em!important;
+  cursor:pointer!important;
+  box-shadow:0 3px 9px rgba(31,45,86,.08)!important;
+}
+.sign-out-button:hover:not(:disabled){
+  background:#f3f6ff!important;
+  border-color:#9eafd7!important;
+}
+.sign-out-button:disabled{opacity:.55!important;cursor:wait!important}
+.school-welcome-brand{
+  display:flex!important;
+  flex:0 0 auto!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:9px!important;
+  min-width:110px!important;
+  max-width:190px!important;
+  text-align:center!important;
+}
+.school-welcome-brand .welcome-mark{
+  margin:0!important;
+}
+.school-welcome-brand>strong{
+  max-width:100%!important;
+  color:#244638!important;
+  font:800 14px/1.35 Manrope,sans-serif!important;
+  overflow-wrap:anywhere!important;
+}
+.school-admin-welcome .school-identity-copy{
+  min-width:0!important;
+}
+@media(max-width:600px){
+  .sign-out-button{min-height:40px!important;padding:9px 12px!important;font-size:12px!important}
+  .school-welcome-brand{min-width:84px!important;max-width:118px!important;gap:6px!important}
+  .school-welcome-brand>strong{font-size:11px!important}
+}
