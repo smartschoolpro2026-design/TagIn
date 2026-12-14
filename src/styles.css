@@ -697,3 +697,14 @@
  .attendance-release-modal .attendance-collector-thumb{flex-basis:92px!important;width:92px!important;height:92px!important;max-width:92px!important}
  .attendance-release-modal .attendance-collector-thumb img{width:92px!important;height:92px!important;max-width:92px!important;max-height:92px!important}
 }
+
+
+/* Show the authorised collector's actual portrait without cropping or a thumbnail frame. Parent photos are intentionally omitted from gate verification. */
+.attendance-release-modal .attendance-collector-option{align-items:center!important;gap:14px!important}
+.attendance-release-modal .attendance-collector-photo{display:block!important;flex:0 0 auto!important;width:150px!important;height:190px!important;max-width:42%!important;max-height:190px!important;object-fit:contain!important;object-position:center!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.attendance-release-modal .attendance-collector-no-photo{display:grid;place-items:center;flex:0 0 64px;width:64px;height:80px;color:#527461;background:#edf4ef}
+.attendance-release-modal .attendance-collector-copy{flex:1;min-width:0}
+@media(max-width:600px){
+ .attendance-release-modal .attendance-collector-option{gap:10px!important;padding:8px!important}
+ .attendance-release-modal .attendance-collector-photo{width:124px!important;height:166px!important;max-width:44%!important;max-height:166px!important}
+}
