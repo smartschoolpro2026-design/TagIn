@@ -1001,3 +1001,16 @@
 .dashboard-scan-icon{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:15px}
 .workspace-topbar{border-bottom-color:#e0e7ff}
 .workspace-topbar .icon-button{border:1px solid #dbe4ff;background:linear-gradient(135deg,#eff6ff,#f5f3ff);color:#3730a3}
+
+
+/* Parent portal shortcuts and family summaries. */
+.parent-menu-grid{gap:14px}
+.parent-menu-item{border:1px solid #dbe4ff;border-radius:17px;background:linear-gradient(135deg,#eff6ff,#f5f3ff);box-shadow:0 8px 20px rgba(37,99,235,.07);transition:transform .18s ease,box-shadow .18s ease}
+.parent-menu-item:nth-child(3n+2){background:linear-gradient(135deg,#ecfeff,#f0fdfa);border-color:#bdeee8}
+.parent-menu-item:nth-child(3n){background:linear-gradient(135deg,#fff1f2,#fff7ed);border-color:#fed7aa}
+.parent-menu-item:hover{transform:translateY(-2px);box-shadow:0 13px 24px rgba(37,52,120,.12)}
+.parent-menu-icon{background:linear-gradient(135deg,#dbeafe,#ede9fe);color:#4338ca;border-radius:13px}
+.parent-menu-item:nth-child(3n+2) .parent-menu-icon{background:linear-gradient(135deg,#ccfbf1,#cffafe);color:#0f766e}
+.parent-menu-item:nth-child(3n) .parent-menu-icon{background:linear-gradient(135deg,#ffe4e6,#ffedd5);color:#be123c}
+.family-summary>article{border:1px solid #dbe4ff;border-radius:16px;background:linear-gradient(135deg,#eff6ff,#f5f3ff)}
+.transport-panel h2,.teacher-register-panel h2,.family-list-panel h2{color:#1e2b62}
