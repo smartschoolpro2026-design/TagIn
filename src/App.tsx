@@ -491,10 +491,21 @@ export default function App() {
   const schoolPageCount = Math.max(1, Math.ceil(filteredSchools.length / schoolPageSize));
   const visibleSchools = filteredSchools.slice((schoolPage - 1) * schoolPageSize, schoolPage * schoolPageSize);
   const isAttendanceOnlyDemo = selectedMembership?.schools?.slug === 'tagin-demo-academy' || schoolName === 'TagIn Demo Academy';
+  const workspaceTitles: Record<string, string> = {
+    'attendance-report': 'Attendance Report', reports: 'Reports', 'activity-audit': 'Activity & Audit',
+    'scores-admin': 'Scores & Assessments', 'scores-teacher': 'My Assessments', 'scores-parent': 'Children’s Results',
+    'timetable-admin': 'Timetable Management', 'timetable-teacher': 'My Teaching Timetable', 'timetable-parent': 'Children’s Timetable',
+    'transport-admin': 'Transport Management', 'transport-driver': 'Transport', families: 'Parents & Guardians',
+    family: 'My Family', staff: 'Staff Management', teacher: 'My Classes', attendance: 'Attendance',
+    'attendance-scan': 'Attendance Scanner', 'students-advanced': 'Advanced Student Records',
+    students: 'Students', 'platform-qr': 'Manage QR Access'
+  };
+  const stickySectionTitle = showSchoolManagement ? 'School Management' : workspaceTitles[activeWorkspace] ?? '';
   if (hasMultipleWorkspaces && roleMode === 'choose') return <main className="auth-shell"><Brand /><section className="auth-card"><div className="auth-icon"><Users size={25}/></div><p className="eyebrow">ONE TAGIN ACCOUNT · TWO WORKSPACES</p><h1>Where would you like to go?</h1><p className="muted">Your account is connected to this school as both a staff member and a parent. Choose the workspace you want to open.</p><button className="primary-button" type="button" onClick={()=>{const staffMembership=memberships.find((item)=>['staff','gate_staff','bus_staff'].includes(item.role));if(staffMembership)setSchoolId(staffMembership.school_id);setRoleMode('staff');}}>Teacher / Staff workspace <ArrowRight size={17}/></button><button className="secondary-button" type="button" onClick={()=>{const parentMembership=memberships.find((item)=>item.role==='parent');setSchoolId(parentMembership?.school_id??guardianSchoolIds[0]??schoolId);setRoleMode('parent');}}>Parent / Guardian workspace <ArrowRight size={17}/></button><button className="login-home-link" type="button" onClick={signOut}>Sign out</button></section></main>;
   return <main className="workspace-shell">
     <header className="workspace-topbar"><div className="account-actions">{hasMultipleWorkspaces&&<button className="secondary-button" type="button" onClick={()=>setRoleMode('choose')}>Switch workspace</button>}<button className="sign-out-button" type="button" onClick={signOut} disabled={busy} aria-label="Sign out"><LogOut size={19} /><strong>SIGN OUT</strong></button></div></header>
     <KeepAlive cacheKey={`${currentView}:${roleMode}:${selectedMembership?.id ?? 'none'}:${session.user.id}`}>
+       {(stickySectionTitle || activeWorkspace) && <div className="workspace-sticky-heading" role="heading" aria-level={1}><span>{stickySectionTitle || 'Workspace'}</span></div>}
     {activeWorkspace === 'attendance-report' && isSchoolAdmin && selectedMembership ? (
       <AttendanceReportWorkspace client={client!} schoolId={selectedMembership.school_id} schoolName={schoolName} onBack={() => setActiveWorkspace('')} />
     ) : activeWorkspace === 'reports' && session ? (
@@ -619,7 +630,7 @@ export default function App() {
         <section className="workspace-section"><p className="eyebrow">YOUR WORKSPACE</p><h2>{isPlatformAdmin ? 'Platform overview' : isSchoolAdmin ? 'School Admin Workspace' : isParent ? 'Parent / Guardian Workspace' : selectedMembership?.role === 'gate_staff' ? 'Gate Staff Workspace' : selectedMembership?.role === 'bus_staff' ? 'Bus Staff Workspace' : isUnifiedStaff ? `${staffJobTitle || 'School Staff'} Workspace` : `${role.replace(/^./, character => character.toUpperCase())} Workspace`}</h2><div className="workspace-grid">
           {isPlatformAdmin && <WorkspaceCard icon={<ShieldCheck />} title="School management" description="Create and manage school workspaces and administrators." actionLabel="Manage schools" onAction={() => { setError(''); setShowSchoolManagement(true); }} />}
           {isSchoolAdmin && <WorkspaceCard icon={<ShieldCheck />} title="Advanced student records" description="Manage private student profiles, emergency contacts, medical alerts and confidential incident follow-up." actionLabel="Open private records" onAction={() => setActiveWorkspace('students-advanced')} />}
-          {(isPlatformAdmin || isSchoolAdmin) && <WorkspaceCard icon={<Users />} title="Students" description={isPlatformAdmin ? 'Open school management to generate class QR passes for any school.' : 'Manage the school-wide student register and issue student QR tags.'} actionLabel={isPlatformAdmin ? 'Manage school QR passes' : 'Manage students'} onAction={() => isPlatformAdmin ? setShowSchoolManagement(true) : setActiveWorkspace('students')} />}
+          {isSchoolAdmin && <WorkspaceCard icon={<Users />} title="Students" description="Manage the school-wide student register and issue student QR tags." actionLabel="Manage students" onAction={() => setActiveWorkspace('students')} />}
           {isUnifiedStaff && <WorkspaceCard icon={<BookOpen />} title="My classes" description="Open your assigned class registers and add new students to your classes." actionLabel="Open my classes" onAction={() => setActiveWorkspace('teacher')} />}
           {isSchoolAdmin && <WorkspaceCard icon={<Users />} title="Staff management" description="Create teacher and gate staff accounts, manage access and review staff permissions." actionLabel="Manage staff" onAction={() => setActiveWorkspace('staff')} />}
           {isSchoolAdmin && <WorkspaceCard icon={<HeartHandshake />} title="Parents and guardians" description="Create parent logins and securely link each family to its student records." actionLabel="Manage families" onAction={() => setActiveWorkspace('families')} />}
