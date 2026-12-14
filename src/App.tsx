@@ -551,17 +551,17 @@ export default function App() {
       <ParentDashboard client={client!} userId={session.user.id} parentName={profile.full_name} onOpen={(view) => setActiveWorkspace(view)} />
     ) : activeWorkspace === 'activity-audit' && session && (isPlatformAdmin || isSchoolAdmin) ? (
       <ActivityAuditWorkspace client={client!} session={session} platformAdmin={isPlatformAdmin} schoolId={isPlatformAdmin ? undefined : selectedMembership?.school_id} schoolName={schoolName} onBack={() => setActiveWorkspace('')} />
-    ) : activeWorkspace === 'scores-admin' && !isAttendanceOnlyDemo && isSchoolAdmin && selectedMembership ? (
+    ) : activeWorkspace === 'scores-admin' && isSchoolAdmin && selectedMembership ? (
       <ScoresWorkspace client={client!} schoolId={selectedMembership.school_id} schoolName={schoolName} mode="admin" userId={session?.user.id} onBack={() => setActiveWorkspace('')} />
-    ) : activeWorkspace === 'scores-teacher' && !isAttendanceOnlyDemo && selectedMembership?.role === 'staff' ? (
+    ) : activeWorkspace === 'scores-teacher' && selectedMembership?.role === 'staff' ? (
       <ScoresWorkspace client={client!} schoolId={selectedMembership.school_id} schoolName={schoolName} mode="teacher" membershipId={selectedMembership.id} userId={session?.user.id} onBack={() => setActiveWorkspace('')} />
-    ) : activeWorkspace === 'scores-parent' && !isAttendanceOnlyDemo && isParent && session && (selectedMembership?.school_id || guardianSchoolIds[0]) ? (
+    ) : activeWorkspace === 'scores-parent' && isParent && session && (selectedMembership?.school_id || guardianSchoolIds[0]) ? (
       <ScoresWorkspace client={client!} schoolId={selectedMembership?.school_id ?? guardianSchoolIds[0]} schoolName={selectedMembership?.schools?.name ?? 'Your school'} mode="parent" userId={session.user.id} onBack={() => setActiveWorkspace('')} />
-    ) : activeWorkspace === 'timetable-admin' && !isAttendanceOnlyDemo && isSchoolAdmin && selectedMembership ? (
+    ) : activeWorkspace === 'timetable-admin' && isSchoolAdmin && selectedMembership ? (
       <TimetableWorkspace client={client!} schoolId={selectedMembership.school_id} schoolName={schoolName} mode="admin" userId={session?.user.id} onBack={() => setActiveWorkspace('')} />
-    ) : activeWorkspace === 'timetable-teacher' && !isAttendanceOnlyDemo && selectedMembership?.role === 'staff' ? (
+    ) : activeWorkspace === 'timetable-teacher' && selectedMembership?.role === 'staff' ? (
       <TimetableWorkspace client={client!} schoolId={selectedMembership.school_id} schoolName={schoolName} mode="teacher" membershipId={selectedMembership.id} userId={session?.user.id} onBack={() => setActiveWorkspace('')} />
-    ) : activeWorkspace === 'timetable-parent' && !isAttendanceOnlyDemo && isParent && session && (selectedMembership?.school_id || guardianSchoolIds[0]) ? (
+    ) : activeWorkspace === 'timetable-parent' && isParent && session && (selectedMembership?.school_id || guardianSchoolIds[0]) ? (
       <TimetableWorkspace client={client!} schoolId={selectedMembership?.school_id ?? guardianSchoolIds[0]} schoolName={selectedMembership?.schools?.name ?? 'Your school'} mode="parent" userId={session.user.id} onBack={() => setActiveWorkspace('')} />
     ) : activeWorkspace === 'transport-admin' && isSchoolAdmin && selectedMembership ? (
       <TransportWorkspace client={client!} schoolId={selectedMembership.school_id} schoolName={schoolName} mode="admin" onBack={() => setActiveWorkspace('')} />
