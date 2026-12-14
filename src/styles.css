@@ -1914,3 +1914,43 @@ body .workspace-shell .school-admin-welcome .school-welcome-brand>strong::after{
   box-shadow:none!important;
   transform:none!important;
 }
+
+/* Hard reset: SIGN OUT is plain inline text, never a boxed control. */
+body .workspace-shell .workspace-topbar .account-actions > .sign-out-button,
+body .workspace-shell .workspace-topbar .account-actions > .sign-out-button:hover,
+body .workspace-shell .workspace-topbar .account-actions > .sign-out-button:active,
+body .workspace-shell .workspace-topbar .account-actions > .sign-out-button:focus,
+body .workspace-shell .workspace-topbar .account-actions > .sign-out-button:focus-visible {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 4px 0 !important;
+  border: 0 !important;
+  border-width: 0 !important;
+  border-style: none !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  text-decoration: none !important;
+  transform: none !important;
+}
+body .workspace-shell .workspace-topbar .account-actions > .sign-out-button::before,
+body .workspace-shell .workspace-topbar .account-actions > .sign-out-button::after {
+  content: none !important;
+  display: none !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
