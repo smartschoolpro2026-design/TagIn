@@ -675,3 +675,25 @@
  .attendance-release-modal .attendance-collector-thumb{flex-basis:76px!important;width:76px!important;height:76px!important;max-width:76px!important}
  .attendance-release-modal .attendance-collector-thumb img{width:76px!important;height:76px!important;max-width:76px!important;max-height:76px!important}
 }
+
+
+/* Compact gate verification: pickup permission is the primary decision area */
+.attendance-release-modal{padding:8px!important;background:rgba(4,14,10,.58)!important}
+.attendance-release-modal .attendance-pickup-verify{width:min(100%,500px)!important;max-height:78dvh!important;overflow-y:auto!important;padding:13px!important;border-radius:14px!important;box-shadow:0 12px 36px rgba(0,0,0,.3)!important}
+.attendance-release-modal .attendance-release-heading{margin-bottom:7px}
+.attendance-release-modal .attendance-release-instruction{margin:6px 0 9px!important;font-size:12px!important}
+.attendance-release-modal .attendance-pickup-priority{margin:8px 0 7px!important;padding:8px 10px!important;background:#e6f4eb!important;color:#155b3b!important;border-left:3px solid #18845b;font-weight:800;letter-spacing:.025em}
+.attendance-release-modal .attendance-collector-option{gap:12px!important;margin:7px 0!important;padding:9px!important;border-radius:11px!important}
+.attendance-release-modal .attendance-collector-thumb{flex:0 0 104px!important;width:104px!important;height:104px!important;max-width:104px!important;border-radius:11px!important}
+.attendance-release-modal .attendance-collector-thumb img{width:104px!important;height:104px!important;max-width:104px!important;max-height:104px!important;object-fit:cover!important;object-position:center 35%!important}
+.attendance-release-modal .attendance-collector-copy strong{font-size:15px!important;line-height:1.3}
+.attendance-release-modal .attendance-collector-copy small{font-size:12px!important;line-height:1.45}
+.attendance-release-modal .attendance-collector-copy em{font-size:11px!important}
+.attendance-release-modal .attendance-parent-context{margin:12px 0 6px!important;background:#f0f3f1!important;color:#4b5f53!important}
+.attendance-release-modal .attendance-pickup-details button{min-height:40px!important;margin-top:6px!important}
+@media(max-width:600px){
+ .attendance-release-modal{padding:6px!important}
+ .attendance-release-modal .attendance-pickup-verify{width:100%!important;max-height:76dvh!important;padding:10px!important}
+ .attendance-release-modal .attendance-collector-thumb{flex-basis:92px!important;width:92px!important;height:92px!important;max-width:92px!important}
+ .attendance-release-modal .attendance-collector-thumb img{width:92px!important;height:92px!important;max-width:92px!important;max-height:92px!important}
+}
