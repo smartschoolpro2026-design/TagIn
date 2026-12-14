@@ -53,7 +53,7 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [isOnline, setIsOnline] = useState(() => navigator.onLine);
   const [accountReload, setAccountReload] = useState(0);
-  const [showSignIn, setShowSignIn] = useState(false);
+  const [showSignIn, setShowSignIn] = useState(() => window.location.pathname === '/signin');
   const [isQrEntry, setIsQrEntry] = useState(() => window.location.pathname === '/scan');
   const [schoolPortalSlug] = useState(() => { const parts = window.location.pathname.split('/').filter(Boolean); return parts[0] === 's' && /^[a-z0-9-]+$/.test(parts[1] ?? '') ? parts[1] : ''; });
   const [roleMode, setRoleMode] = useState<'choose'|'staff'|'parent'|''>('');
@@ -152,10 +152,15 @@ export default function App() {
   useEffect(() => {
     // Keep a same-page history entry so Android's hardware Back button is
     // handled by TagIn instead of immediately leaving the app on first entry.
+    const navigationUrl = currentView === 'signin'
+      ? '/signin'
+      : currentView === 'home' || window.location.pathname === '/signin'
+        ? '/'
+        : window.location.href;
     if (!navigationReady.current) {
       const rootState = { taginNavigation: true, view: currentView, guard: true };
-      window.history.replaceState(rootState, '', window.location.href);
-      window.history.pushState(rootState, '', window.location.href);
+      window.history.replaceState(rootState, '', navigationUrl);
+      window.history.pushState(rootState, '', navigationUrl);
       navigationReady.current = true;
       return;
     }
@@ -163,7 +168,7 @@ export default function App() {
       restoringNavigation.current = false;
       return;
     }
-    window.history.pushState({ taginNavigation: true, view: currentView }, '', window.location.href);
+    window.history.pushState({ taginNavigation: true, view: currentView }, '', navigationUrl);
   }, [currentView]);
 
   useEffect(() => {
