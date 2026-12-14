@@ -13,7 +13,7 @@ export function AttendanceWorkspace({client,schoolId,schoolName,actorName,canChe
  const [scanActive,setScanActive]=useState(startInScanMode),[cameraError,setCameraError]=useState('');
  const [pendingPickup,setPendingPickup]=useState<any|null>(null),[pickupBusy,setPickupBusy]=useState(false);
  const [pendingStudentRelease,setPendingStudentRelease]=useState<any|null>(null),[parentCollectorName,setParentCollectorName]=useState('');
- const [pendingBusDeparture,setPendingBusDeparture]=useState<any|null>(null);
+ const [pendingBusDeparture,setPendingBusDeparture]=useState<any|null>(null),[pendingDepartureChoice,setPendingDepartureChoice]=useState<Student|null>(null);
  const videoRef=useRef<HTMLVideoElement|null>(null);
  const scannerOnly=startInScanMode;
  useEffect(()=>{
@@ -100,33 +100,40 @@ export function AttendanceWorkspace({client,schoolId,schoolName,actorName,canChe
     const arrivalTime=new Date((checkInEvent as Event).created_at).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
     setSelected(verifiedStudent);setLatest(checkInEvent as Event);setNotice(verifiedStudent.full_name+' checked in successfully at '+arrivalTime+'. '+arrivalLabel+'.');await refreshRecent();return;
    }
-   const {data:busAssignments,error:busAssignmentError}=await client.from('transport_route_students')
-    .select('route_id,transport_routes(name)')
-    .eq('school_id',schoolId).eq('student_id',verifiedStudent.id).eq('active',true).limit(1);
-   if(busAssignmentError){setCameraError('The student bus assignment could not be verified. Please try again.');return;}
-   if(busAssignments?.length){
-    const busAssignment=busAssignments[0] as any;
-    setSelected(verifiedStudent);setLatest(latestEvent as Event);setParentCollectorName('');
-    setPendingBusDeparture({...verifiedStudent,routeId:busAssignment.route_id,routeName:busAssignment.transport_routes?.name||'Assigned school bus'});
-    setNotice('Choose how '+verifiedStudent.full_name+' is leaving school.');
-    return;
-   }
-   const {data:pickupData,error:pickupLookupError}=await client.rpc('preview_student_pickup',{p_school_id:schoolId,p_student_id:verifiedStudent.id});
-   if(pickupLookupError){setCameraError(pickupLookupError.message||'Pickup authorisation could not be loaded.');return;}
-   let photoUrl='';
-   if(pickupData?.has_authorized_collector&&pickupData.photo_path){
-    const {data:signed}=await client.storage.from('tagin-pickup-photos').createSignedUrl(pickupData.photo_path,300);
-    photoUrl=signed?.signedUrl??'';
-   }
-   setSelected(verifiedStudent);setLatest(latestEvent as Event);
-   setParentCollectorName('');
-   setPendingStudentRelease({...verifiedStudent,...pickupData,photoUrl});
-   setNotice('Student is checked in. Verify the person collecting them before checkout.');
+   const checkedInTime=new Date(latestEvent.created_at).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+   setSelected(verifiedStudent);setLatest(latestEvent as Event);setCollector('');
+   setPendingDepartureChoice(verifiedStudent);
+   setNotice(verifiedStudent.full_name+' is already checked in at '+checkedInTime+'. No new arrival was recorded.');
+   return;
   }catch{
    setCameraError('The QR code could not be verified. Please try again.');
   }
  }
 
+ async function beginDepartureVerification(student:Student){
+  setPendingDepartureChoice(null);setError('');setNotice('');
+  const {data:busAssignments,error:busAssignmentError}=await client.from('transport_route_students')
+   .select('route_id,transport_routes(name)')
+   .eq('school_id',schoolId).eq('student_id',student.id).eq('active',true).limit(1);
+  if(busAssignmentError){setError('The student bus assignment could not be verified. Please try again.');return;}
+  if(busAssignments?.length){
+   const busAssignment=busAssignments[0] as any;
+   setSelected(student);setParentCollectorName('');
+   setPendingBusDeparture({...student,routeId:busAssignment.route_id,routeName:busAssignment.transport_routes?.name||'Assigned school bus'});
+   setNotice('Choose how '+student.full_name+' is leaving school.');
+   return;
+  }
+  const {data:pickupData,error:pickupLookupError}=await client.rpc('preview_student_pickup',{p_school_id:schoolId,p_student_id:student.id});
+  if(pickupLookupError){setError(pickupLookupError.message||'Pickup authorisation could not be loaded.');return;}
+  let photoUrl='';
+  if(pickupData?.has_authorized_collector&&pickupData.photo_path){
+   const {data:signed}=await client.storage.from('tagin-pickup-photos').createSignedUrl(pickupData.photo_path,300);
+   photoUrl=signed?.signedUrl??'';
+  }
+  setSelected(student);setParentCollectorName('');
+  setPendingStudentRelease({...student,...pickupData,photoUrl});
+  setNotice('Verify the parent or authorised pickup person before checkout.');
+ }
  async function confirmBusDeparture(){
   const pending=pendingBusDeparture;if(!pending||pickupBusy)return;
   setPickupBusy(true);setError('');setNotice('');
@@ -205,6 +212,7 @@ export function AttendanceWorkspace({client,schoolId,schoolName,actorName,canChe
    {scanActive?<div className="attendance-camera-frame"><video ref={videoRef} autoPlay muted playsInline/><div className="attendance-camera-guide"><span/></div><p>Position the student’s QR code inside the frame.</p></div>:<div className="attendance-scanner-paused"><Camera size={38}/><strong>{notice||cameraError?'Scan result':'Camera paused'}</strong><p>{notice||cameraError||'Ready for the next student.'}</p><button className="attendance-scan-button" type="button" onClick={()=>{setNotice('');setCameraError('');setScanActive(true);}}><Camera size={18}/> Scan next student</button></div>}
    {cameraError&&<div className="attendance-scanner-toast error" role="alert"><strong>Unable to complete scan</strong><span>{cameraError}</span></div>}
    {notice&&!cameraError&&<div className="attendance-scanner-toast success" role="status"><CheckCircle2 size={22}/><div><strong>{notice}</strong><span>{selected?.class_name||selected?.level||'Attendance updated'}</span></div></div>}
+   {pendingDepartureChoice&&<div className="attendance-scanner-modal"><div className="attendance-pickup-verify"><div className="attendance-pickup-photo"><UserRound size={28}/></div><div className="attendance-pickup-details"><p className="eyebrow">ALREADY CHECKED IN</p><h3>{pendingDepartureChoice.full_name}</h3><p>This student is already checked in. No new arrival has been recorded.</p><p>Latest arrival: <strong>{latest?new Date(latest.created_at).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'Recorded'}</strong></p><button className="attendance-checkout" type="button" onClick={()=>void beginDepartureVerification(pendingDepartureChoice)}>Begin departure verification</button><button className="attendance-scan-close" type="button" onClick={()=>{setPendingDepartureChoice(null);setNotice('');setScanActive(true);}}>Cancel / scan another student</button></div></div></div>}
    {pendingBusDeparture&&<div className="attendance-scanner-modal"><div className="attendance-pickup-verify"><div className="attendance-pickup-photo"><BusFront size={28}/></div><div className="attendance-pickup-details"><p className="eyebrow">SCHOOL DEPARTURE</p><h3>{pendingBusDeparture.full_name}</h3><p>Assigned route: <strong>{pendingBusDeparture.routeName}</strong></p><p>Confirm the departure method. For a bus departure, gate checkout happens now and the driver or assistant scans again when the student boards.</p><button className="attendance-checkout" type="button" disabled={pickupBusy} onClick={()=>void confirmBusDeparture()}>{pickupBusy?'Recording departure…':'Check out for school bus'}</button><button className="attendance-checkin" type="button" disabled={pickupBusy} onClick={()=>void continueParentPickup()}>Parent / authorised pickup instead</button><button className="attendance-scan-close" type="button" disabled={pickupBusy} onClick={()=>{setPendingBusDeparture(null);setNotice('');setScanActive(true);}}>Cancel / scan again</button></div></div></div>}
    {pendingStudentRelease&&<div className="attendance-scanner-modal"><div className="attendance-pickup-verify">
     <div className="attendance-pickup-photo">{pendingStudentRelease.photoUrl?<img src={pendingStudentRelease.photoUrl} alt={pendingStudentRelease.collector_name}/>:<UserRound size={28}/>}</div>
@@ -225,6 +233,7 @@ export function AttendanceWorkspace({client,schoolId,schoolName,actorName,canChe
    {!scanActive?<button className="attendance-scan-button" type="button" onClick={()=>{setCameraError('');setScanActive(true);}}><Camera size={18}/> Open QR scanner</button>:<button className="attendance-scan-close" type="button" onClick={()=>setScanActive(false)}><X size={17}/> Close scanner</button>}
    {scanActive&&<div className="attendance-camera-frame"><video ref={videoRef} autoPlay muted playsInline/><div className="attendance-camera-guide"><span/></div><p>Hold the student’s QR code inside the frame.</p></div>}
    {cameraError&&<p className="form-error" role="alert">{cameraError}</p>}
+  {pendingDepartureChoice&&<div className="attendance-pickup-verify"><div className="attendance-pickup-details"><p className="eyebrow">ALREADY CHECKED IN</p><h3>{pendingDepartureChoice.full_name}</h3><p>No new arrival was recorded. Latest arrival: <strong>{latest?new Date(latest.created_at).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'Recorded'}</strong></p><button className="attendance-checkout" type="button" onClick={()=>void beginDepartureVerification(pendingDepartureChoice)}>Begin departure verification</button><button className="attendance-scan-close" type="button" onClick={()=>setPendingDepartureChoice(null)}>Cancel</button></div></div>}
   {pendingBusDeparture&&<div className="attendance-pickup-verify"><div className="attendance-pickup-photo"><BusFront size={28}/></div><div className="attendance-pickup-details"><p className="eyebrow">SCHOOL DEPARTURE</p><h3>{pendingBusDeparture.full_name}</h3><p>Assigned route: <strong>{pendingBusDeparture.routeName}</strong></p><p>Choose the correct departure method. Bus departure must be followed by a driver or assistant boarding scan.</p><button className="attendance-checkout" type="button" disabled={pickupBusy} onClick={()=>void confirmBusDeparture()}>{pickupBusy?'Recording departure…':'Check out for school bus'}</button><button className="attendance-checkin" type="button" disabled={pickupBusy} onClick={()=>void continueParentPickup()}>Parent / authorised pickup instead</button><button className="attendance-scan-close" type="button" disabled={pickupBusy} onClick={()=>setPendingBusDeparture(null)}>Cancel</button></div></div>}
   {pendingStudentRelease&&<div className="attendance-pickup-verify">
    <div className="attendance-pickup-photo">{pendingStudentRelease.photoUrl?<img src={pendingStudentRelease.photoUrl} alt={pendingStudentRelease.collector_name}/>:<UserRound size={28}/>}</div>
