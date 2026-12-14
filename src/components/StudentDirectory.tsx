@@ -15,9 +15,9 @@ type Student = {
 };
 type SchoolClass = { id: string; class_name: string; level: string; teacher_membership_id: string | null };
 type Teacher = { id: string; user_id: string; profiles: { full_name: string } | { full_name: string }[] | null };
-type Props = { client: SupabaseClient; schoolId: string; schoolName: string; userId: string; onBack: () => void; canManageClasses?: boolean };
+type Props = { client: SupabaseClient; schoolId: string; schoolName: string; userId: string; onBack: () => void; onOpenAdvanced?: () => void; canManageClasses?: boolean };
 
-export function StudentDirectory({ client, schoolId, schoolName, userId, onBack, canManageClasses = true }: Props) {
+export function StudentDirectory({ client, schoolId, schoolName, userId, onBack, onOpenAdvanced, canManageClasses = true }: Props) {
   const [students, setStudents] = useState<Student[]>([]);
   const [classes, setClasses] = useState<SchoolClass[]>([]);
   const [teachers, setTeachers] = useState<Teacher[]>([]);
@@ -219,8 +219,8 @@ export function StudentDirectory({ client, schoolId, schoolName, userId, onBack,
 
   return <section className="student-directory">
     <div className="student-page-heading">
-      <div><button className="back-link" type="button" onClick={onBack}><ArrowLeft size={16}/> Back to dashboard</button><p className="eyebrow">SCHOOL OPERATIONS</p><h1>Students</h1><p className="muted">{schoolName} · One place to register students and assign their class and teacher.</p></div>
-      <button className="primary-button add-student-button" type="button" onClick={openNewStudent}><Plus size={17}/> Add student</button>
+      <div><button className="back-link" type="button" onClick={onBack}><ArrowLeft size={16}/> Back to dashboard</button><p className="eyebrow">SCHOOL OPERATIONS</p><h1>Student Management</h1><p className="muted">{schoolName} · One place to register students and assign their class and teacher.</p></div>
+      <div className="student-management-heading-actions">{onOpenAdvanced && <button className="secondary-button" type="button" onClick={onOpenAdvanced}>Advanced options <ArrowLeft size={15} style={{ transform: "rotate(180deg)" }}/></button>}<button className="primary-button add-student-button" type="button" onClick={openNewStudent}><Plus size={17}/> Add student</button></div>
     </div>
 
     <section className="student-bulk-qr-panel student-class-overview">
