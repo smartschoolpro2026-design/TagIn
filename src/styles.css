@@ -2351,3 +2351,23 @@ body .workspace-shell .workspace-topbar{
 
 /* Keep the Student Management dashboard link readable on its light button background. */
 .student-directory .student-page-heading > div:first-child > .back-link{color:#17372f!important;-webkit-text-fill-color:#17372f!important}
+
+
+/* Global contrast fix: every dashboard/back navigation control uses a light button
+   surface, so keep its label dark regardless of the surrounding workspace heading. */
+.back-link,
+.back-link:visited,
+.back-link:hover,
+.back-link:focus-visible,
+.back-link:active {
+  color: #17372f !important;
+  -webkit-text-fill-color: #17372f !important;
+}
+.back-link:hover {
+  background: #dcebe0 !important;
+  border-color: #8eaf98 !important;
+}
+.back-link:focus-visible {
+  outline: 3px solid #76a889 !important;
+  outline-offset: 3px;
+}
