@@ -103,9 +103,9 @@ export function BulkStudentQrCards({ client, schoolId, schoolName, classLabel, s
       {error && <p className="form-error" role="alert">{error}</p>}
       {notice && <p className="student-notice" role="status">{notice}</p>}
       <div className="tagin-bulk-qr-grid" ref={root}>{students.map(student => <article className="tagin-bulk-qr-card" key={student.id}>
-        <p className="tagin-bulk-brand">TagIn</p>
+        <p className="tagin-bulk-brand">STUDENT ACCESS</p>
+        <small className="tagin-bulk-reference">{student.reference_code}</small>
         <div className="tagin-bulk-qr-image" data-qr-token={student.token}/>
-        <small>Student access QR</small>
       </article>)}</div>
       {canExport && <div className="student-export-panel">
         <div className="student-export-actions">
