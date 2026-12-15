@@ -125,14 +125,24 @@ export async function queueOfflineCheckIn(input: Omit<PendingOfflineCheckIn, 'id
   };
   const db = await openDb();
   try {
-    await new Promise<void>((resolve, reject) => {
+    return await new Promise<PendingOfflineCheckIn>((resolve, reject) => {
       const tx = db.transaction('pending', 'readwrite');
-      tx.objectStore('pending').add(item);
-      tx.oncomplete = () => resolve();
+      const store = tx.objectStore('pending');
+      const request = store.getAll();
+      let saved = item;
+      request.onsuccess = () => {
+        const existing = (request.result as PendingOfflineCheckIn[]).find((entry) =>
+          entry.user_id === item.user_id && entry.school_id === item.school_id
+          && entry.student_id === item.student_id
+          && (entry.status === 'pending' || entry.status === 'needs_review')
+        );
+        if (existing) saved = existing;
+        else store.add(item);
+      };
+      tx.oncomplete = () => resolve(saved);
       tx.onerror = () => reject(tx.error ?? new Error('Could not save the offline check-in.'));
       tx.onabort = () => reject(tx.error ?? new Error('Offline check-in was not saved.'));
     });
-    return item;
   } finally {
     db.close();
   }
