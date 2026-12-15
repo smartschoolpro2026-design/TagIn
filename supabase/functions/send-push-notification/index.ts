@@ -1,6 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
-import webpush from "npm:web-push@3.6.7";
+import * as webpush from "jsr:@negrel/webpush@0.5.0";
 
 type PushKeys = { public_key: string; private_key: string };
 type NotificationRecord = {
@@ -30,11 +30,62 @@ function json(body: unknown, status = 200) {
   });
 }
 
+function decodeBase64Url(value: string): Uint8Array {
+  const padding = "=".repeat((4 - value.length % 4) % 4);
+  const base64 = (value + padding).replace(/-/g, "+").replace(/_/g, "/");
+  const binary = atob(base64);
+  return Uint8Array.from(binary, (character) => character.charCodeAt(0));
+}
+
+function encodeBase64Url(value: Uint8Array): string {
+  let binary = "";
+  for (const byte of value) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+
+function vapidKeysToJwk(publicKey: string, privateKey: string) {
+  const point = decodeBase64Url(publicKey);
+  const scalar = decodeBase64Url(privateKey);
+  if (point.length !== 65 || point[0] !== 4 || scalar.length !== 32) {
+    throw new Error("Stored VAPID key format is invalid.");
+  }
+
+  const x = encodeBase64Url(point.slice(1, 33));
+  const y = encodeBase64Url(point.slice(33, 65));
+  const d = encodeBase64Url(scalar);
+  return {
+    publicKey: {
+      kty: "EC",
+      crv: "P-256",
+      alg: "ES256",
+      x,
+      y,
+      key_ops: ["verify"],
+      ext: true,
+    } as JsonWebKey,
+    privateKey: {
+      kty: "EC",
+      crv: "P-256",
+      alg: "ES256",
+      x,
+      y,
+      d,
+      key_ops: ["sign"],
+      ext: true,
+    } as JsonWebKey,
+  };
+}
+
 async function getVapidKeys(): Promise<PushKeys> {
-  const candidate = webpush.generateVAPIDKeys();
+  const candidatePair = await webpush.generateVapidKeys({ extractable: true });
+  const exported = await webpush.exportVapidKeys(candidatePair);
+  const candidatePublic = await webpush.exportApplicationServerKey(candidatePair);
+  const candidatePrivate = exported.privateKey.d;
+  if (!candidatePrivate) throw new Error("A VAPID private key could not be generated.");
+
   const { data, error } = await admin.rpc("get_or_create_push_vapid_keys", {
-    p_candidate_public_key: candidate.publicKey,
-    p_candidate_private_key: candidate.privateKey,
+    p_candidate_public_key: candidatePublic,
+    p_candidate_private_key: candidatePrivate,
   });
   if (error) throw error;
   const row = Array.isArray(data) ? data[0] : data;
@@ -78,33 +129,35 @@ Deno.serve(async (req: Request) => {
       .eq("user_id", record.user_id);
 
     if (subscriptionsError) throw subscriptionsError;
-    if (!rows?.length) return json({ sent: 0, expired: 0 });
+    if (!rows?.length) return json({ sent: 0, expired: 0, failed: 0 });
 
     const keys = await getVapidKeys();
-    webpush.setVapidDetails(
-      "https://tagin.smartschoolpro2026.workers.dev/",
-      keys.public_key,
-      keys.private_key,
+    const vapidKeys = await webpush.importVapidKeys(
+      vapidKeysToJwk(keys.public_key, keys.private_key),
+      { extractable: false },
     );
+    const appServer = await webpush.ApplicationServer.new({
+      contactInformation: "https://tagin.smartschoolpro2026.workers.dev/",
+      vapidKeys,
+    });
 
     let sent = 0;
     let expired = 0;
     const results = await Promise.allSettled(rows.map(async (row) => {
       try {
-        await webpush.sendNotification(
-          row.subscription,
+        const subscriber = appServer.subscribe(row.subscription);
+        await subscriber.pushTextMessage(
           JSON.stringify({
             id: record.id,
             title: "TagIn – Family update",
             body: record.message,
             url: "/",
           }),
-          { TTL: 3600 },
+          { ttl: 3600 },
         );
         sent += 1;
       } catch (error) {
-        const statusCode = Number((error as { statusCode?: number })?.statusCode ?? 0);
-        if (statusCode === 404 || statusCode === 410) {
+        if (error instanceof webpush.PushMessageError && error.isGone()) {
           const { error: deleteError } = await admin
             .from("push_subscriptions")
             .delete()
