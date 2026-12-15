@@ -14,6 +14,7 @@ import { TransportWorkspace } from './components/TransportWorkspace';
 import { TimetableWorkspace } from './components/TimetableWorkspace';
 import { ScoresWorkspace } from './components/ScoresWorkspace';
 import { PublicLandingPage } from './components/PublicLandingPage';
+import { PwaInstallButton } from './components/PwaInstallPrompt';
 import { ParentDashboard } from './components/ParentDashboard';
 import { ActivityAuditWorkspace } from './components/ActivityAuditWorkspace';
 import { TeacherWorkspace } from './components/TeacherWorkspace';
@@ -571,7 +572,7 @@ export default function App() {
     <header className="workspace-topbar">
       <div className="workspace-topbar-main">
         {!isPlatformAdmin && schoolName !== "No active school" && <div className="workspace-school-context" aria-label={`School workspace: ${schoolName}`}><span className="workspace-school-mark">{schoolLogoUrl ? <img src={schoolLogoUrl} alt="" /> : <GraduationCap size={20} />}</span><span className="workspace-school-name">{schoolName}</span></div>}
-        <div className="account-actions">{hasMultipleWorkspaces&&<button className="secondary-button" type="button" onClick={()=>setRoleMode('choose')}>Switch workspace</button>}<button className="sign-out-button" type="button" onClick={signOut} disabled={busy} aria-label="Sign out"><LogOut size={19} /><strong>SIGN OUT</strong></button></div>
+        <div className="account-actions">{hasMultipleWorkspaces&&<button className="secondary-button" type="button" onClick={()=>setRoleMode('choose')}>Switch workspace</button>}<PwaInstallButton /><button className="sign-out-button" type="button" onClick={signOut} disabled={busy} aria-label="Sign out"><LogOut size={19} /><strong>SIGN OUT</strong></button></div>
       </div>
       {(stickySectionTitle || activeWorkspace) && <div className="workspace-topbar-section" role="heading" aria-level={1}>{stickySectionTitle || 'Workspace'}</div>}
     </header>
