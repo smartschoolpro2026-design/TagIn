@@ -160,11 +160,38 @@ export default function App() {
   const currentView = !session ? (schoolPortalSlug ? 'signin' : showSignIn ? 'signin' : 'home') : showSchoolManagement ? 'school-management' : activeWorkspace || 'dashboard';
 
   useEffect(() => {
-    // Every workspace navigation starts at the top so users see the
-    // selected section heading immediately, including on mobile.
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-    if (document.documentElement) document.documentElement.scrollTop = 0;
-    if (document.body) document.body.scrollTop = 0;
+    // Workspace screens can be retained by KeepAlive, and the browser may
+    // scroll either the document or a nested scrolling element. Reset both
+    // after React has committed the newly selected workspace.
+    let firstFrame = 0;
+    let secondFrame = 0;
+    const resetWorkspaceScroll = () => {
+      const header = document.querySelector<HTMLElement>('.workspace-topbar');
+      header?.scrollIntoView({ block: 'start', inline: 'nearest', behavior: 'instant' as ScrollBehavior });
+
+      const scrollingElement = document.scrollingElement;
+      if (scrollingElement) scrollingElement.scrollTop = 0;
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      window.scrollTo(0, 0);
+
+      // Also clear any nested page-level scroller introduced by a workspace.
+      document.querySelectorAll<HTMLElement>('.workspace-shell *').forEach((element) => {
+        const style = window.getComputedStyle(element);
+        if (/(auto|scroll)/.test(style.overflowY) && element.scrollHeight > element.clientHeight) {
+          element.scrollTop = 0;
+        }
+      });
+    };
+
+    firstFrame = window.requestAnimationFrame(() => {
+      resetWorkspaceScroll();
+      secondFrame = window.requestAnimationFrame(resetWorkspaceScroll);
+    });
+    return () => {
+      window.cancelAnimationFrame(firstFrame);
+      window.cancelAnimationFrame(secondFrame);
+    };
   }, [activeWorkspace, showSchoolManagement]);
 
   useEffect(() => {
