@@ -2343,3 +2343,8 @@ body .workspace-shell .workspace-topbar{
 .tagin-install-actions button{min-height:36px;padding:0 12px;border:0;border-radius:8px;background:#1c4b3b;color:#fff;font-size:11px;font-weight:700;white-space:nowrap}
 .tagin-install-actions .tagin-install-dismiss{width:30px;padding:0;border:1px solid #e2e9e1;background:#fff;color:#718078;font-size:19px}
 @media(max-width:420px){.tagin-install-banner{align-items:flex-start;gap:8px;padding:12px}.tagin-install-copy span{max-width:190px}.tagin-install-actions{gap:5px}.tagin-install-actions button{padding:0 9px}}
+
+/* Persistent install entry in the shared workspace account bar */
+.install-app-button{min-height:36px;padding:0 12px;border:1px solid #cbded0;border-radius:9px;background:#f2f8f3;color:#214536;font-size:11px;font-weight:800;white-space:nowrap}
+.install-app-button:hover{background:#e7f2e9}
+@media(max-width:520px){.workspace-topbar .account-actions{gap:6px}.install-app-button{padding:0 9px;font-size:10px}}
