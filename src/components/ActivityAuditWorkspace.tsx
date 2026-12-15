@@ -33,11 +33,18 @@ function studentFor(row: AuditRow, students: Record<string,{name:string;classNam
  return id?students[id]:undefined;
 }
 function friendlyEntity(value:string) {
- const map:Record<string,string>={tags:'QR tag',students:'student record',guardians:'parent/guardian record',student_guardians:'parent–student link',school_memberships:'staff or user access',profiles:'user profile',staff_profiles:'staff profile',staff_permissions:'staff permissions',scan_events:'attendance record',authorized_collectors:'pickup authorisation',schools:'school record',assessment_scores:'student result',assessments:'assessment',timetable_entries:'timetable',transport_events:'transport update',notifications:'notification'};
+ const map:Record<string,string>={tags:'QR tag',students:'student record',guardians:'parent/guardian record',student_guardians:'parent–student link',school_memberships:'staff or user access',profiles:'user profile',staff_profiles:'staff profile',staff_permissions:'staff permissions',scan_events:'attendance record',authorized_collectors:'pickup authorisation',schools:'school record',assessment_scores:'student result',assessments:'assessment',timetable_entries:'timetable',transport_events:'transport update',notifications:'notification',audit_report:'data export'};
  return map[value]??value.replaceAll('_',' ');
 }
 function activityTitle(row:AuditRow) {
  const action=row.action.toLowerCase();
+ if(action==='activity.exported'||action==='activity.export_failed'){
+  const filters=(row.metadata?.filters&&typeof row.metadata.filters==='object'?row.metadata.filters:{}) as Record<string,unknown>;
+  const exportType=filters.export;
+  const failed=action==='activity.export_failed';
+  if(exportType==='student_qr_cards'||exportType==='single_student_qr_card') return failed?'Student QR card export failed':'Student QR cards exported';
+  if(exportType==='student_reference_register') return failed?'Student reference register export failed':'Student reference register exported';
+ }
  const titles:Record<string,string>={
   'students.insert':'Student created','students.update':'Student updated','students.delete':'Student deleted',
   'guardians.insert':'Parent account created','guardians.update':'Parent details updated','guardians.delete':'Parent record deleted',
@@ -69,6 +76,12 @@ function safeDetails(row:AuditRow,students:Record<string,{name:string;className:
  const m=row.metadata??{}; const after=(m.after&&typeof m.after==='object'?m.after:{}) as Record<string,unknown>; const before=(m.before&&typeof m.before==='object'?m.before:{}) as Record<string,unknown>; const parts:string[]=[]; const student=studentFor(row,students,tagStudents);
  if(student) parts.push('Student: '+student.name+(student.className?' · '+student.className:''));
  for(const key of ['status','tag_type','role','relationship','is_primary','collected_by_type','collected_by_name','event_type','active']) if(before[key]!==undefined||after[key]!==undefined) parts.push(key.replaceAll('_',' ')+': '+(before[key]===undefined?'—':String(before[key]))+' → '+(after[key]===undefined?'—':String(after[key])));
+ if(row.entity_type==='audit_report'){
+  if(typeof m.format==='string') parts.push('Format: '+m.format.toUpperCase());
+  if(typeof m.record_count==='number') parts.push('Records: '+m.record_count);
+  const filters=(m.filters&&typeof m.filters==='object'?m.filters:{}) as Record<string,unknown>;
+  if(typeof filters.class==='string') parts.push('Class: '+filters.class);
+ }
  if(typeof m.reason==='string') parts.push('Reason: '+m.reason.replaceAll('_',' '));
  return parts.length?parts.join(' · '):changedSummary(row);
 }
