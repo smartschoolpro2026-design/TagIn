@@ -4,7 +4,7 @@ export default {
 
     // Serve a school-scoped PWA manifest so each installed shortcut opens
     // directly at that school's login portal instead of the public landing page.
-    const schoolManifestMatch = url.pathname.match(/^\\/s\\/([a-z0-9]+(?:-[a-z0-9]+)*)\\/manifest\\.webmanifest$/);
+    const schoolManifestMatch = url.pathname.match(/^\/s\/([a-z0-9]+(?:-[a-z0-9]+)*)\/manifest\.webmanifest$/);
     if (schoolManifestMatch) {
       if (request.method !== "GET") return new Response(null, { status: 405, headers: { "Allow": "GET" } });
       const slug = schoolManifestMatch[1];
