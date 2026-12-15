@@ -2,6 +2,28 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // Serve a school-scoped PWA manifest so each installed shortcut opens
+    // directly at that school's login portal instead of the public landing page.
+    const schoolManifestMatch = url.pathname.match(/^\\/s\\/([a-z0-9]+(?:-[a-z0-9]+)*)\\/manifest\\.webmanifest$/);
+    if (schoolManifestMatch) {
+      if (request.method !== "GET") return new Response(null, { status: 405, headers: { "Allow": "GET" } });
+      const slug = schoolManifestMatch[1];
+      const schoolLabel = slug.split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
+      const shortName = schoolLabel.length <= 12 ? schoolLabel : schoolLabel.slice(0, 12).trim();
+      return Response.json({
+        id: `/s/${slug}/`,
+        name: `TagIn — ${schoolLabel}`,
+        short_name: shortName || "TagIn",
+        start_url: `/s/${slug}/`,
+        scope: `/s/${slug}/`,
+        display: "standalone",
+        background_color: "#ffffff",
+        theme_color: "#102b26",
+        description: `School portal for ${schoolLabel} on TagIn.`,
+        icons: [{ src: "/tagin-logo.svg", sizes: "any", type: "image/svg+xml", purpose: "any" }],
+      }, { headers: { "Content-Type": "application/manifest+json; charset=utf-8", "Cache-Control": "no-store" } });
+    }
+
     // Public, read-only lookup for the branding displayed on a school portal.
     const schoolPortalPath = "/api/public/school/";
     const schoolPortalSlug = url.pathname.startsWith(schoolPortalPath) ? url.pathname.slice(schoolPortalPath.length).replace(/\/$/, "") : "";
