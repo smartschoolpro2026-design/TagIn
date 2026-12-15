@@ -160,6 +160,14 @@ export default function App() {
   const currentView = !session ? (schoolPortalSlug ? 'signin' : showSignIn ? 'signin' : 'home') : showSchoolManagement ? 'school-management' : activeWorkspace || 'dashboard';
 
   useEffect(() => {
+    // Every workspace navigation starts at the top so users see the
+    // selected section heading immediately, including on mobile.
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    if (document.documentElement) document.documentElement.scrollTop = 0;
+    if (document.body) document.body.scrollTop = 0;
+  }, [activeWorkspace, showSchoolManagement]);
+
+  useEffect(() => {
     // Keep a same-page history entry so Android's hardware Back button is
     // handled by TagIn instead of immediately leaving the app on first entry.
     const navigationUrl = currentView === 'signin'
