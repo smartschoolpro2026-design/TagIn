@@ -64,7 +64,7 @@ export function StudentQrCard({ token, referenceCode, client, schoolId, canExpor
       <p className="tagin-qr-note">This QR card displays only the student reference number, not the student name. Keep it with the student. If it is lost, issue a replacement to revoke the previous code.</p>
       {canExport && <div className="tagin-qr-actions">
         {!showVerify ? <button className="primary-button" type="button" onClick={() => { setShowVerify(true); setError(''); }}><Printer size={16}/> Print / save QR card as PDF</button> : <form className="student-export-verification student-export-verification-single" onSubmit={confirmPrint}>
-          <div><ShieldCheck size={20}/><div><strong>Confirm your identity</strong><p>Enter your current TagIn password to continue.</p></div></div>
+          <div><ShieldCheck size={20}/><div><strong>Confirm your identity</strong><p>Enter your login password to continue.</p></div></div>
           <input type="password" autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} placeholder="Current login password" required/>
           <div className="student-export-actions"><button className="primary-button" type="submit" disabled={exporting}>{exporting ? 'Verifying…' : 'Verify and continue'}</button><button className="secondary-button" type="button" onClick={() => { setShowVerify(false); setPassword(''); }}>Cancel</button></div>
         </form>}
