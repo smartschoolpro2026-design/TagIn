@@ -2295,3 +2295,39 @@ body .workspace-shell .workspace-topbar{
   background-color:#f5f7f3!important;
   isolation:isolate!important;
 }
+
+
+/* Keep school identity and the selected workspace title together in one sticky header. */
+body .workspace-shell .workspace-topbar{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:0!important;
+  padding:10px clamp(16px,3.5vw,48px) 0!important;
+}
+.workspace-topbar-main{
+  display:flex;
+  width:100%;
+  min-width:0;
+  min-height:42px;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.workspace-topbar-section{
+  width:100%;
+  min-width:0;
+  margin-top:8px;
+  padding:9px 0 11px;
+  border-top:1px solid rgba(122,132,178,.2);
+  color:#172554;
+  font:850 clamp(18px,2.1vw,23px)/1.25 Manrope,sans-serif;
+  letter-spacing:-.03em;
+  overflow-wrap:anywhere;
+}
+@media(max-width:520px){
+  body .workspace-shell .workspace-topbar{padding:9px 16px 0!important;}
+  .workspace-topbar-main{min-height:38px;gap:8px;}
+  .workspace-topbar-section{margin-top:7px;padding:8px 0 10px;font-size:18px;}
+}
