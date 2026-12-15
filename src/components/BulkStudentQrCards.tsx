@@ -113,7 +113,7 @@ export function BulkStudentQrCards({ client, schoolId, schoolName, classLabel, s
           <button className="secondary-button" type="button" onClick={() => { setExportType('csv'); setPassword(''); setError(''); setNotice(''); }} disabled={exporting}><Download size={16}/> Download reference register (CSV for Excel)</button>
         </div>
         {exportType && <form className="student-export-verification" onSubmit={confirmExport}>
-          <div><ShieldCheck size={20}/><div><strong>Confirm your identity</strong><p>Enter your current TagIn password before this download. The QR cards contain no student names or reference numbers.</p></div></div>
+          <div><ShieldCheck size={20}/><div><strong>Confirm your identity</strong><p>Enter your login password to continue. The QR cards show the student reference number, not the student’s name.</p></div></div>
           <input type="password" autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} placeholder="Current login password" required/>
           <div className="student-export-actions"><button className="primary-button" type="submit" disabled={exporting}>{exporting ? 'Verifying…' : exportType === 'pdf' ? 'Verify and continue to PDF' : 'Verify and download register'}</button><button className="secondary-button" type="button" onClick={() => { setExportType(''); setPassword(''); }}>Cancel</button></div>
         </form>}
