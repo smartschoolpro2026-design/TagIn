@@ -1,5 +1,6 @@
 import { useEffect,useMemo,useRef,useState } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { PushNotificationSettings } from './PushNotificationSettings';
 import type { ChangeEvent,FormEvent } from 'react';
 type QRCodeConstructor={new(element:HTMLElement,options:{text:string;width:number;height:number;colorDark:string;colorLight:string;correctLevel:number}):unknown;CorrectLevel?:{M:number}};
 declare global { interface Window { QRCode?:QRCodeConstructor } }
@@ -54,6 +55,7 @@ export function ParentDashboard({client,userId,parentName,onOpen}:Props){
    <section className="parent-child-panel"><div className="parent-child-heading"><div><p className="eyebrow">STUDENT WORKSPACE</p><h2>{child.full_name}</h2><p>{child.class_name??child.level??'Student'}</p></div>{children.length>1&&<label className="parent-child-select"><span>Child</span><select value={child.id} onChange={e=>setSelectedId(e.target.value)}>{children.map(c=><option key={c.id} value={c.id}>{c.full_name}</option>)}</select><ChevronDown size={15}/></label>}</div>
     <div className="parent-qr-panel parent-qr-live"><div className="parent-qr-display">{qrToken?<div ref={qrTarget} className="parent-qr-code"/>:<div className="parent-qr-placeholder"><ShieldCheck size={34}/></div>}</div><div><strong>Student QR pass</strong><p>Optional parent QR for quick student identification. Your child’s bag tag works too; staff will confirm who collected them.</p>{qrLoading&&<span>Preparing your child’s secure pass…</span>}{qrError&&<span className="parent-qr-error" role="alert">{qrError}</span>}{qrToken&&!qrError&&<span>Active student pass · Ready to scan</span>}</div></div>
    </section>
+   <PushNotificationSettings client={client} userId={userId} />
    <section className="parent-transport-updates">
     <div className="parent-transport-heading"><div><p className="eyebrow">LIVE TRANSPORT</p><h2>Bus journey updates</h2><p>Updates appear here as the driver or assistant scans your child.</p></div><BusFront size={23}/></div>
     {transportLoading?<p className="muted">Loading transport updates…</p>:transportUpdates.length===0?<p className="muted">No bus journey updates yet.</p>:<div className="parent-transport-list">{transportUpdates.map(item=>{const labels:Record<string,string>={picked_up:'Picked up from home',arrived_at_school:'Arrived at school by bus',boarded_at_school:'Boarded the school bus',dropped_off_at_home:'Dropped off at home',dropped_off:'Dropped off',missed:'Marked as missed',incident:'Transport incident reported'};return <article className="parent-transport-row" key={item.id}><span className="parent-transport-icon"><BusFront size={17}/></span><div><strong>{labels[item.event_type]||'Transport update'}</strong><small>{new Date(item.created_at).toLocaleString([],{dateStyle:'medium',timeStyle:'short'})}</small></div></article>;})}</div>}
