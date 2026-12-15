@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
+import { PwaInstallPrompt } from './components/PwaInstallPrompt';
 import './styles.css';
 
 function ConnectionNotice() {
@@ -30,6 +31,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <ConnectionNotice />
+    <PwaInstallPrompt />
     <App />
   </React.StrictMode>,
 );
