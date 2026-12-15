@@ -102,6 +102,10 @@ Deno.serve(async (req: Request) => {
   try {
     if (req.method === "GET") {
       const keys = await getVapidKeys();
+      await webpush.importVapidKeys(
+        vapidKeysToJwk(keys.public_key, keys.private_key),
+        { extractable: false },
+      );
       return json({ publicKey: keys.public_key });
     }
 
