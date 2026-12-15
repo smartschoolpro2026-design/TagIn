@@ -17,9 +17,9 @@ type SchoolClass = { id: string; class_name: string; level: string; teacher_memb
 type RegistrationProfile = { admission_number:string; admission_date:string; academic_session:string; date_of_birth:string; gender:string; home_address:string; guardian_name:string; guardian_phone:string; guardian_email:string; guardian_relationship:string; emergency_contact_name:string; emergency_contact_phone:string; emergency_contact_relationship:string; blood_group:string; genotype:string; allergies:string; medical_history:string; special_learning_needs:string };
 const emptyRegistrationProfile: RegistrationProfile = { admission_number:'', admission_date:'', academic_session:'', date_of_birth:'', gender:'', home_address:'', guardian_name:'', guardian_phone:'', guardian_email:'', guardian_relationship:'', emergency_contact_name:'', emergency_contact_phone:'', emergency_contact_relationship:'', blood_group:'', genotype:'', allergies:'', medical_history:'', special_learning_needs:'' };
 type Teacher = { id: string; user_id: string; profiles: { full_name: string } | { full_name: string }[] | null };
-type Props = { client: SupabaseClient; schoolId: string; schoolName: string; userId: string; onBack: () => void; onOpenAdvanced?: () => void; canManageClasses?: boolean };
+type Props = { client: SupabaseClient; schoolId: string; schoolName: string; userId: string; onBack: () => void; onOpenAdvanced?: () => void; canManageClasses?: boolean; canExport?: boolean };
 
-export function StudentDirectory({ client, schoolId, schoolName, userId, onBack, onOpenAdvanced, canManageClasses = true }: Props) {
+export function StudentDirectory({ client, schoolId, schoolName, userId, onBack, onOpenAdvanced, canManageClasses = true, canExport = false }: Props) {
   const [students, setStudents] = useState<Student[]>([]);
   const [classes, setClasses] = useState<SchoolClass[]>([]);
   const [teachers, setTeachers] = useState<Teacher[]>([]);
@@ -46,7 +46,6 @@ export function StudentDirectory({ client, schoolId, schoolName, userId, onBack,
   const [newClassLevel, setNewClassLevel] = useState('');
   const [qrStudent, setQrStudent] = useState<Student | null>(null);
   const [qrToken, setQrToken] = useState('');
-  const [qrReference, setQrReference] = useState('');
   const [selectedClassId, setSelectedClassId] = useState('');
   const [bulkQrStudents, setBulkQrStudents] = useState<BulkQrStudent[]>([]);
 
@@ -253,7 +252,7 @@ export function StudentDirectory({ client, schoolId, schoolName, userId, onBack,
   async function issueStudentQr(student: Student) {
     if (!student.active || busy) return;
     if (!window.confirm('Replace this student’s QR reference? The old QR will stop working, and the new QR will be shared with the parent dashboard.')) return;
-    setBusy(true); setError(''); setNotice(''); setQrStudent(null); setQrToken(''); setQrReference('');
+    setBusy(true); setError(''); setNotice(''); setQrStudent(null); setQrToken('');
     try {
       const bytes = crypto.getRandomValues(new Uint8Array(32));
       const token = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
@@ -264,7 +263,7 @@ export function StudentDirectory({ client, schoolId, schoolName, userId, onBack,
       });
       if (replaceError || typeof data?.token !== 'string') throw new Error(replaceError?.message || 'The student QR tag could not be replaced. Check administrator access and try again.');
       if (typeof data.reference_code !== 'string') throw new Error('The anonymous student reference could not be prepared.');
-      setQrStudent(student); setQrToken(data.token); setQrReference(data.reference_code);
+      setQrStudent(student); setQrToken(data.token);
       setNotice('The student QR reference has been replaced. All older codes are now revoked.');
     } catch (e) {
       setError(e instanceof Error ? e.message : 'The student QR code could not be issued.');
@@ -336,7 +335,7 @@ export function StudentDirectory({ client, schoolId, schoolName, userId, onBack,
       </tbody></table></div>}
     </div>}
     <p className="student-footnote">Student records are retained when marked inactive. Attendance history is not deleted. Class and teacher assignments can be updated from this page.</p>
-    {bulkQrStudents.length > 0 && <BulkStudentQrCards schoolName={schoolName} classLabel={selectedClass?.class_name ?? 'Class'} students={bulkQrStudents} onClose={() => setBulkQrStudents([])}/>}
-    {qrStudent && qrToken && <StudentQrCard referenceCode={qrReference} token={qrToken} onClose={() => {setQrStudent(null);setQrToken('');setQrReference('');}}/>}
+    {bulkQrStudents.length > 0 && <BulkStudentQrCards client={client} schoolId={schoolId} schoolName={schoolName} classLabel={selectedClass?.class_name ?? 'Class'} students={bulkQrStudents} canExport={canExport} onClose={() => setBulkQrStudents([])}/> }
+    {qrStudent && qrToken && <StudentQrCard token={qrToken} client={client} schoolId={schoolId} canExport={canExport} onClose={() => {setQrStudent(null);setQrToken('');}}/>}
   </section>;
 }
