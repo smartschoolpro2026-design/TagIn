@@ -2331,3 +2331,15 @@ body .workspace-shell .workspace-topbar{
   .workspace-topbar-main{min-height:38px;gap:8px;}
   .workspace-topbar-section{margin-top:7px;padding:8px 0 10px;font-size:18px;}
 }
+
+
+/* TagIn progressive web app install reminder */
+.tagin-install-banner{position:fixed;z-index:1500;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 14px 13px 16px;border:1px solid #d9e7da;border-radius:13px;background:#fff;box-shadow:0 8px 30px #17372f24}
+.tagin-install-copy{min-width:0;display:grid;gap:3px}
+.tagin-install-copy strong{color:#214536;font:800 13px Manrope,sans-serif}
+.tagin-install-copy span,.tagin-install-help{margin:0;color:#718078;font-size:11px;line-height:1.5}
+.tagin-install-help{margin-top:5px;padding-top:7px;border-top:1px solid #edf1ec}
+.tagin-install-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.tagin-install-actions button{min-height:36px;padding:0 12px;border:0;border-radius:8px;background:#1c4b3b;color:#fff;font-size:11px;font-weight:700;white-space:nowrap}
+.tagin-install-actions .tagin-install-dismiss{width:30px;padding:0;border:1px solid #e2e9e1;background:#fff;color:#718078;font-size:19px}
+@media(max-width:420px){.tagin-install-banner{align-items:flex-start;gap:8px;padding:12px}.tagin-install-copy span{max-width:190px}.tagin-install-actions{gap:5px}.tagin-install-actions button{padding:0 9px}}
