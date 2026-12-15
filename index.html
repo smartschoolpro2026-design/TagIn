@@ -6,7 +6,7 @@
     <link rel="icon" type="image/svg+xml" href="/tagin-logo.svg" />
     <script>
       (() => {
-        const match = window.location.pathname.match(/^\\/s\\/([a-z0-9]+(?:-[a-z0-9]+)*)\\/?$/);
+        const match = window.location.pathname.match(/^\/s\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/);
         const manifest = document.createElement('link');
         manifest.rel = 'manifest';
         manifest.href = match ? `/s/${match[1]}/manifest.webmanifest` : '/manifest.webmanifest';
