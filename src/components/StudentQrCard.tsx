@@ -10,9 +10,9 @@ type QRCodeConstructor = {
 declare global {
   interface Window { QRCode?: QRCodeConstructor }
 }
-type Props = { token: string; client: SupabaseClient; schoolId: string; canExport: boolean; onClose: () => void };
+type Props = { token: string; referenceCode: string; client: SupabaseClient; schoolId: string; canExport: boolean; onClose: () => void };
 
-export function StudentQrCard({ token, client, schoolId, canExport, onClose }: Props) {
+export function StudentQrCard({ token, referenceCode, client, schoolId, canExport, onClose }: Props) {
   const target = useRef<HTMLDivElement | null>(null);
   const [error, setError] = useState('');
   const [password, setPassword] = useState('');
@@ -57,10 +57,11 @@ export function StudentQrCard({ token, client, schoolId, canExport, onClose }: P
   return <div className="tagin-qr-overlay" role="dialog" aria-modal="true" aria-label="Anonymous student TagIn QR pass">
     <section className="tagin-qr-card">
       <button className="tagin-qr-close" type="button" onClick={onClose} aria-label="Close QR code"><X size={19}/></button>
-      <p className="eyebrow">TAGIN · STUDENT PASS</p>
+      <p className="eyebrow">STUDENT ACCESS</p>
+      <p className="tagin-qr-reference">{referenceCode}</p>
       <div className="tagin-qr-image" ref={target}/>
       {error && <p className="form-error" role="alert">{error}</p>}
-      <p className="tagin-qr-note">This QR card contains no student name or reference number. Keep it with the student. If it is lost, issue a replacement to revoke the previous code.</p>
+      <p className="tagin-qr-note">This QR card displays only the student reference number, not the student name. Keep it with the student. If it is lost, issue a replacement to revoke the previous code.</p>
       {canExport && <div className="tagin-qr-actions">
         {!showVerify ? <button className="primary-button" type="button" onClick={() => { setShowVerify(true); setError(''); }}><Printer size={16}/> Print / save QR card as PDF</button> : <form className="student-export-verification student-export-verification-single" onSubmit={confirmPrint}>
           <div><ShieldCheck size={20}/><div><strong>Confirm your identity</strong><p>Enter your current TagIn password to continue.</p></div></div>
