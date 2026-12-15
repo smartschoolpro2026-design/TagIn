@@ -46,6 +46,7 @@ export function StudentDirectory({ client, schoolId, schoolName, userId, onBack,
   const [newClassLevel, setNewClassLevel] = useState('');
   const [qrStudent, setQrStudent] = useState<Student | null>(null);
   const [qrToken, setQrToken] = useState('');
+  const [qrReferenceCode, setQrReferenceCode] = useState('');
   const [selectedClassId, setSelectedClassId] = useState('');
   const [bulkQrStudents, setBulkQrStudents] = useState<BulkQrStudent[]>([]);
 
@@ -252,7 +253,7 @@ export function StudentDirectory({ client, schoolId, schoolName, userId, onBack,
   async function issueStudentQr(student: Student) {
     if (!student.active || busy) return;
     if (!window.confirm('Replace this student’s QR reference? The old QR will stop working, and the new QR will be shared with the parent dashboard.')) return;
-    setBusy(true); setError(''); setNotice(''); setQrStudent(null); setQrToken('');
+    setBusy(true); setError(''); setNotice(''); setQrStudent(null); setQrToken(''); setQrReferenceCode('');
     try {
       const bytes = crypto.getRandomValues(new Uint8Array(32));
       const token = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
@@ -263,7 +264,7 @@ export function StudentDirectory({ client, schoolId, schoolName, userId, onBack,
       });
       if (replaceError || typeof data?.token !== 'string') throw new Error(replaceError?.message || 'The student QR tag could not be replaced. Check administrator access and try again.');
       if (typeof data.reference_code !== 'string') throw new Error('The anonymous student reference could not be prepared.');
-      setQrStudent(student); setQrToken(data.token);
+      setQrStudent(student); setQrToken(data.token); setQrReferenceCode(data.reference_code);
       setNotice('The student QR reference has been replaced. All older codes are now revoked.');
     } catch (e) {
       setError(e instanceof Error ? e.message : 'The student QR code could not be issued.');
@@ -336,6 +337,6 @@ export function StudentDirectory({ client, schoolId, schoolName, userId, onBack,
     </div>}
     <p className="student-footnote">Student records are retained when marked inactive. Attendance history is not deleted. Class and teacher assignments can be updated from this page.</p>
     {bulkQrStudents.length > 0 && <BulkStudentQrCards client={client} schoolId={schoolId} schoolName={schoolName} classLabel={selectedClass?.class_name ?? 'Class'} students={bulkQrStudents} canExport={canExport} onClose={() => setBulkQrStudents([])}/> }
-    {qrStudent && qrToken && <StudentQrCard token={qrToken} client={client} schoolId={schoolId} canExport={canExport} onClose={() => {setQrStudent(null);setQrToken('');}}/>}
+    {qrStudent && qrToken && <StudentQrCard token={qrToken} referenceCode={qrReferenceCode} client={client} schoolId={schoolId} canExport={canExport} onClose={() => {setQrStudent(null);setQrToken('');setQrReferenceCode('');}}/>}
   </section>;
 }
