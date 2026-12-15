@@ -109,8 +109,8 @@ export function BulkStudentQrCards({ client, schoolId, schoolName, classLabel, s
       </article>)}</div>
       {canExport && <div className="student-export-panel">
         <div className="student-export-actions">
-          <button className="primary-button" type="button" onClick={() => { setExportType('pdf'); setPassword(''); setError(''); setNotice(''); }} disabled={exporting}><Printer size={16}/> Download QR cards (PDF)</button>
-          <button className="secondary-button" type="button" onClick={() => { setExportType('csv'); setPassword(''); setError(''); setNotice(''); }} disabled={exporting}><Download size={16}/> Download reference register (Excel)</button>
+          <button className="primary-button" type="button" onClick={() => { setExportType('pdf'); setPassword(''); setError(''); setNotice(''); }} disabled={exporting}><Printer size={16}/> Print / save QR cards as PDF</button>
+          <button className="secondary-button" type="button" onClick={() => { setExportType('csv'); setPassword(''); setError(''); setNotice(''); }} disabled={exporting}><Download size={16}/> Download reference register (CSV for Excel)</button>
         </div>
         {exportType && <form className="student-export-verification" onSubmit={confirmExport}>
           <div><ShieldCheck size={20}/><div><strong>Confirm your identity</strong><p>Enter your current TagIn password before this download. The QR cards contain no student names or reference numbers.</p></div></div>
