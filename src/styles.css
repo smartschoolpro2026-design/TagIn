@@ -2348,3 +2348,6 @@ body .workspace-shell .workspace-topbar{
 .install-app-button{min-height:36px;padding:0 12px;border:1px solid #cbded0;border-radius:9px;background:#f2f8f3;color:#214536;font-size:11px;font-weight:800;white-space:nowrap}
 .install-app-button:hover{background:#e7f2e9}
 @media(max-width:520px){.workspace-topbar .account-actions{gap:6px}.install-app-button{padding:0 9px;font-size:10px}}
+
+/* Keep the Student Management dashboard link readable on its light button background. */
+.student-directory .student-page-heading > div:first-child > .back-link{color:#17372f!important;-webkit-text-fill-color:#17372f!important}
