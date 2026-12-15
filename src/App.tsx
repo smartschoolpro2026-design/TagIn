@@ -327,7 +327,7 @@ export default function App() {
         return;
       }
       if (!loginData?.session?.access_token || !loginData?.session?.refresh_token) {
-        setError('The authentication service responded, but did not return a complete secure session. This is a TagIn service issue, not a password error.');
+        setError('The authentication service responded, but did not return a complete secure session. This is a service issue, not a problem with your password.');
         return;
       }
       const { error: sessionError } = await timeout(
