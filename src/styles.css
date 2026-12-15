@@ -2284,3 +2284,14 @@ body .workspace-shell.demo-school-theme :is(.form-error,[role="alert"]){
   .workspace-school-name{max-width:42vw;font-size:12px;}
   .workspace-topbar .account-actions{gap:8px!important;}
 }
+
+
+/* Keep the school identity header visible while the workspace scrolls. */
+body .workspace-shell .workspace-topbar{
+  position:sticky!important;
+  top:0!important;
+  z-index:1000!important;
+  background:#f5f7f3!important;
+  background-color:#f5f7f3!important;
+  isolation:isolate!important;
+}
