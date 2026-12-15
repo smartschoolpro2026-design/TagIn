@@ -19,7 +19,7 @@ type Props = {
   onClose: () => void;
 };
 
-const csvCell = (value: string) => '"' + value.replaceAll('"', '""').replace(/[\\r\\n]+/g, ' ') + '"';
+const csvCell = (value: string) => '"' + value.replaceAll('"', '""').replace(/[\r\n]+/g, ' ') + '"';
 const safeFilePart = (value: string) => value.normalize('NFKD').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase();
 
 export function BulkStudentQrCards({ client, schoolId, schoolName, classLabel, students, canExport, onClose }: Props) {
@@ -75,7 +75,7 @@ export function BulkStudentQrCards({ client, schoolId, schoolName, classLabel, s
             [student.class_name || classLabel, student.level].filter(Boolean).join(' · '),
           ]),
         ];
-        const csv = '\\uFEFF' + rows.map(row => row.map(csvCell).join(',')).join('\\r\\n');
+        const csv = '\uFEFF' + rows.map(row => row.map(csvCell).join(',')).join('\r\n');
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const anchor = document.createElement('a');
