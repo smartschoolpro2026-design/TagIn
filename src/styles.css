@@ -433,6 +433,16 @@
 .tagin-bulk-school{margin:7px 0 3px;font-size:12px;font-weight:700}
 .tagin-bulk-qr-card small{color:#6d7d74;font-size:10px}
 .tagin-bulk-qr-actions{padding-top:10px}
+.student-export-panel{display:grid;gap:14px;margin:8px 0 14px;padding:16px;border:1px solid #dce8e0;border-radius:14px;background:#f8fbf9}
+.student-export-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.student-export-actions button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.student-export-verification{display:grid;gap:12px;padding:14px;border:1px solid #d8e4dc;border-radius:12px;background:#fff}
+.student-export-verification>div:first-child{display:flex;gap:10px;align-items:flex-start;color:#194b38}
+.student-export-verification>div:first-child p{margin:4px 0 0;color:#68796f;font-size:13px;line-height:1.5}
+.student-export-verification input{width:100%;min-height:44px;padding:10px 12px;border:1px solid #cbd8cf;border-radius:9px;background:#fff;color:#193d30;font:inherit}
+.student-export-verification-single{width:100%;text-align:left}
+.student-export-verification-single>div:first-child{text-align:left}
+
 @media(max-width:760px){.student-bulk-qr-panel{align-items:stretch;flex-direction:column}.student-bulk-qr-controls{width:100%;min-width:0}.tagin-bulk-qr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tagin-bulk-qr-panel{padding:16px}}
 @media(max-width:420px){.student-bulk-qr-controls{align-items:stretch;flex-direction:column}.tagin-bulk-qr-controls button{width:100%;justify-content:center}.tagin-bulk-qr-grid{grid-template-columns:1fr}}
 @media print{
@@ -441,7 +451,7 @@
   .tagin-bulk-qr-overlay{position:absolute!important;inset:0!important;display:block!important;overflow:visible!important;padding:0!important;background:#fff!important}
   .tagin-bulk-qr-panel{width:100%!important;max-height:none!important;overflow:visible!important;padding:0!important;border-radius:0!important}
   .tagin-bulk-qr-heading{padding:0 0 10px!important}
-  .tagin-bulk-qr-heading .tagin-qr-close,.tagin-bulk-qr-actions{display:none!important}
+  .tagin-bulk-qr-heading .tagin-qr-close,.tagin-bulk-qr-actions,.student-export-panel{display:none!important}
   .tagin-bulk-qr-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;padding:10px 0!important}
   .tagin-bulk-qr-card{border:1px solid #b9c8bf!important;padding:10px 6px!important;break-inside:avoid!important;page-break-inside:avoid!important}
   .tagin-bulk-qr-image{width:150px!important;height:150px!important}
