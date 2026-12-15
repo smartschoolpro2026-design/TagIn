@@ -579,9 +579,9 @@ export default function App() {
     ) : activeWorkspace === 'students-advanced' && isSchoolAdmin && selectedMembership && session ? (
       <AdvancedStudentWorkspace client={client!} schoolId={selectedMembership.school_id} schoolName={selectedMembership.schools?.name ?? 'Your school'} userId={session.user.id} onBack={() => setActiveWorkspace('students')} />
     ) : activeWorkspace === 'students' && isSchoolAdmin && selectedMembership ? (
-      <StudentDirectory client={client!} schoolId={selectedMembership.school_id} schoolName={selectedMembership.schools?.name ?? 'Your school'} userId={session?.user.id ?? ''} onBack={() => setActiveWorkspace('')} onOpenAdvanced={() => setActiveWorkspace('students-advanced')} />
+      <StudentDirectory client={client!} schoolId={selectedMembership.school_id} schoolName={selectedMembership.schools?.name ?? 'Your school'} userId={session?.user.id ?? ''} canExport={isSchoolAdmin || isPlatformAdmin} onBack={() => setActiveWorkspace('')} onOpenAdvanced={() => setActiveWorkspace('students-advanced')} />
     ) : activeWorkspace === 'platform-qr' && isPlatformAdmin && platformQrSchool ? (
-      <StudentDirectory client={client!} schoolId={platformQrSchool.id} schoolName={platformQrSchool.name} userId={session?.user.id ?? ''} canManageClasses={false} onBack={() => { setActiveWorkspace(''); setShowSchoolManagement(true); }} />
+      <StudentDirectory client={client!} schoolId={platformQrSchool.id} schoolName={platformQrSchool.name} userId={session?.user.id ?? ''} canManageClasses={false} canExport={isPlatformAdmin} onBack={() => { setActiveWorkspace(''); setShowSchoolManagement(true); }} />
      ) : showSchoolManagement && isPlatformAdmin ? (
       <section className="management-panel management-page school-directory-page">
         <div className="management-heading school-directory-heading">
