@@ -54,7 +54,7 @@ export function StudentQrCard({ token, referenceCode, client, schoolId, canExpor
     } finally { setExporting(false); }
   }
 
-  return <div className="tagin-qr-overlay" role="dialog" aria-modal="true" aria-label="Anonymous student TagIn QR pass">
+  return <div className="tagin-qr-overlay" role="dialog" aria-modal="true" aria-label="Student QR pass">
     <section className="tagin-qr-card">
       <button className="tagin-qr-close" type="button" onClick={onClose} aria-label="Close QR code"><X size={19}/></button>
       <p className="eyebrow">STUDENT ACCESS</p>
