@@ -63,6 +63,7 @@ export function AttendanceWorkspace({client,schoolId,schoolName,actorName,canChe
    }catch{ /* Continue with the original scanned value. */ }
   }
   if(token.toUpperCase().startsWith('TAGIN-PICKUP:')){
+   if(!navigator.onLine){setCameraError('Internet connection is required to verify pickup. Do not release a student.');return;}
    const pickupToken=token.slice('TAGIN-PICKUP:'.length).trim();
    if(!pickupToken){setCameraError('This pickup QR is empty.');return;}
    try{
@@ -115,6 +116,7 @@ export function AttendanceWorkspace({client,schoolId,schoolName,actorName,canChe
  }
 
  async function beginDepartureVerification(student:Student){
+  if(!navigator.onLine){setError('Internet connection is required to verify pickup. Do not release a student.');return;}
   setPendingDepartureChoice(null);setError('');setNotice('');
   const {data:busAssignments,error:busAssignmentError}=await client.from('transport_route_students')
    .select('route_id,transport_routes(name)')
@@ -136,6 +138,7 @@ export function AttendanceWorkspace({client,schoolId,schoolName,actorName,canChe
   setNotice('Verify the collector before checkout.');
  }
  async function confirmBusDeparture(){
+  if(!navigator.onLine){setError('Internet connection is required to verify pickup. Do not release a student.');return;}
   const pending=pendingBusDeparture;if(!pending||pickupBusy)return;
   setPickupBusy(true);setError('');setNotice('');
   const {data,error:e}=await client.rpc('record_attendance_event',{
@@ -151,6 +154,7 @@ export function AttendanceWorkspace({client,schoolId,schoolName,actorName,canChe
   setPickupBusy(false);
  }
  async function continueParentPickup(){
+  if(!navigator.onLine){setError('Internet connection is required to verify pickup. Do not release a student.');return;}
   const pending=pendingBusDeparture;if(!pending||pickupBusy)return;
   setPickupBusy(true);setError('');setNotice('');
   const {data:pickupData,error:pickupLookupError}=await client.rpc('preview_student_pickup',{p_school_id:schoolId,p_student_id:pending.id});
@@ -163,6 +167,7 @@ export function AttendanceWorkspace({client,schoolId,schoolName,actorName,canChe
   setPickupBusy(false);
  }
  async function confirmStudentRelease(asParent:boolean){
+  if(!navigator.onLine){setError('Internet connection is required to verify pickup. Do not release a student.');return;}
   const pending=pendingStudentRelease;
   if(!pending||pickupBusy)return;
   const guardian=(pending.guardians??[]).find((g:any)=>g.guardian_id===selectedGuardianId);
@@ -187,6 +192,7 @@ export function AttendanceWorkspace({client,schoolId,schoolName,actorName,canChe
   setPickupBusy(false);
  }
  async function confirmPickupRelease(){
+  if(!navigator.onLine){setError('Internet connection is required to verify pickup. Do not release a student.');return;}
   if(!pendingPickup||pickupBusy)return;
   setPickupBusy(true);setError('');setNotice('');
   const {data,error:e}=await client.rpc('complete_parent_pickup',{p_school_id:schoolId,p_token_hash:pendingPickup.tokenHash});
