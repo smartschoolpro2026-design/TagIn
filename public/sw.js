@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tagin-app-shell-v3';
+const CACHE_NAME = 'tagin-app-shell-v4';
 const APP_SHELL = ['/','/index.html','/manifest.webmanifest','/tagin-logo.svg','/qrcode.js'];
 
 self.addEventListener('install', (event) => {
