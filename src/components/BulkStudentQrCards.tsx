@@ -97,7 +97,7 @@ export function BulkStudentQrCards({ client, schoolId, schoolName, classLabel, s
   return <div className="tagin-qr-overlay tagin-bulk-qr-overlay" role="dialog" aria-modal="true" aria-label="Class student QR cards">
     <section className="tagin-bulk-qr-panel">
       <header className="tagin-bulk-qr-heading">
-        <div><p className="eyebrow">TAGIN · STUDENT IDENTITY</p><h2>{classLabel} QR passes</h2><p>{schoolName} · {students.length} active student cards</p></div>
+        <div><p className="eyebrow">STUDENT IDENTITY</p><h2>{classLabel} QR passes</h2><p>{schoolName} · {students.length} active student cards</p></div>
         <button className="tagin-qr-close" type="button" onClick={onClose} aria-label="Close QR cards"><X size={19}/></button>
       </header>
       {error && <p className="form-error" role="alert">{error}</p>}
