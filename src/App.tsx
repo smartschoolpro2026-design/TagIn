@@ -723,7 +723,7 @@ export default function App() {
       </>
     )}
     </KeepAlive>
-    <footer className="workspace-footer"><span>TagIn · Safer school journeys</span><span><CheckCircle2 size={14} /> Secure session</span></footer>
+    <footer className="workspace-footer"><span className="workspace-footer-brand"><strong>Powered by TagIn</strong><small>Safer Schools. Stronger Connections.</small></span><span><CheckCircle2 size={14} /> Secure session</span></footer>
   </main>;
 }
 
