@@ -2371,3 +2371,16 @@ body .workspace-shell .workspace-topbar{
   outline: 3px solid #76a889 !important;
   outline-offset: 3px;
 }
+
+
+/* School-branded role choice for accounts with both staff and parent access. */
+.school-role-card{max-width:560px!important;padding:34px!important}
+.school-role-identity{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.school-role-identity>img,.school-role-logo-fallback{width:68px;height:68px;flex:0 0 68px;object-fit:contain;border-radius:14px}
+.school-role-logo-fallback{display:flex;align-items:center;justify-content:center;background:#edf4ef;color:#24543d;font:850 22px Manrope,sans-serif}
+.school-role-identity .eyebrow{margin:0 0 6px;color:#587563}
+.school-role-identity h1{margin:0;color:#172b23;font-size:clamp(23px,5vw,31px);line-height:1.2}
+.school-role-instruction{margin:0 0 20px}
+.school-role-action{width:100%;min-height:54px;margin-top:10px;justify-content:space-between}
+.school-role-signout{display:inline-flex;margin-top:14px}
+@media(max-width:520px){.school-role-card{padding:26px 22px!important}.school-role-identity{gap:12px}.school-role-identity>img,.school-role-logo-fallback{width:58px;height:58px;flex-basis:58px}}
