@@ -71,7 +71,7 @@ export function SchoolPortalLogin({ client, slug }: Props) {
           <p className="school-portal-forgot">Need help signing in? <button type="button" className="forgot-password-link" onClick={() => setError("Password recovery is managed securely by your school. Please contact your school administrator with your registered phone number. Never share your current password.")}>Forgot password?</button></p>
         </form>}
       </> : <div className="school-portal-error" role="alert">{error || 'This school portal could not be loaded.'}</div>}
-      <footer className="school-portal-footer">Powered by TagIn · Secure school access</footer>
+      <footer className="school-portal-footer tagin-auth-footer"><strong>Powered by TagIn</strong><span>Safer Schools. Stronger Connections.</span></footer>
     </section>
   </main>;
 }
