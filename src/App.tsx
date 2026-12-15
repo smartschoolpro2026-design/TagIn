@@ -199,7 +199,7 @@ export default function App() {
     // Keep a same-page history entry so Android's hardware Back button is
     // handled by TagIn instead of immediately leaving the app on first entry.
     const navigationUrl = currentView === 'signin'
-      ? (schoolPortalSlug ? `/s/${schoolPortalSlug}` : '/signin')
+      ? (schoolPortalSlug ? `/s/${schoolPortalSlug}/` : '/signin')
       : currentView === 'home' || window.location.pathname === '/signin'
         ? '/'
         : window.location.href;
