@@ -216,7 +216,7 @@ export function PushNotificationSettings({ client, userId }: Props) {
           type="button"
           className="parent-pickup-submit"
           onClick={() => void (enabled ? disable() : enable())}
-          disabled={busy || permissionDenied}
+          disabled={busy || (permissionDenied && !enabled)}
         >
           {busy ? 'Please wait…' : enabled ? 'Turn off alerts on this device' : 'Turn on push notifications'}
         </button>
