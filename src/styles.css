@@ -2531,3 +2531,160 @@ body .workspace-shell .workspace-topbar.parent-workspace-topbar{
 .push-browser-help strong{display:block;color:#59451f;font-size:13px}
 .push-browser-help p{margin:6px 0 10px;color:#695a3b;font-size:12px;line-height:1.6}
 .push-browser-help .secondary-button{min-height:36px;padding:8px 11px;font-size:11px}
+
+
+/* Shared school workspace header: one uncluttered frame for every signed-in role.
+   Keep school identity and account controls on the same row; let the section
+   label sit beneath them inside the same frame. */
+body .workspace-shell .workspace-topbar{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:0!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0 0 18px!important;
+  padding:10px 14px 0!important;
+  border:1px solid #e1e9e2!important;
+  border-radius:14px!important;
+  background:#fff!important;
+  box-shadow:0 3px 14px rgba(24,59,50,.06)!important;
+}
+body .workspace-shell .workspace-topbar .workspace-topbar-main{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:42px!important;
+}
+body .workspace-shell .workspace-topbar .workspace-school-context{
+  display:flex!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  align-items:center!important;
+  gap:9px!important;
+  margin:0!important;
+}
+body .workspace-shell .workspace-topbar .workspace-school-mark{
+  width:34px!important;
+  height:34px!important;
+  flex:0 0 34px!important;
+  border-radius:9px!important;
+}
+body .workspace-shell .workspace-topbar .workspace-school-name{
+  display:block!important;
+  min-width:0!important;
+  max-width:100%!important;
+  overflow:hidden!important;
+  font-size:13px!important;
+  line-height:1.25!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+}
+body .workspace-shell .workspace-topbar .account-actions{
+  display:flex!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:8px!important;
+}
+body .workspace-shell .workspace-topbar .account-actions .secondary-button{
+  display:inline-flex!important;
+  min-height:35px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:7px 11px!important;
+  border-radius:8px!important;
+  font-size:11px!important;
+  line-height:1.2!important;
+  white-space:nowrap!important;
+}
+body .workspace-shell .workspace-topbar .account-actions .install-app-button{
+  min-height:34px!important;
+  padding:6px 9px!important;
+  font-size:10px!important;
+}
+body .workspace-shell .workspace-topbar .account-actions .sign-out-button{
+  display:inline-flex!important;
+  min-height:35px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+  padding:6px 9px!important;
+  white-space:nowrap!important;
+}
+body .workspace-shell .workspace-topbar .account-actions .sign-out-button svg{
+  width:16px!important;
+  height:16px!important;
+}
+body .workspace-shell .workspace-topbar .workspace-topbar-section{
+  width:100%!important;
+  margin-top:8px!important;
+  padding:8px 0 10px!important;
+  border-top:1px solid rgba(122,132,178,.18)!important;
+  font-size:17px!important;
+}
+@media(max-width:700px){
+  body .workspace-shell .workspace-topbar{
+    margin:0 0 16px!important;
+    padding:8px 10px 0!important;
+    border-radius:12px!important;
+  }
+  body .workspace-shell .workspace-topbar .workspace-topbar-main{
+    min-height:38px!important;
+    gap:7px!important;
+  }
+  body .workspace-shell .workspace-topbar .workspace-school-context{gap:6px!important}
+  body .workspace-shell .workspace-topbar .workspace-school-mark{
+    width:30px!important;
+    height:30px!important;
+    flex-basis:30px!important;
+  }
+  body .workspace-shell .workspace-topbar .workspace-school-name{font-size:11px!important}
+  body .workspace-shell .workspace-topbar .account-actions{gap:6px!important}
+  body .workspace-shell .workspace-topbar .account-actions .secondary-button{
+    min-height:32px!important;
+    padding:6px 8px!important;
+    font-size:10px!important;
+  }
+  body .workspace-shell .workspace-topbar .account-actions .sign-out-button{
+    min-height:32px!important;
+    padding:5px 7px!important;
+    font-size:9px!important;
+  }
+  body .workspace-shell .workspace-topbar .account-actions .sign-out-button svg{
+    width:14px!important;
+    height:14px!important;
+  }
+  body .workspace-shell .workspace-topbar .workspace-topbar-section{
+    margin-top:7px!important;
+    padding:7px 0 9px!important;
+    font-size:16px!important;
+  }
+}
+@media(max-width:420px){
+  body .workspace-shell .workspace-topbar .account-actions .install-app-button{display:none!important}
+  body .workspace-shell .workspace-topbar .workspace-school-context{max-width:39%!important}
+}
+@media(max-width:360px){
+  body .workspace-shell .workspace-topbar .workspace-school-context{max-width:35%!important}
+  body .workspace-shell .workspace-topbar .workspace-school-name{font-size:10px!important}
+  body .workspace-shell .workspace-topbar .account-actions{gap:5px!important}
+  body .workspace-shell .workspace-topbar .account-actions .secondary-button{
+    padding:5px 6px!important;
+    font-size:9px!important;
+  }
+  body .workspace-shell .workspace-topbar .account-actions .sign-out-button{
+    gap:3px!important;
+    padding:5px 5px!important;
+    font-size:8px!important;
+  }
+}
