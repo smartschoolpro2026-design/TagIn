@@ -26,7 +26,27 @@ export function NotificationCenter({ client, userId }: Props) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const panelRef = useRef<HTMLDivElement | null>(null);
+  const bellRef = useRef<HTMLButtonElement | null>(null);
+  const [panelStyle, setPanelStyle] = useState<React.CSSProperties>({});
   const unreadCount = items.filter(item => !item.read_at).length;
+
+  function togglePanel() {
+    if (open) {
+      setOpen(false);
+      return;
+    }
+    const anchor = bellRef.current?.getBoundingClientRect();
+    const viewportWidth = document.documentElement.clientWidth;
+    const viewportHeight = window.innerHeight;
+    const width = Math.min(390, Math.max(0, viewportWidth - 24));
+    const right = anchor
+      ? Math.max(12, Math.min(viewportWidth - anchor.right, viewportWidth - width - 12))
+      : 12;
+    const top = anchor ? Math.max(12, anchor.bottom + 10) : 12;
+    setPanelStyle({ top, right, width, maxHeight: Math.max(180, viewportHeight - top - 12) });
+    setOpen(true);
+    void loadNotifications();
+  }
 
   async function loadNotifications() {
     const { data, error: loadError } = await client
@@ -121,17 +141,18 @@ export function NotificationCenter({ client, userId }: Props) {
     <div className="notification-centre" ref={panelRef}>
       <button
         type="button"
+        ref={bellRef}
         className="notification-bell-button"
         aria-label={unreadCount ? `Notifications, ${unreadCount} unread` : 'Notifications'}
         aria-expanded={open}
         aria-haspopup="dialog"
-        onClick={() => { setOpen(value => !value); if (!open) void loadNotifications(); }}
+        onClick={togglePanel}
       >
         <Bell size={19} />
         {unreadCount > 0 && <span className="notification-unread-count">{unreadCount > 99 ? '99+' : unreadCount}</span>}
       </button>
       {open && (
-        <section className="notification-centre-panel" role="dialog" aria-label="Notifications">
+        <section className="notification-centre-panel" style={panelStyle} role="dialog" aria-label="Notifications">
           <header className="notification-centre-heading">
             <div>
               <strong>Notifications</strong>
