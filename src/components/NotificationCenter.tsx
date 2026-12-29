@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { Bell, CheckCheck, Circle, X } from 'lucide-react';
 import { PushNotificationSettings } from './PushNotificationSettings';
@@ -27,7 +28,7 @@ export function NotificationCenter({ client, userId }: Props) {
   const [error, setError] = useState('');
   const panelRef = useRef<HTMLDivElement | null>(null);
   const bellRef = useRef<HTMLButtonElement | null>(null);
-  const [panelStyle, setPanelStyle] = useState<React.CSSProperties>({});
+  const [panelStyle, setPanelStyle] = useState<CSSProperties>({});
   const unreadCount = items.filter(item => !item.read_at).length;
 
   function togglePanel() {
