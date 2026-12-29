@@ -62,7 +62,9 @@ Deno.serve(async (req: Request) => {
     const { data: rows, error } = await admin.from("push_subscriptions")
       .select("endpoint,subscription")
       .eq("user_id", authData.user.id)
-      .like("endpoint", "%fcm.googleapis.com%");
+      .like("endpoint", "%fcm.googleapis.com%")
+      .order("created_at", { ascending: false })
+      .limit(1);
     if (error) throw error;
     if (!rows?.length) return json({ sent: 0, expired: 0, failed: 0, androidSubscriptions: 0,
       message: "No Android FCM subscription is saved for this signed-in account." });
