@@ -252,6 +252,30 @@ export function PushNotificationSettings({ client, userId }: Props) {
     }
   }
 
+  async function testNotificationDisplay() {
+    if (busy) return;
+    setBusy(true);
+    setMessage('Sending a local notification display test…');
+    try {
+      const registration = await readyServiceWorker();
+      await registration.showNotification('TagIn display test', {
+        body: 'If you can see this, Android can display TagIn notifications on this device.',
+        icon: '/tagin-logo.svg',
+        badge: '/tagin-logo.svg',
+        tag: 'tagin-local-display-test',
+        renotify: true,
+        silent: false,
+      });
+      setMessage('The local display test was handed to Android. Check your notification shade.');
+    } catch (error) {
+      setMessage(error instanceof Error
+        ? 'Android could not display the local test: ' + error.message
+        : 'Android could not display the local test.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function disable() {
     if (busy) return;
     setBusy(true);
@@ -311,6 +335,16 @@ export function PushNotificationSettings({ client, userId }: Props) {
       ) : null}
       {supported && publicKey && (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+          {enabled && (
+            <button
+              type="button"
+              className="secondary-button"
+              onClick={() => void testNotificationDisplay()}
+              disabled={busy}
+            >
+              {busy ? 'Please wait…' : 'Test notification display'}
+            </button>
+          )}
           {enabled && (
             <button
               type="button"
