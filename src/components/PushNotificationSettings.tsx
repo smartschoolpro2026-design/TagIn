@@ -90,12 +90,16 @@ export function PushNotificationSettings({ client, userId }: Props) {
         if (error) throw error;
         const saved = (rows ?? []).length > 0;
         if (alive) {
-          setEnabled(saved);
-          setNeedsRefresh(!saved);
+          const permissionGranted = Notification.permission === 'granted';
+          const connected = saved && permissionGranted;
+          setEnabled(connected);
+          setNeedsRefresh(hasLocalSubscription && !saved);
           setPermissionDenied(Notification.permission === 'denied');
-          setMessage(saved
+          setMessage(connected
             ? 'Push alerts are enabled on this device.'
-            : 'This device push connection has expired or is no longer registered. Refresh it to reconnect. Your browser permission does not need to be turned on again.');
+            : saved && !permissionGranted
+              ? 'TagIn has a saved push connection, but Android is not currently granting notification permission to this website. Your saved connection is being kept. Check the website permission once; TagIn will recognise it automatically when Android reports it as allowed.'
+              : 'This device push connection has expired or is no longer registered. Refresh it to reconnect. Your browser permission does not need to be turned on again.');
         }
       } catch {
         if (alive) {
@@ -151,16 +155,20 @@ export function PushNotificationSettings({ client, userId }: Props) {
         }
         if (alive) {
           setPublicKey(data.publicKey);
-          setEnabled(saved);
+          const permissionGranted = Notification.permission === 'granted';
+          const connected = saved && permissionGranted;
+          setEnabled(connected);
           setNeedsRefresh(hasLocalSubscription && !saved);
           setPermissionDenied(Notification.permission === 'denied');
-          setMessage(saved
+          setMessage(connected
             ? 'Push alerts are enabled on this device.'
-            : hasLocalSubscription
-              ? 'This device has an old push connection. Refresh it to receive notifications again.'
-              : Notification.permission === 'denied'
-                ? 'Your browser has blocked notifications for TagIn. Follow the steps below, then check again.'
-                : 'Turn on alerts to receive school arrival and departure updates.');
+            : saved && !permissionGranted
+              ? 'TagIn has a saved push connection, but Android is not currently granting notification permission to this website. Your saved connection is being kept. Check the website permission once; TagIn will recognise it automatically when Android reports it as allowed.'
+              : hasLocalSubscription
+                ? 'This device has an old push connection. Refresh it to receive notifications again.'
+                : Notification.permission === 'denied'
+                  ? 'Your browser has blocked notifications for TagIn. Follow the steps below, then check again.'
+                  : 'Notifications are not yet allowed for this website on this device. Allow them once; TagIn will remember the permission when Android reports it as granted.');
         }
       } catch (error) {
         if (alive) {
