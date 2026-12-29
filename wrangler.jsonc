@@ -11,6 +11,12 @@
     "SUPABASE_URL": "https://wlkqsivehfwogdquodxx.supabase.co",
     "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_yVimCHXGHJdSinXgiVbHjw_ZmsXpQ6T"
   },
+  "previews": {
+    "vars": {
+      "SUPABASE_URL": "https://wlkqsivehfwogdquodxx.supabase.co",
+      "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_yVimCHXGHJdSinXgiVbHjw_ZmsXpQ6T"
+    }
+  },
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application",
