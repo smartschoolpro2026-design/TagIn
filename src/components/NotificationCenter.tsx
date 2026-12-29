@@ -41,12 +41,26 @@ export function NotificationCenter({ client, userId }: Props) {
     const anchor = bellRef.current?.getBoundingClientRect();
     const viewportWidth = document.documentElement.clientWidth;
     const viewportHeight = window.innerHeight;
-    const width = Math.min(390, Math.max(0, viewportWidth - 24));
-    const left = anchor
-      ? Math.max(12, Math.min(anchor.right - width, viewportWidth - width - 12))
-      : 12;
-    const top = anchor ? Math.max(12, Math.min(anchor.bottom + 10, viewportHeight - 180)) : 12;
-    setPanelStyle({ position: 'fixed', top, left, width, maxHeight: Math.max(180, viewportHeight - top - 12) });
+    const isMobile = viewportWidth <= 700;
+    if (isMobile) {
+      // On phones, open the notification centre as a full-height panel rather
+      // than a short popover anchored below the bell.
+      setPanelStyle({
+        position: 'fixed',
+        top: 8,
+        left: 8,
+        width: Math.max(0, viewportWidth - 16),
+        height: Math.max(0, viewportHeight - 16),
+        maxHeight: Math.max(0, viewportHeight - 16),
+      });
+    } else {
+      const width = Math.min(390, Math.max(0, viewportWidth - 24));
+      const left = anchor
+        ? Math.max(12, Math.min(anchor.right - width, viewportWidth - width - 12))
+        : 12;
+      const top = anchor ? Math.max(12, Math.min(anchor.bottom + 10, viewportHeight - 180)) : 12;
+      setPanelStyle({ position: 'fixed', top, left, width, maxHeight: Math.max(180, viewportHeight - top - 12) });
+    }
     setOpen(true);
     void loadNotifications();
   }
