@@ -37,6 +37,27 @@ async function readyServiceWorker() {
   return navigator.serviceWorker.ready;
 }
 
+async function readPushPermissionState(registration: ServiceWorkerRegistration): Promise<PermissionState> {
+  // On installed Android PWAs, Notification.permission can lag behind the
+  // Push API's permission state. Prefer the service worker's PushManager
+  // permission check, falling back to the Notifications API when unavailable.
+  const pushManager = registration.pushManager as PushManager & {
+    permissionState?: (options?: PushSubscriptionOptionsInit) => Promise<PermissionState>;
+  };
+  if (typeof pushManager.permissionState === 'function') {
+    try {
+      const state = await pushManager.permissionState({ userVisibleOnly: true });
+      if (state === 'granted') return 'granted';
+      if (state === 'denied' && Notification.permission !== 'granted') return 'denied';
+    } catch {
+      // Older browsers do not implement PushManager.permissionState().
+    }
+  }
+  return Notification.permission === 'granted'
+    ? 'granted'
+    : Notification.permission === 'denied' ? 'denied' : 'prompt';
+}
+
 export function PushNotificationSettings({ client, userId }: Props) {
   const isAppleMobile = isAppleMobileDevice();
   const isStandalone = isInstalledWebApp();
@@ -56,9 +77,13 @@ export function PushNotificationSettings({ client, userId }: Props) {
       window.isSecureContext && (!isAppleMobile || isStandalone);
 
     const refreshPermission = () => {
-      if (typeof Notification !== 'undefined' && alive) {
-        setPermissionDenied(Notification.permission === 'denied');
-      }
+      if (typeof Notification === 'undefined') return;
+      void readyServiceWorker().then(async (registration) => {
+        const permissionState = await readPushPermissionState(registration);
+        if (alive) setPermissionDenied(permissionState === 'denied');
+      }).catch(() => {
+        if (alive) setPermissionDenied(Notification.permission === 'denied');
+      });
     };
 
     // A push endpoint can expire after it was saved. The server removes a
@@ -89,12 +114,13 @@ export function PushNotificationSettings({ client, userId }: Props) {
           .limit(1);
         if (error) throw error;
         const saved = (rows ?? []).length > 0;
+        const permissionState = await readPushPermissionState(registration);
         if (alive) {
-          const permissionGranted = Notification.permission === 'granted';
+          const permissionGranted = permissionState === 'granted';
           const connected = saved && permissionGranted;
           setEnabled(connected);
           setNeedsRefresh(!saved);
-          setPermissionDenied(Notification.permission === 'denied');
+          setPermissionDenied(permissionState === 'denied');
           setMessage(connected
             ? 'Push alerts are enabled on this device.'
             : saved && !permissionGranted
@@ -155,11 +181,12 @@ export function PushNotificationSettings({ client, userId }: Props) {
         }
         if (alive) {
           setPublicKey(data.publicKey);
-          const permissionGranted = Notification.permission === 'granted';
+          const permissionState = await readPushPermissionState(registration);
+          const permissionGranted = permissionState === 'granted';
           const connected = saved && permissionGranted;
           setEnabled(connected);
           setNeedsRefresh(hasLocalSubscription && !saved);
-          setPermissionDenied(Notification.permission === 'denied');
+          setPermissionDenied(permissionState === 'denied');
           setMessage(connected
             ? 'Push alerts are enabled on this device.'
             : saved && !permissionGranted
@@ -191,24 +218,27 @@ export function PushNotificationSettings({ client, userId }: Props) {
     setBusy(true);
     setMessage('');
     try {
-      if (Notification.permission === 'denied') {
+      const registration = await readyServiceWorker();
+      const currentPermission = await readPushPermissionState(registration);
+      if (currentPermission === 'denied') {
         setPermissionDenied(true);
         setMessage('Your browser has blocked notifications for TagIn. Follow the browser steps below, then check again.');
         return;
       }
 
-      const permission = Notification.permission === 'granted'
+      // If PushManager already reports a granted permission, do not ask the
+      // user again merely because Notification.permission is temporarily stale.
+      const permission = currentPermission === 'granted'
         ? 'granted'
         : await Notification.requestPermission();
       setPermissionDenied(permission === 'denied');
       if (permission !== 'granted') {
         setMessage(permission === 'denied'
           ? 'Your browser has blocked notifications for TagIn. Follow the browser steps below, then check again.'
-          : 'Notification permission was not granted. Tap Turn on push notifications and choose Allow.');
+          : 'Notification permission was not granted. Allow it once in your browser; TagIn will recognise the saved permission when the browser reports it.');
         return;
       }
 
-      const registration = await readyServiceWorker();
       let subscription = await registration.pushManager.getSubscription();
       if (subscription && (forceRefresh || needsRefresh)) {
         // Refresh only this browser's exact endpoint. Other devices (including
