@@ -569,12 +569,12 @@ export default function App() {
   };
   if (hasMultipleWorkspaces && roleMode === 'choose') return <main className="auth-shell school-role-shell"><section className="auth-card school-role-card"><header className="school-role-identity">{schoolLogoUrl ? <img src={schoolLogoUrl} alt={schoolName + ' logo'} /> : <span className="school-role-logo-fallback">{schoolName.split(/\\s+/).filter(Boolean).slice(0,2).map(word=>word[0]).join('').toUpperCase()}</span>}<div><p className="eyebrow">{schoolName}</p><h1>Welcome to {schoolName}</h1></div></header><p className="muted school-role-instruction">Choose how you’d like to continue.</p><button className="primary-button school-role-action" type="button" onClick={()=>{const staffMembership=memberships.find((item)=>['staff','gate_staff','bus_staff'].includes(item.role));if(staffMembership)setSchoolId(staffMembership.school_id);setRoleMode('staff');}}>Continue as Staff <ArrowRight size={17}/></button><button className="secondary-button school-role-action" type="button" onClick={()=>{const parentMembership=memberships.find((item)=>item.role==='parent');setSchoolId(parentMembership?.school_id??guardianSchoolIds[0]??schoolId);setRoleMode('parent');}}>Continue as Parent <ArrowRight size={17}/></button><button className="login-home-link school-role-signout" type="button" onClick={signOut}>Sign out</button></section><TagInAuthFooter /></main>;
   return <main className={"workspace-shell" + (isDemoSchool ? " demo-school-theme" : "")}>
-    <header className="workspace-topbar">
+    <header className={"workspace-topbar" + (isParent ? " parent-workspace-topbar" : "")}>
       <div className="workspace-topbar-main">
         {!isPlatformAdmin && schoolName !== "No active school" && <div className="workspace-school-context" aria-label={`School workspace: ${schoolName}`}><span className="workspace-school-mark">{schoolLogoUrl ? <img src={schoolLogoUrl} alt="" /> : <GraduationCap size={20} />}</span><span className="workspace-school-name">{schoolName}</span></div>}
         <div className="account-actions">{hasMultipleWorkspaces&&<button className="secondary-button" type="button" onClick={()=>setRoleMode('choose')}>Switch workspace</button>}<PwaInstallButton /><button className="sign-out-button" type="button" onClick={signOut} disabled={busy} aria-label="Sign out"><LogOut size={19} /><strong>SIGN OUT</strong></button></div>
       </div>
-      {(stickySectionTitle || activeWorkspace) && <div className="workspace-topbar-section" role="heading" aria-level={1}>{stickySectionTitle || 'Workspace'}</div>}
+      {!isParent && (stickySectionTitle || activeWorkspace) && <div className="workspace-topbar-section" role="heading" aria-level={1}>{stickySectionTitle || 'Workspace'}</div>}
     </header>
     <KeepAlive cacheKey={`${currentView}:${roleMode}:${selectedMembership?.id ?? 'none'}:${session.user.id}`}>
     {activeWorkspace === 'platform-features' && isPlatformAdmin && platformFeatureSchool ? (
