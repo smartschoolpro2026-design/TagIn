@@ -61,6 +61,58 @@ export function PushNotificationSettings({ client, userId }: Props) {
       }
     };
 
+    // A push endpoint can expire after it was saved. The server removes a
+    // rejected endpoint (for example FCM 404/410); re-check the exact local
+    // endpoint whenever the user returns to TagIn so the UI does not keep
+    // showing a stale "enabled" state.
+    const recheckSubscription = async () => {
+      if (!alive || !canPush) return;
+      try {
+        const registration = await readyServiceWorker();
+        const subscription = await registration.pushManager.getSubscription();
+        if (!subscription) {
+          if (alive) {
+            setEnabled(false);
+            setNeedsRefresh(false);
+            setMessage(Notification.permission === 'granted'
+              ? 'Browser permission is allowed, but this device is not connected to TagIn push alerts yet. Tap the button to reconnect.'
+              : 'Turn on alerts to receive school arrival and departure updates.');
+          }
+          return;
+        }
+
+        const { data: rows, error } = await client
+          .from('push_subscriptions')
+          .select('endpoint')
+          .eq('user_id', userId)
+          .eq('endpoint', subscription.endpoint)
+          .limit(1);
+        if (error) throw error;
+        const saved = (rows ?? []).length > 0;
+        if (alive) {
+          setEnabled(saved);
+          setNeedsRefresh(!saved);
+          setPermissionDenied(Notification.permission === 'denied');
+          setMessage(saved
+            ? 'Push alerts are enabled on this device.'
+            : 'This device push connection has expired or is no longer registered. Refresh it to reconnect. Your browser permission does not need to be turned on again.');
+        }
+      } catch {
+        if (alive) {
+          setMessage('TagIn could not verify this device’s push connection. Your existing settings have not been changed.');
+        }
+      }
+    };
+
+    const handleFocus = () => {
+      refreshPermission();
+      void recheckSubscription();
+    };
+    const handleVisibilityChange = () => {
+      refreshPermission();
+      if (document.visibilityState === 'visible') void recheckSubscription();
+    };
+
     if (!canPush) {
       setSupported(false);
       setMessage(!window.isSecureContext
@@ -74,8 +126,8 @@ export function PushNotificationSettings({ client, userId }: Props) {
     }
 
     refreshPermission();
-    window.addEventListener('focus', refreshPermission);
-    document.addEventListener('visibilitychange', refreshPermission);
+    window.addEventListener('focus', handleFocus);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
 
     async function prepare() {
       try {
@@ -121,8 +173,8 @@ export function PushNotificationSettings({ client, userId }: Props) {
     void prepare();
     return () => {
       alive = false;
-      window.removeEventListener('focus', refreshPermission);
-      document.removeEventListener('visibilitychange', refreshPermission);
+      window.removeEventListener('focus', handleFocus);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
   }, [client, userId, checkVersion, isAppleMobile, isStandalone]);
 
