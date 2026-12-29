@@ -127,6 +127,35 @@ Deno.serve(async (req: Request) => {
       typeof record.message !== "string"
     ) return json({ error: "Invalid notification event." }, 400);
 
+    // Enrich checkout push previews with the collector recorded on the
+    // matching attendance event. Keep the stored/in-app notification unchanged.
+    let pushBody = record.message;
+    if (record.student_id) {
+      const { data: checkout } = await admin
+        .from("scan_events")
+        .select("collected_by_name")
+        .eq("student_id", record.student_id)
+        .eq("event_type", "check_out")
+        .lte("created_at", record.created_at)
+        .order("created_at", { ascending: false })
+        .order("id", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      if (checkout?.collected_by_name?.trim()) {
+        const { data: student } = await admin
+          .from("students")
+          .select("full_name")
+          .eq("id", record.student_id)
+          .maybeSingle();
+        const collectorName = checkout.collected_by_name.trim();
+        const studentName = student?.full_name?.trim();
+        pushBody = studentName
+          ? `Collected by ${collectorName} - ${studentName} signed out.`
+          : `Collected by ${collectorName}. ${record.message}`;
+      }
+    }
+
     const { data: rows, error: subscriptionsError } = await admin
       .from("push_subscriptions")
       .select("endpoint,subscription")
@@ -154,7 +183,7 @@ Deno.serve(async (req: Request) => {
           JSON.stringify({
             id: record.id,
             title: "TagIn – Family update",
-            body: record.message,
+            body: pushBody,
             url: "/",
           }),
           { ttl: 3600 },
