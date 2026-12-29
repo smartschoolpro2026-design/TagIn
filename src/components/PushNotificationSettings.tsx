@@ -93,7 +93,7 @@ export function PushNotificationSettings({ client, userId }: Props) {
           const permissionGranted = Notification.permission === 'granted';
           const connected = saved && permissionGranted;
           setEnabled(connected);
-          setNeedsRefresh(hasLocalSubscription && !saved);
+          setNeedsRefresh(!saved);
           setPermissionDenied(Notification.permission === 'denied');
           setMessage(connected
             ? 'Push alerts are enabled on this device.'
