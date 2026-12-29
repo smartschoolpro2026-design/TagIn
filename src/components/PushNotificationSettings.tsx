@@ -324,6 +324,24 @@ export function PushNotificationSettings({ client, userId }: Props) {
     }
   }
 
+  async function testRemoteAndroidPush() {
+    if (busy) return;
+    setBusy(true);
+    setMessage('Sending a test only to this account’s Android push connection…');
+    try {
+      const { data, error } = await client.functions.invoke('send-android-push-test', { body: {} });
+      if (error) throw error;
+      if (data?.error) throw new Error(data.error);
+      setMessage(data?.message ?? 'Android push test request completed. Check this device’s notification shade.');
+    } catch (error) {
+      setMessage(error instanceof Error
+        ? 'Android push test failed: ' + error.message
+        : 'Android push test failed. Please try again.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function disable() {
     if (busy) return;
     setBusy(true);
@@ -394,6 +412,16 @@ export function PushNotificationSettings({ client, userId }: Props) {
               disabled={busy}
             >
               {busy ? 'Please wait…' : 'Test notification display (does not change settings)'}
+            </button>
+          )}
+          {enabled && /android/i.test(navigator.userAgent) && (
+            <button
+              type="button"
+              className="secondary-button"
+              onClick={() => void testRemoteAndroidPush()}
+              disabled={busy}
+            >
+              {busy ? 'Please wait…' : 'Send Android push test'}
             </button>
           )}
           {enabled && (
