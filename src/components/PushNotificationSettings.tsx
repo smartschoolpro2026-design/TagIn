@@ -126,7 +126,7 @@ export function PushNotificationSettings({ client, userId }: Props) {
     };
   }, [client, userId, checkVersion, isAppleMobile, isStandalone]);
 
-  async function enable() {
+  async function enable(forceRefresh = false) {
     if (busy || !publicKey) return;
     setBusy(true);
     setMessage('');
@@ -150,10 +150,18 @@ export function PushNotificationSettings({ client, userId }: Props) {
 
       const registration = await readyServiceWorker();
       let subscription = await registration.pushManager.getSubscription();
-      if (subscription && needsRefresh) {
-        // A local browser subscription with no matching server record may be stale.
-        // Unsubscribe it before creating a fresh endpoint instead of saving it again.
-        await subscription.unsubscribe();
+      if (subscription && (forceRefresh || needsRefresh)) {
+        // Refresh only this browser's exact endpoint. Other devices (including
+        // the user's iPhone) keep their own subscriptions untouched.
+        const { error: deleteError } = await client.from('push_subscriptions')
+          .delete()
+          .eq('user_id', userId)
+          .eq('endpoint', subscription.endpoint);
+        if (deleteError) throw deleteError;
+        const unsubscribed = await subscription.unsubscribe();
+        if (!unsubscribed) {
+          throw new Error('The old browser subscription could not be cleared. Please try again.');
+        }
         subscription = null;
       }
       if (!subscription) {
@@ -250,14 +258,26 @@ export function PushNotificationSettings({ client, userId }: Props) {
         </div>
       ) : null}
       {supported && publicKey && (
-        <button
-          type="button"
-          className="parent-pickup-submit"
-          onClick={() => void (enabled ? disable() : enable())}
-          disabled={busy || (permissionDenied && !enabled)}
-        >
-          {busy ? 'Please wait…' : enabled ? 'Turn off alerts on this device' : needsRefresh ? 'Refresh push notifications' : 'Turn on push notifications'}
-        </button>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+          {enabled && (
+            <button
+              type="button"
+              className="secondary-button"
+              onClick={() => void enable(true)}
+              disabled={busy || permissionDenied}
+            >
+              {busy ? 'Please wait…' : 'Refresh push notifications'}
+            </button>
+          )}
+          <button
+            type="button"
+            className="parent-pickup-submit"
+            onClick={() => void (enabled ? disable() : enable())}
+            disabled={busy || (permissionDenied && !enabled)}
+          >
+            {busy ? 'Please wait…' : enabled ? 'Turn off alerts on this device' : needsRefresh ? 'Refresh push notifications' : 'Turn on push notifications'}
+          </button>
+        </div>
       )}
     </section>
   );
