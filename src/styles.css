@@ -2704,7 +2704,7 @@ body .workspace-shell .workspace-topbar .workspace-topbar-section{
 .notification-mark-all{font-size:11px;font-weight:700;white-space:nowrap}
 .notification-close{width:30px;height:30px;border-radius:8px;color:#64756c}
 .notification-close:hover{background:#f1f5f2}
-.notification-centre-list{min-height:88px;flex:1 1 auto;overflow:auto;overscroll-behavior:contain}
+.notification-centre-list{min-height:100px;flex:1 1 0;overflow:auto;overscroll-behavior:contain}
 .notification-row-copy{flex:1 1 auto;overflow-wrap:anywhere;word-break:normal}
 .notification-row-copy strong{display:block;overflow-wrap:anywhere;word-break:normal}
 .notification-row{width:100%;display:flex;align-items:flex-start;gap:10px;padding:13px 15px;border:0;border-bottom:1px solid #f0f3f1;background:#fff;text-align:left;cursor:pointer}
@@ -2717,7 +2717,7 @@ body .workspace-shell .workspace-topbar .workspace-topbar-section{
 .notification-row-copy small{color:#849188;font-size:10px}
 .notification-empty,.notification-error{margin:0;padding:22px 16px;color:#7b8980;font-size:12px;line-height:1.6;text-align:center}
 .notification-error{color:#a04438}
-.notification-push-settings{flex:0 1 auto;max-height:190px;overflow:auto;overscroll-behavior:contain;border-top:1px solid #edf1ee;background:#fbfcfb}
+.notification-push-settings{flex:0 0 auto;max-height:min(38vh,260px);overflow:auto;overscroll-behavior:contain;border-bottom:1px solid #edf1ee;background:#fbfcfb}
 .notification-push-settings .push-notification-panel{margin:0!important;padding:12px 14px!important;border:0!important;border-radius:0!important;background:transparent!important}
 .notification-push-settings .push-notification-panel>div:first-child{gap:8px!important;margin-bottom:4px!important}
 .notification-push-settings .push-notification-panel>div:first-child>span{font-size:17px!important}
