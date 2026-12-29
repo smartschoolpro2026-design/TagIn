@@ -43,6 +43,7 @@ export function PushNotificationSettings({ client, userId }: Props) {
   const [publicKey, setPublicKey] = useState('');
   const [supported, setSupported] = useState(true);
   const [enabled, setEnabled] = useState(false);
+  const [needsRefresh, setNeedsRefresh] = useState(false);
   const [busy, setBusy] = useState(false);
   const [permissionDenied, setPermissionDenied] = useState(false);
   const [message, setMessage] = useState('Checking notification support…');
@@ -85,6 +86,7 @@ export function PushNotificationSettings({ client, userId }: Props) {
         const registration = await readyServiceWorker();
         const subscription = await registration.pushManager.getSubscription();
         let saved = false;
+        const hasLocalSubscription = Boolean(subscription);
         if (subscription) {
           const { data: rows, error: rowsError } = await client
             .from('push_subscriptions')
@@ -98,12 +100,15 @@ export function PushNotificationSettings({ client, userId }: Props) {
         if (alive) {
           setPublicKey(data.publicKey);
           setEnabled(saved);
+          setNeedsRefresh(hasLocalSubscription && !saved);
           setPermissionDenied(Notification.permission === 'denied');
           setMessage(saved
             ? 'Push alerts are enabled on this device.'
-            : Notification.permission === 'denied'
-              ? 'Your browser has blocked notifications for TagIn. Follow the steps below, then check again.'
-              : 'Turn on alerts to receive school arrival and departure updates.');
+            : hasLocalSubscription
+              ? 'This device has an old push connection. Refresh it to receive notifications again.'
+              : Notification.permission === 'denied'
+                ? 'Your browser has blocked notifications for TagIn. Follow the steps below, then check again.'
+                : 'Turn on alerts to receive school arrival and departure updates.');
         }
       } catch (error) {
         if (alive) {
@@ -145,6 +150,12 @@ export function PushNotificationSettings({ client, userId }: Props) {
 
       const registration = await readyServiceWorker();
       let subscription = await registration.pushManager.getSubscription();
+      if (subscription && needsRefresh) {
+        // A local browser subscription with no matching server record may be stale.
+        // Unsubscribe it before creating a fresh endpoint instead of saving it again.
+        await subscription.unsubscribe();
+        subscription = null;
+      }
       if (!subscription) {
         subscription = await registration.pushManager.subscribe({
           userVisibleOnly: true,
@@ -160,6 +171,7 @@ export function PushNotificationSettings({ client, userId }: Props) {
       }, { onConflict: 'endpoint' });
       if (error) throw error;
       setEnabled(true);
+      setNeedsRefresh(false);
       setPermissionDenied(false);
       setMessage('Push alerts are now enabled on this device.');
     } catch (error) {
@@ -244,7 +256,7 @@ export function PushNotificationSettings({ client, userId }: Props) {
           onClick={() => void (enabled ? disable() : enable())}
           disabled={busy || (permissionDenied && !enabled)}
         >
-          {busy ? 'Please wait…' : enabled ? 'Turn off alerts on this device' : 'Turn on push notifications'}
+          {busy ? 'Please wait…' : enabled ? 'Turn off alerts on this device' : needsRefresh ? 'Refresh push notifications' : 'Turn on push notifications'}
         </button>
       )}
     </section>
