@@ -146,7 +146,15 @@ export default function App() {
         setGuardianSchoolIds(linkedGuardianSchools);
         const hasStaffRole=activeMemberships.some((item)=>['staff','gate_staff','bus_staff'].includes(item.role));
         const hasParentRole=activeMemberships.some((item)=>item.role==='parent')||linkedGuardianSchools.length>0;
-        setRoleMode(hasStaffRole&&hasParentRole?'choose':hasStaffRole?'staff':hasParentRole?'parent':'');
+        const preferredRoleKey = `tagin:preferred-role:${session.user.id}:${schoolPortalSlug || 'default'}`;
+        let savedPreferredRole = '';
+        try { savedPreferredRole = window.localStorage.getItem(preferredRoleKey) ?? ''; } catch { /* Storage may be unavailable in private browsing. */ }
+        const restoredRole = savedPreferredRole === 'staff' && hasStaffRole
+          ? 'staff'
+          : savedPreferredRole === 'parent' && hasParentRole
+            ? 'parent'
+            : hasStaffRole && hasParentRole ? 'choose' : hasStaffRole ? 'staff' : hasParentRole ? 'parent' : '';
+        setRoleMode(restoredRole);
         setSchoolId((current) => (schoolPortalSlug ? activeMemberships.find((item) => item.schools?.slug === schoolPortalSlug)?.school_id : '') || current || activeMemberships.find((item)=>item.role==='staff')?.school_id || activeMemberships.find((item)=>item.role==='parent')?.school_id || activeMemberships[0]?.school_id || linkedGuardianSchools[0] || '');
       }
       setLoading(false);
@@ -568,7 +576,7 @@ export default function App() {
     else if (key === 'timetable') setActiveWorkspace(isSchoolAdmin ? 'timetable-admin' : isParent ? 'timetable-parent' : 'timetable-teacher');
     else setActiveWorkspace(isSchoolAdmin ? 'transport-admin' : 'transport-driver');
   };
-  if (hasMultipleWorkspaces && roleMode === 'choose') return <main className="auth-shell school-role-shell"><section className="auth-card school-role-card"><header className="school-role-identity">{schoolLogoUrl ? <img src={schoolLogoUrl} alt={schoolName + ' logo'} /> : <span className="school-role-logo-fallback">{schoolName.split(/\\s+/).filter(Boolean).slice(0,2).map(word=>word[0]).join('').toUpperCase()}</span>}<div><p className="eyebrow">{schoolName}</p><h1>Welcome to {schoolName}</h1></div></header><p className="muted school-role-instruction">Choose how you’d like to continue.</p><button className="primary-button school-role-action" type="button" onClick={()=>{const staffMembership=memberships.find((item)=>['staff','gate_staff','bus_staff'].includes(item.role));if(staffMembership)setSchoolId(staffMembership.school_id);setRoleMode('staff');}}>Continue as Staff <ArrowRight size={17}/></button><button className="secondary-button school-role-action" type="button" onClick={()=>{const parentMembership=memberships.find((item)=>item.role==='parent');setSchoolId(parentMembership?.school_id??guardianSchoolIds[0]??schoolId);setRoleMode('parent');}}>Continue as Parent <ArrowRight size={17}/></button><button className="login-home-link school-role-signout" type="button" onClick={signOut}>Sign out</button></section><TagInAuthFooter /></main>;
+  if (hasMultipleWorkspaces && roleMode === 'choose') return <main className="auth-shell school-role-shell"><section className="auth-card school-role-card"><header className="school-role-identity">{schoolLogoUrl ? <img src={schoolLogoUrl} alt={schoolName + ' logo'} /> : <span className="school-role-logo-fallback">{schoolName.split(/\\s+/).filter(Boolean).slice(0,2).map(word=>word[0]).join('').toUpperCase()}</span>}<div><p className="eyebrow">{schoolName}</p><h1>Welcome to {schoolName}</h1></div></header><p className="muted school-role-instruction">Choose how you’d like to continue.</p><button className="primary-button school-role-action" type="button" onClick={()=>{const staffMembership=memberships.find((item)=>['staff','gate_staff','bus_staff'].includes(item.role));if(staffMembership)setSchoolId(staffMembership.school_id);try{window.localStorage.setItem(`tagin:preferred-role:${session.user.id}:${schoolPortalSlug || 'default'}`,'staff');}catch{/* Storage may be unavailable in private browsing. */}setRoleMode('staff');}}>Continue as Staff <ArrowRight size={17}/></button><button className="secondary-button school-role-action" type="button" onClick={()=>{const parentMembership=memberships.find((item)=>item.role==='parent');setSchoolId(parentMembership?.school_id??guardianSchoolIds[0]??schoolId);try{window.localStorage.setItem(`tagin:preferred-role:${session.user.id}:${schoolPortalSlug || 'default'}`,'parent');}catch{/* Storage may be unavailable in private browsing. */}setRoleMode('parent');}}>Continue as Parent <ArrowRight size={17}/></button><button className="login-home-link school-role-signout" type="button" onClick={signOut}>Sign out</button></section><TagInAuthFooter /></main>;
   return <main className={"workspace-shell" + (isDemoSchool ? " demo-school-theme" : "")}>
     <header className={"workspace-topbar" + (isParent ? " parent-workspace-topbar" : "")}>
       <div className="workspace-topbar-main">
