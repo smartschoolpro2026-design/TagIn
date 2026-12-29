@@ -24,7 +24,7 @@ function browserPermissionHelp() {
   const isAndroid = /android/i.test(navigator.userAgent);
   const isAppleMobile = isAppleMobileDevice();
   if (isAndroid) {
-    return 'Open TagIn directly in Chrome, tap the site controls beside the address, choose Permissions or Site settings, set Notifications to Allow, then return here and check again. If TagIn opened inside another app, use its menu to open the page in Chrome.';
+    return 'Android has two separate controls: phone app notifications and website notification permission. Open TagIn in Chrome, tap the icon beside the address, open Permissions or Site settings, set Notifications to Allow. If it is already blocked, open Chrome Settings → Site settings → All sites → tagin.smartschoolpro2026.workers.dev → Notifications → Allow. Then close and reopen the installed TagIn app and tap “I’ve allowed notifications — check again”. If TagIn opened inside another app, open it in Chrome first.';
   }
   if (isAppleMobile) {
     return 'On iPhone or iPad, web push requires iOS/iPadOS 16.4 or later. Open this school portal in Safari, tap Share, choose Add to Home Screen, then launch TagIn from its new Home Screen icon. Sign in again and turn on notifications from inside the installed TagIn app. A normal browser tab cannot subscribe to web push.';
