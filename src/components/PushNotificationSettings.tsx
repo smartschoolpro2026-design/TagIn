@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 type Props = { client: SupabaseClient; userId: string };
@@ -64,6 +64,8 @@ export function PushNotificationSettings({ client, userId }: Props) {
   const [publicKey, setPublicKey] = useState('');
   const [supported, setSupported] = useState(true);
   const [enabled, setEnabled] = useState(false);
+  const [checkingStatus, setCheckingStatus] = useState(true);
+  const statusCheckRef = useRef(0);
   const [needsRefresh, setNeedsRefresh] = useState(false);
   const [busy, setBusy] = useState(false);
   const [permissionDenied, setPermissionDenied] = useState(false);
@@ -92,11 +94,13 @@ export function PushNotificationSettings({ client, userId }: Props) {
     // showing a stale "enabled" state.
     const recheckSubscription = async () => {
       if (!alive || !canPush) return;
+      const checkId = ++statusCheckRef.current;
+      setCheckingStatus(true);
       try {
         const registration = await readyServiceWorker();
         const subscription = await registration.pushManager.getSubscription();
         if (!subscription) {
-          if (alive) {
+          if (alive && checkId === statusCheckRef.current) {
             setEnabled(false);
             setNeedsRefresh(false);
             setMessage(Notification.permission === 'granted'
@@ -115,7 +119,7 @@ export function PushNotificationSettings({ client, userId }: Props) {
         if (error) throw error;
         const saved = (rows ?? []).length > 0;
         const permissionState = await readPushPermissionState(registration);
-        if (alive) {
+        if (alive && checkId === statusCheckRef.current) {
           const permissionGranted = permissionState === 'granted';
           const connected = saved && permissionGranted;
           setEnabled(connected);
@@ -128,9 +132,11 @@ export function PushNotificationSettings({ client, userId }: Props) {
               : 'This device push connection has expired or is no longer registered. Refresh it to reconnect. Your browser permission does not need to be turned on again.');
         }
       } catch {
-        if (alive) {
+        if (alive && checkId === statusCheckRef.current) {
           setMessage('TagIn could not verify this device’s push connection. Your existing settings have not been changed.');
         }
+      } finally {
+        if (alive && checkId === statusCheckRef.current) setCheckingStatus(false);
       }
     };
 
@@ -160,6 +166,8 @@ export function PushNotificationSettings({ client, userId }: Props) {
     document.addEventListener('visibilitychange', handleVisibilityChange);
 
     async function prepare() {
+      const checkId = ++statusCheckRef.current;
+      setCheckingStatus(true);
       try {
         const { data, error } = await client.functions.invoke('send-push-notification', { method: 'GET' });
         if (error || typeof data?.publicKey !== 'string') {
@@ -179,7 +187,7 @@ export function PushNotificationSettings({ client, userId }: Props) {
           if (rowsError) throw rowsError;
           saved = (rows ?? []).length > 0;
         }
-        if (alive) {
+        if (alive && checkId === statusCheckRef.current) {
           setPublicKey(data.publicKey);
           const permissionState = await readPushPermissionState(registration);
           const permissionGranted = permissionState === 'granted';
@@ -198,11 +206,13 @@ export function PushNotificationSettings({ client, userId }: Props) {
                   : 'Notifications are not yet allowed for this website on this device. Allow them once; TagIn will remember the permission when Android reports it as granted.');
         }
       } catch (error) {
-        if (alive) {
+        if (alive && checkId === statusCheckRef.current) {
           setMessage(error instanceof Error
             ? 'TagIn could not prepare browser notifications: ' + error.message
             : 'TagIn could not prepare browser notifications. Please refresh and try again.');
         }
+      } finally {
+        if (alive && checkId === statusCheckRef.current) setCheckingStatus(false);
       }
     }
     void prepare();
@@ -371,7 +381,10 @@ export function PushNotificationSettings({ client, userId }: Props) {
           </button>
         </div>
       ) : null}
-      {supported && publicKey && (
+      {checkingStatus ? (
+        <p className="muted" role="status">Checking this device’s notification permission and saved connection…</p>
+      ) : null}
+      {supported && publicKey && !checkingStatus && (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           {enabled && (
             <button
@@ -380,7 +393,7 @@ export function PushNotificationSettings({ client, userId }: Props) {
               onClick={() => void testNotificationDisplay()}
               disabled={busy}
             >
-              {busy ? 'Please wait…' : 'Test notification display'}
+              {busy ? 'Please wait…' : 'Test notification display (does not change settings)'}
             </button>
           )}
           {enabled && (
