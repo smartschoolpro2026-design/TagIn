@@ -267,9 +267,10 @@ export function PushNotificationSettings({ client, userId }: Props) {
       });
       setMessage('The local display test was handed to Android. Check your notification shade.');
     } catch (error) {
-      setMessage(error instanceof Error
-        ? 'Android could not display the local test: ' + error.message
-        : 'Android could not display the local test.');
+      const permissionState = typeof Notification !== 'undefined' ? Notification.permission : 'unavailable';
+      const appMode = isInstalledWebApp() ? 'installed app' : 'browser tab';
+      const detail = error instanceof Error ? error.message : 'Unknown notification display error.';
+      setMessage('Local test failed. Permission reported by this TagIn ' + appMode + ': ' + permissionState + '. Website origin: ' + window.location.origin + '. Browser detail: ' + detail);
     } finally {
       setBusy(false);
     }
