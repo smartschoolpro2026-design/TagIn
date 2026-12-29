@@ -102,8 +102,8 @@ export function PwaInstallPrompt() {
   return (
     <aside className="tagin-install-banner" aria-label="Install TagIn">
       <div className="tagin-install-copy">
-        <strong>Use TagIn like an app</strong>
-        <span>Add TagIn to your phone's home screen for quick access.</span>
+        <strong>Install TagIn</strong>
+        <span>Install TagIn on your Android phone for quick access from your home screen.</span>
         {showHelp && <p className="tagin-install-help">
           {/iphone|ipad|ipod/i.test(navigator.userAgent)
             ? 'On your iPhone or iPad, tap Share in Safari, then choose “Add to Home Screen”.'
@@ -111,7 +111,7 @@ export function PwaInstallPrompt() {
         </p>}
       </div>
       <div className="tagin-install-actions">
-        <button type="button" onClick={() => void installOrExplain()}>{installEvent ? 'Install' : showHelp ? 'Hide steps' : 'How to install'}</button>
+        <button type="button" onClick={() => void installOrExplain()}>{showHelp ? 'Hide instructions' : 'Install TagIn'}</button>
         <button type="button" className="tagin-install-dismiss" onClick={dismiss} aria-label="Dismiss install reminder">×</button>
       </div>
     </aside>
