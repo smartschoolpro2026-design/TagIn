@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { CSSProperties } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { Bell, CheckCheck, Circle, X } from 'lucide-react';
@@ -27,6 +28,7 @@ export function NotificationCenter({ client, userId }: Props) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const panelRef = useRef<HTMLDivElement | null>(null);
+  const panelElementRef = useRef<HTMLElement | null>(null);
   const bellRef = useRef<HTMLButtonElement | null>(null);
   const [panelStyle, setPanelStyle] = useState<CSSProperties>({});
   const unreadCount = items.filter(item => !item.read_at).length;
@@ -40,11 +42,11 @@ export function NotificationCenter({ client, userId }: Props) {
     const viewportWidth = document.documentElement.clientWidth;
     const viewportHeight = window.innerHeight;
     const width = Math.min(390, Math.max(0, viewportWidth - 24));
-    const right = anchor
-      ? Math.max(12, Math.min(viewportWidth - anchor.right, viewportWidth - width - 12))
+    const left = anchor
+      ? Math.max(12, Math.min(anchor.right - width, viewportWidth - width - 12))
       : 12;
-    const top = anchor ? Math.max(12, anchor.bottom + 10) : 12;
-    setPanelStyle({ top, right, width, maxHeight: Math.max(180, viewportHeight - top - 12) });
+    const top = anchor ? Math.max(12, Math.min(anchor.bottom + 10, viewportHeight - 180)) : 12;
+    setPanelStyle({ position: 'fixed', top, left, width, maxHeight: Math.max(180, viewportHeight - top - 12) });
     setOpen(true);
     void loadNotifications();
   }
@@ -101,7 +103,8 @@ export function NotificationCenter({ client, userId }: Props) {
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (event: PointerEvent) => {
-      if (panelRef.current && !panelRef.current.contains(event.target as Node)) setOpen(false);
+      const target = event.target as Node;
+      if (!panelRef.current?.contains(target) && !panelElementRef.current?.contains(target)) setOpen(false);
     };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setOpen(false);
@@ -152,8 +155,8 @@ export function NotificationCenter({ client, userId }: Props) {
         <Bell size={19} />
         {unreadCount > 0 && <span className="notification-unread-count">{unreadCount > 99 ? '99+' : unreadCount}</span>}
       </button>
-      {open && (
-        <section className="notification-centre-panel" style={panelStyle} role="dialog" aria-label="Notifications">
+      {open && createPortal(
+        <section ref={panelElementRef} className="notification-centre-panel" style={panelStyle} role="dialog" aria-label="Notifications">
           <header className="notification-centre-heading">
             <div>
               <strong>Notifications</strong>
@@ -192,7 +195,8 @@ export function NotificationCenter({ client, userId }: Props) {
           <div className="notification-push-settings">
             <PushNotificationSettings client={client} userId={userId} />
           </div>
-        </section>
+        </section>,
+        document.body
       )}
     </div>
   );
