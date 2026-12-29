@@ -25,7 +25,7 @@ export function NotificationCenter({ client, userId }: Props) {
   const [items, setItems] = useState<Notice[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const panelRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement | null>(null);
   const unreadCount = items.filter(item => !item.read_at).length;
 
   async function loadNotifications() {
