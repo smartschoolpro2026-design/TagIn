@@ -263,7 +263,6 @@ export function PushNotificationSettings({ client, userId }: Props) {
         icon: '/tagin-logo.svg',
         badge: '/tagin-logo.svg',
         tag: 'tagin-local-display-test',
-        renotify: true,
         silent: false,
       });
       setMessage('The local display test was handed to Android. Check your notification shade.');
