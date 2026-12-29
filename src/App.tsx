@@ -22,6 +22,7 @@ import { SchoolPortalLogin } from './components/SchoolPortalLogin';
 import { ReportsWorkspace } from './components/ReportsWorkspace';
 import { AttendanceReportWorkspace } from './components/AttendanceReportWorkspace';
 import { FeatureSubscriptionPanel, FeatureLockedNotice } from './components/FeatureSubscriptionPanel';
+import { NotificationCenter } from './components/NotificationCenter';
 
 type Workspace = 'teacher' | 'students' | 'attendance' | 'staff' | 'families' | 'family' | 'transport-admin' | 'transport-driver' | 'timetable-admin' | 'timetable-teacher' | 'timetable-parent' | 'scores-admin' | 'scores-teacher' | 'scores-parent' | 'students-advanced' | 'attendance-scan' | 'activity-audit' | 'platform-qr' | 'reports' | 'attendance-report' | 'platform-features' | '';
 type Profile = {
@@ -572,7 +573,7 @@ export default function App() {
     <header className={"workspace-topbar" + (isParent ? " parent-workspace-topbar" : "")}>
       <div className="workspace-topbar-main">
         {!isPlatformAdmin && schoolName !== "No active school" && <div className="workspace-school-context" aria-label={`School workspace: ${schoolName}`}><span className="workspace-school-mark">{schoolLogoUrl ? <img src={schoolLogoUrl} alt="" /> : <GraduationCap size={20} />}</span><span className="workspace-school-name">{schoolName}</span></div>}
-        <div className="account-actions">{hasMultipleWorkspaces&&<button className="secondary-button" type="button" onClick={()=>setRoleMode('choose')}>Switch workspace</button>}<PwaInstallButton /><button className="sign-out-button" type="button" onClick={signOut} disabled={busy} aria-label="Sign out"><LogOut size={19} /><strong>SIGN OUT</strong></button></div>
+        <div className="account-actions">{hasMultipleWorkspaces&&<button className="secondary-button" type="button" onClick={()=>setRoleMode('choose')}>Switch workspace</button>}<NotificationCenter client={client!} userId={session.user.id} /><PwaInstallButton /><button className="sign-out-button" type="button" onClick={signOut} disabled={busy} aria-label="Sign out"><LogOut size={19} /><strong>SIGN OUT</strong></button></div>
       </div>
       {!isParent && (stickySectionTitle || activeWorkspace) && <div className="workspace-topbar-section" role="heading" aria-level={1}>{stickySectionTitle || 'Workspace'}</div>}
     </header>

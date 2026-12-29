@@ -211,9 +211,9 @@ export function PushNotificationSettings({ client, userId }: Props) {
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
         <span aria-hidden="true" style={{ fontSize: 22 }}>🔔</span>
         <div>
-          <strong>School notifications on this device</strong>
+          <strong>TagIn notifications on this device</strong>
           <p className="muted" style={{ margin: '4px 0 0' }}>
-            Get an alert when your child arrives at or leaves school, even when TagIn is closed.
+            Receive relevant attendance, family and school updates, even when TagIn is closed.
           </p>
         </div>
       </div>
