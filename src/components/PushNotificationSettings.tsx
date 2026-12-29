@@ -119,7 +119,7 @@ export function PushNotificationSettings({ client, userId }: Props) {
       window.removeEventListener('focus', refreshPermission);
       document.removeEventListener('visibilitychange', refreshPermission);
     };
-  }, [client, userId, checkVersion]);
+  }, [client, userId, checkVersion, isAppleMobile, isStandalone]);
 
   async function enable() {
     if (busy || !publicKey) return;
