@@ -173,6 +173,9 @@ export function NotificationCenter({ client, userId }: Props) {
               </button>
             </div>
           </header>
+          <div className="notification-push-settings">
+            <PushNotificationSettings client={client} userId={userId} />
+          </div>
           <div className="notification-centre-list" aria-live="polite">
             {loading ? <p className="notification-empty">Loading notifications…</p>
               : error ? <p className="notification-error" role="alert">{error}</p>
@@ -191,9 +194,6 @@ export function NotificationCenter({ client, userId }: Props) {
                   </span>
                 </button>
               ))}
-          </div>
-          <div className="notification-push-settings">
-            <PushNotificationSettings client={client} userId={userId} />
           </div>
         </section>,
         document.body
