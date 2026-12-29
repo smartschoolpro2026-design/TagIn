@@ -10,14 +10,24 @@ function decodeApplicationServerKey(value: string): Uint8Array {
   return Uint8Array.from(raw, (character) => character.charCodeAt(0));
 }
 
+function isAppleMobileDevice() {
+  return /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+
+function isInstalledWebApp() {
+  return window.matchMedia('(display-mode: standalone)').matches ||
+    (navigator as Navigator & { standalone?: boolean }).standalone === true;
+}
+
 function browserPermissionHelp() {
   const isAndroid = /android/i.test(navigator.userAgent);
-  const isAppleMobile = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isAppleMobile = isAppleMobileDevice();
   if (isAndroid) {
     return 'Open TagIn directly in Chrome, tap the site controls beside the address, choose Permissions or Site settings, set Notifications to Allow, then return here and check again. If TagIn opened inside another app, use its menu to open the page in Chrome.';
   }
   if (isAppleMobile) {
-    return 'Open TagIn in Safari and check the website notification settings. On iPhone or iPad, web push is available only for a website added to the Home Screen; open the installed TagIn app and try again.';
+    return 'On iPhone or iPad, web push requires iOS/iPadOS 16.4 or later. Open this school portal in Safari, tap Share, choose Add to Home Screen, then launch TagIn from its new Home Screen icon. Sign in again and turn on notifications from inside the installed TagIn app. A normal browser tab cannot subscribe to web push.';
   }
   return 'Open TagIn in a supported browser, then use the site settings beside the address to allow notifications. If this page is inside another app, open it in your regular browser.';
 }
@@ -28,6 +38,8 @@ async function readyServiceWorker() {
 }
 
 export function PushNotificationSettings({ client, userId }: Props) {
+  const isAppleMobile = isAppleMobileDevice();
+  const isStandalone = isInstalledWebApp();
   const [publicKey, setPublicKey] = useState('');
   const [supported, setSupported] = useState(true);
   const [enabled, setEnabled] = useState(false);
@@ -40,7 +52,7 @@ export function PushNotificationSettings({ client, userId }: Props) {
     let alive = true;
     const canPush = 'serviceWorker' in navigator &&
       'PushManager' in window && 'Notification' in window &&
-      window.isSecureContext;
+      window.isSecureContext && (!isAppleMobile || isStandalone);
 
     const refreshPermission = () => {
       if (typeof Notification !== 'undefined' && alive) {
@@ -52,7 +64,11 @@ export function PushNotificationSettings({ client, userId }: Props) {
       setSupported(false);
       setMessage(!window.isSecureContext
         ? 'Notifications require the secure HTTPS TagIn address.'
-        : 'This browser does not support web push. Open TagIn in Chrome or another supported browser.');
+        : isAppleMobile && !isStandalone
+          ? 'On iPhone and iPad, install TagIn on your Home Screen and open it from there. Web push requires iOS/iPadOS 16.4 or later.'
+          : isAppleMobile
+            ? 'This iPhone or iPad does not expose the required web push features. Check that it is running iOS/iPadOS 16.4 or later, then reopen the installed TagIn app.'
+            : 'This browser does not support web push. Open TagIn in a supported browser.');
       return () => { alive = false; };
     }
 
@@ -103,7 +119,7 @@ export function PushNotificationSettings({ client, userId }: Props) {
       window.removeEventListener('focus', refreshPermission);
       document.removeEventListener('visibilitychange', refreshPermission);
     };
-  }, [client, userId, checkVersion]);
+  }, [client, userId, checkVersion, isAppleMobile, isStandalone]);
 
   async function enable() {
     if (busy || !publicKey) return;
@@ -202,7 +218,17 @@ export function PushNotificationSettings({ client, userId }: Props) {
         </div>
       </div>
       <p role="status" aria-live="polite" className="muted" style={{ margin: '10px 0' }}>{message}</p>
-      {permissionDenied && (
+      {isAppleMobile ? (
+        <div className="push-browser-help">
+          <strong>{isStandalone ? 'iPhone and iPad notification setup' : 'Install TagIn on your iPhone or iPad'}</strong>
+          <p>{browserPermissionHelp()}</p>
+          {isStandalone && permissionDenied && (
+            <button type="button" className="secondary-button" onClick={() => setCheckVersion(value => value + 1)}>
+              I’ve allowed notifications — check again
+            </button>
+          )}
+        </div>
+      ) : permissionDenied ? (
         <div className="push-browser-help">
           <strong>Allow notifications in your browser</strong>
           <p>{browserPermissionHelp()}</p>
@@ -210,7 +236,7 @@ export function PushNotificationSettings({ client, userId }: Props) {
             I’ve allowed notifications — check again
           </button>
         </div>
-      )}
+      ) : null}
       {supported && publicKey && (
         <button
           type="button"
