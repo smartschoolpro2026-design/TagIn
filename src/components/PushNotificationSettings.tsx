@@ -305,48 +305,6 @@ export function PushNotificationSettings({ client, userId }: Props) {
     }
   }
 
-  async function testNotificationDisplay() {
-    if (busy) return;
-    setBusy(true);
-    setMessage('Sending a local notification display test…');
-    try {
-      const registration = await readyServiceWorker();
-      await registration.showNotification('TagIn display test', {
-        body: 'If you can see this, Android can display TagIn notifications on this device.',
-        icon: '/tagin-logo.svg',
-        badge: '/tagin-logo.svg',
-        tag: 'tagin-local-display-test',
-        silent: false,
-      });
-      setMessage('The local display test was handed to Android. Check your notification shade.');
-    } catch (error) {
-      const permissionState = typeof Notification !== 'undefined' ? Notification.permission : 'unavailable';
-      const appMode = isInstalledWebApp() ? 'installed app' : 'browser tab';
-      const detail = error instanceof Error ? error.message : 'Unknown notification display error.';
-      setMessage('Local test failed. Permission reported by this TagIn ' + appMode + ': ' + permissionState + '. Website origin: ' + window.location.origin + '. Browser detail: ' + detail);
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function testRemoteAndroidPush() {
-    if (busy) return;
-    setBusy(true);
-    setMessage('Sending a test only to this account’s Android push connection…');
-    try {
-      const { data, error } = await client.functions.invoke('send-android-push-test', { body: {} });
-      if (error) throw error;
-      if (data?.error) throw new Error(data.error);
-      setMessage(data?.message ?? 'Android push test request completed. Check this device’s notification shade.');
-    } catch (error) {
-      setMessage(error instanceof Error
-        ? 'Android push test failed: ' + error.message
-        : 'Android push test failed. Please try again.');
-    } finally {
-      setBusy(false);
-    }
-  }
-
   async function disable() {
     if (busy) return;
     setBusy(true);
@@ -413,36 +371,6 @@ export function PushNotificationSettings({ client, userId }: Props) {
       ) : null}
       {supported && publicKey && !checkingStatus && (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-          {enabled && (
-            <button
-              type="button"
-              className="secondary-button"
-              onClick={() => void testNotificationDisplay()}
-              disabled={busy}
-            >
-              {busy ? 'Please wait…' : 'Test notification display (does not change settings)'}
-            </button>
-          )}
-          {enabled && /android/i.test(navigator.userAgent) && (
-            <button
-              type="button"
-              className="secondary-button"
-              onClick={() => void testRemoteAndroidPush()}
-              disabled={busy}
-            >
-              {busy ? 'Please wait…' : 'Send Android push test'}
-            </button>
-          )}
-          {enabled && (
-            <button
-              type="button"
-              className="secondary-button"
-              onClick={() => void enable(true)}
-              disabled={busy || permissionDenied}
-            >
-              {busy ? 'Please wait…' : 'Refresh push notifications'}
-            </button>
-          )}
           <button
             type="button"
             className="parent-pickup-submit"
