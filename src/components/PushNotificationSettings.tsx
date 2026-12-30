@@ -66,6 +66,7 @@ export function PushNotificationSettings({ client, userId }: Props) {
   const [enabled, setEnabled] = useState(false);
   const [checkingStatus, setCheckingStatus] = useState(true);
   const statusCheckRef = useRef(0);
+  const busyRef = useRef(false);
   const [needsRefresh, setNeedsRefresh] = useState(false);
   const [busy, setBusy] = useState(false);
   const [permissionDenied, setPermissionDenied] = useState(false);
@@ -93,7 +94,7 @@ export function PushNotificationSettings({ client, userId }: Props) {
     // endpoint whenever the user returns to TagIn so the UI does not keep
     // showing a stale "enabled" state.
     const recheckSubscription = async () => {
-      if (!alive || !canPush) return;
+      if (!alive || !canPush || busyRef.current) return;
       const checkId = ++statusCheckRef.current;
       setCheckingStatus(true);
       try {
@@ -173,6 +174,7 @@ export function PushNotificationSettings({ client, userId }: Props) {
         if (error || typeof data?.publicKey !== 'string') {
           throw error ?? new Error('The push service did not return its public key.');
         }
+        if (alive) setPublicKey(data.publicKey);
         const registration = await readyServiceWorker();
         const subscription = await registration.pushManager.getSubscription();
         let saved = false;
@@ -188,7 +190,6 @@ export function PushNotificationSettings({ client, userId }: Props) {
           saved = (rows ?? []).length > 0;
         }
         if (alive && checkId === statusCheckRef.current) {
-          setPublicKey(data.publicKey);
           const permissionState = await readPushPermissionState(registration);
           const permissionGranted = permissionState === 'granted';
           const connected = saved && permissionGranted;
@@ -226,6 +227,9 @@ export function PushNotificationSettings({ client, userId }: Props) {
   async function enable(forceRefresh = false) {
     if (busy || !publicKey) return;
     setBusy(true);
+    busyRef.current = true;
+    statusCheckRef.current += 1;
+    setCheckingStatus(false);
     setMessage('');
     try {
       const registration = await readyServiceWorker();
@@ -296,6 +300,7 @@ export function PushNotificationSettings({ client, userId }: Props) {
         setMessage('Could not enable push alerts' + (detail ? ': ' + detail : '. Please try again.'));
       }
     } finally {
+      busyRef.current = false;
       setBusy(false);
     }
   }
@@ -345,6 +350,9 @@ export function PushNotificationSettings({ client, userId }: Props) {
   async function disable() {
     if (busy) return;
     setBusy(true);
+    busyRef.current = true;
+    statusCheckRef.current += 1;
+    setCheckingStatus(false);
     setMessage('');
     try {
       const registration = await readyServiceWorker();
@@ -364,6 +372,7 @@ export function PushNotificationSettings({ client, userId }: Props) {
         ? 'Could not turn off push alerts: ' + error.message
         : 'Could not turn off push alerts. Please try again.');
     } finally {
+      busyRef.current = false;
       setBusy(false);
     }
   }
