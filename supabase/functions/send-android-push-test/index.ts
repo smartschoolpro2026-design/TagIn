@@ -7,8 +7,14 @@ const anonKey = Deno.env.get("SUPABASE_ANON_KEY") ?? Deno.env.get("SUPABASE_PUBL
 const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 const admin = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
 
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+
 function json(body: unknown, status = 200) {
-  return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
+  return new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
 }
 function decode(value: string): Uint8Array {
   const padded = value + "=".repeat((4 - value.length % 4) % 4);
@@ -48,7 +54,7 @@ async function loadVapidKeys() {
 }
 
 Deno.serve(async (req: Request) => {
-  if (req.method === "OPTIONS") return new Response("ok");
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "Method not allowed." }, 405);
   if (!url || !anonKey || !serviceKey) return json({ error: "Push test is not configured." }, 503);
   try {
@@ -80,7 +86,7 @@ Deno.serve(async (req: Request) => {
         title: "TagIn Android test",
         body: "This is a test notification for this Android device. No attendance record was created.",
         url: "/",
-      }), { ttl: 300 });
+      }), { ttl: 300, urgency: webpush.Urgency.High });
     }));
     const sent = results.filter(r => r.status === "fulfilled").length;
     const failed = results.filter(r => r.status === "rejected").length;
