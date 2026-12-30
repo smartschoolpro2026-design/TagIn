@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tagin-app-shell-v4';
+const CACHE_NAME = 'tagin-app-shell-v5';
 const APP_SHELL = ['/','/index.html','/manifest.webmanifest','/tagin-logo.svg','/qrcode.js'];
 
 self.addEventListener('install', (event) => {
@@ -41,7 +41,8 @@ self.addEventListener('push', (event) => {
     icon: '/tagin-logo.svg',
     badge: '/tagin-logo.svg',
     tag: payload.id ? 'tagin-' + payload.id : 'tagin-family-update',
-    renotify: false,
+    renotify: true,
+    vibrate: [200, 100, 200],
     data: { url: payload.url || '/' },
   };
 
