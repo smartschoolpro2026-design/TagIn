@@ -38,8 +38,8 @@ self.addEventListener('push', (event) => {
   const title = payload.title || 'TagIn family update';
   const options = {
     body: payload.body || 'There is a new update about your child.',
-    icon: '/tagin-logo.svg',
-    badge: '/tagin-logo.svg',
+    icon: '/tagin-notification-icon.svg',
+    badge: '/tagin-notification-icon.svg',
     tag: payload.id ? 'tagin-' + payload.id : 'tagin-family-update',
     renotify: true,
     vibrate: [200, 100, 200],
