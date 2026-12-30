@@ -161,7 +161,7 @@ Deno.serve(async (req: Request) => {
             body: pushBody,
             url: "/",
           }),
-          { ttl: 3600 },
+          { ttl: 3600, urgency: webpush.Urgency.High },
         );
         sent += 1;
       } catch (error) {
