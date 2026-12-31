@@ -3764,3 +3764,208 @@ body .workspace-shell .parent-dashboard .parent-menu-arrow{
     text-overflow:ellipsis!important;
   }
 }
+
+
+/* Refine parent safe-collection form and compact the premium workspace header. */
+body .workspace-shell .parent-dashboard .parent-pickup-section{
+  min-width:0!important;
+  overflow:hidden!important;
+  padding:clamp(16px,3vw,24px)!important;
+  border-radius:22px!important;
+  border:1px solid rgba(255,255,255,.17)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.045))!important;
+  box-shadow:0 14px 34px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.07)!important;
+}
+body .workspace-shell .parent-dashboard .parent-pickup-heading{
+  min-width:0!important;
+  align-items:flex-start!important;
+  gap:16px!important;
+}
+body .workspace-shell .parent-dashboard .parent-pickup-heading>div{
+  flex:1 1 240px!important;
+  min-width:0!important;
+}
+body .workspace-shell .parent-dashboard .parent-pickup-heading h2{
+  line-height:1.2!important;
+  overflow-wrap:anywhere!important;
+}
+body .workspace-shell .parent-dashboard .parent-pickup-heading p:not(.eyebrow){
+  max-width:62ch!important;
+  font-size:clamp(.88rem,2vw,1rem)!important;
+  line-height:1.55!important;
+  color:rgba(248,247,255,.84)!important;
+}
+body .workspace-shell .parent-dashboard .parent-pickup-add{
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:126px!important;
+  min-height:40px!important;
+  padding:0 16px!important;
+  border:1px solid rgba(255,255,255,.2)!important;
+  border-radius:999px!important;
+  background:linear-gradient(105deg,#9b83ff,#eee7ff 55%,#ffad62)!important;
+  color:#211a32!important;
+  box-shadow:0 5px 15px rgba(0,0,0,.17),inset 0 1px 0 rgba(255,255,255,.5)!important;
+  font-size:.88rem!important;
+  font-weight:800!important;
+}
+body .workspace-shell .parent-dashboard .parent-pickup-form{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:14px!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  margin:16px 0!important;
+  padding:clamp(14px,3vw,20px)!important;
+  border:1px solid rgba(255,255,255,.18)!important;
+  border-radius:18px!important;
+  background:linear-gradient(150deg,rgba(18,17,27,.72),rgba(34,31,44,.76))!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.07)!important;
+}
+body .workspace-shell .parent-dashboard .parent-pickup-form *,
+body .workspace-shell .parent-dashboard .parent-pickup-form *::before,
+body .workspace-shell .parent-dashboard .parent-pickup-form *::after{
+  box-sizing:border-box!important;
+}
+body .workspace-shell .parent-dashboard .parent-pickup-form>label{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:7px!important;
+  width:100%!important;
+  min-width:0!important;
+  color:#f7f5ff!important;
+  font-size:.9rem!important;
+  font-weight:700!important;
+  line-height:1.4!important;
+}
+body .workspace-shell .parent-dashboard .parent-pickup-form label>span{
+  color:rgba(240,236,255,.72)!important;
+}
+body .workspace-shell .parent-dashboard .parent-pickup-form input:not([type=file]),
+body .workspace-shell .parent-dashboard .parent-pickup-form select{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  min-height:48px!important;
+  margin:0!important;
+  padding:11px 13px!important;
+  border:1px solid rgba(255,255,255,.22)!important;
+  border-radius:12px!important;
+  outline:none!important;
+  background:rgba(255,255,255,.96)!important;
+  color:#242033!important;
+  font:600 15px/1.35 inherit!important;
+  box-shadow:0 2px 7px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.8)!important;
+}
+body .workspace-shell .parent-dashboard .parent-pickup-form input::placeholder{
+  color:#777484!important;
+  opacity:1!important;
+}
+body .workspace-shell .parent-dashboard .parent-pickup-form input:focus,
+body .workspace-shell .parent-dashboard .parent-pickup-form select:focus{
+  border-color:#b9a7ff!important;
+  box-shadow:0 0 0 3px rgba(166,143,255,.2)!important;
+}
+body .workspace-shell .parent-dashboard .parent-pickup-form .parent-photo-upload{
+  gap:8px!important;
+}
+body .workspace-shell .parent-dashboard .parent-pickup-form .parent-photo-drop{
+  display:flex!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  align-items:center!important;
+  gap:12px!important;
+  padding:13px!important;
+  border:1px dashed rgba(210,199,255,.5)!important;
+  border-radius:14px!important;
+  background:rgba(255,255,255,.07)!important;
+  color:#f7f5ff!important;
+  overflow-wrap:anywhere!important;
+}
+body .workspace-shell .parent-dashboard .parent-pickup-form .parent-photo-drop>span{
+  min-width:0!important;
+  color:#f7f5ff!important;
+  font-size:.83rem!important;
+  line-height:1.45!important;
+}
+body .workspace-shell .parent-dashboard .parent-pickup-form .parent-photo-drop input{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  color:#f7f5ff!important;
+}
+body .workspace-shell .parent-dashboard .parent-pickup-form .parent-pickup-submit{
+  width:100%!important;
+  min-height:46px!important;
+  border-radius:999px!important;
+  color:#211a32!important;
+  background:linear-gradient(105deg,#9b83ff,#eee7ff 55%,#ffad62)!important;
+  box-shadow:0 6px 16px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.55)!important;
+  font-weight:800!important;
+}
+body .workspace-shell .parent-dashboard .parent-pickup-form .parent-pickup-note{
+  color:rgba(244,241,255,.75)!important;
+  line-height:1.5!important;
+}
+body .workspace-shell .workspace-topbar.parent-workspace-topbar{
+  padding:6px 9px!important;
+  border-radius:14px!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+body .workspace-shell .workspace-topbar.parent-workspace-topbar .workspace-topbar-main{
+  min-height:38px!important;
+  align-items:center!important;
+}
+body .workspace-shell .workspace-topbar.parent-workspace-topbar .account-actions{
+  align-items:center!important;
+}
+body .workspace-shell .workspace-topbar.parent-workspace-topbar .account-actions .sign-out-button{
+  min-width:0!important;
+  width:auto!important;
+  min-height:34px!important;
+  padding:0 9px!important;
+  gap:5px!important;
+  border-radius:10px!important;
+  border:1px solid rgba(255,255,255,.17)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.045))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07)!important;
+  color:#fff!important;
+}
+body .workspace-shell .workspace-topbar.parent-workspace-topbar .account-actions .sign-out-button strong{
+  font-size:9px!important;
+  letter-spacing:.035em!important;
+}
+@media(max-width:640px){
+  body .workspace-shell .parent-dashboard .parent-pickup-heading{
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    gap:12px!important;
+  }
+  body .workspace-shell .parent-dashboard .parent-pickup-add{
+    align-self:flex-start!important;
+    width:auto!important;
+    min-width:116px!important;
+    min-height:38px!important;
+  }
+  body .workspace-shell .parent-dashboard .parent-pickup-form{
+    padding:14px!important;
+    gap:12px!important;
+  }
+  body .workspace-shell .parent-dashboard .parent-pickup-form input:not([type=file]),
+  body .workspace-shell .parent-dashboard .parent-pickup-form select{
+    min-height:46px!important;
+    font-size:16px!important;
+  }
+  body .workspace-shell .workspace-topbar.parent-workspace-topbar{
+    padding:5px 7px!important;
+  }
+  body .workspace-shell .workspace-topbar.parent-workspace-topbar .account-actions .sign-out-button{
+    min-height:32px!important;
+    padding:0 7px!important;
+    border-radius:9px!important;
+  }
+}
