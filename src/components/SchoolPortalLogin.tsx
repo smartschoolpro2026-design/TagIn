@@ -52,6 +52,7 @@ export function SchoolPortalLogin({ client, slug, theme, onToggleTheme }: Props)
 
   const initials = school?.name.split(/\\s+/).filter(Boolean).slice(0, 2).map(word => word[0]).join('').toUpperCase() || 'S';
   return <main className="school-portal-shell">
+    <ThemeToggle theme={theme} onToggle={onToggleTheme} />
     <section className="school-portal-card">
       {loading ? <div className="school-portal-loading">Loading school portal…</div> : school ? <>
         <header className="school-portal-identity">
