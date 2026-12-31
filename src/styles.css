@@ -3477,3 +3477,84 @@ body .workspace-shell .workspace-topbar .workspace-topbar-section{
   .parent-dashboard .parent-welcome { padding:18px!important; }
   .teacher-workspace .teacher-scan-card { padding:17px!important; }
 }
+
+/* Dashboard corrections based on the actual mobile recording. */
+body .workspace-shell .parent-dashboard {
+ width:100%;min-width:0;box-sizing:border-box;color:#f8f7ff!important;
+ background:radial-gradient(ellipse at 8% 0%,rgba(103,84,211,.28),transparent 42%),radial-gradient(ellipse at 96% 24%,rgba(167,103,78,.15),transparent 38%),linear-gradient(150deg,#211c35 0%,#17151e 55%,#101015 100%)!important;
+}
+body .workspace-shell .parent-dashboard .parent-welcome,
+body .workspace-shell .parent-dashboard .parent-school-strip,
+body .workspace-shell .parent-dashboard .parent-child-panel,
+body .workspace-shell .parent-dashboard .parent-transport-updates,
+body .workspace-shell .parent-dashboard .parent-pickup-section,
+body .workspace-shell .parent-dashboard .parent-menu-section {
+ color:#f8f7ff!important;background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.055))!important;border:1px solid rgba(255,255,255,.19)!important;
+}
+body .workspace-shell .parent-dashboard .parent-welcome h1,
+body .workspace-shell .parent-dashboard .parent-welcome p,
+body .workspace-shell .parent-dashboard .parent-school-strip strong,
+body .workspace-shell .parent-dashboard .parent-school-strip small,
+body .workspace-shell .parent-dashboard .parent-child-panel h2,
+body .workspace-shell .parent-dashboard .parent-child-panel p,
+body .workspace-shell .parent-dashboard .parent-child-panel strong,
+body .workspace-shell .parent-dashboard .parent-child-panel span,
+body .workspace-shell .parent-dashboard .parent-pickup-section h2,
+body .workspace-shell .parent-dashboard .parent-pickup-section p,
+body .workspace-shell .parent-dashboard .parent-pickup-section small,
+body .workspace-shell .parent-dashboard .parent-pickup-section strong,
+body .workspace-shell .parent-dashboard .parent-menu-section h2,
+body .workspace-shell .parent-dashboard .parent-menu-section p,
+body .workspace-shell .parent-dashboard .parent-transport-updates h2,
+body .workspace-shell .parent-dashboard .parent-transport-updates p,
+body .workspace-shell .parent-dashboard .parent-transport-updates small,
+body .workspace-shell .parent-dashboard .parent-transport-updates strong {color:#f8f7ff!important;}
+body .workspace-shell .parent-dashboard .eyebrow {color:#d6ceff!important;}
+body .workspace-shell .parent-dashboard .parent-qr-panel {display:flex!important;flex-wrap:wrap;align-items:center;min-width:0;width:100%;box-sizing:border-box;overflow:hidden;background:rgba(10,10,16,.42)!important;}
+body .workspace-shell .parent-dashboard .parent-qr-display {width:230px!important;max-width:100%!important;min-width:0!important;flex:0 1 230px!important;aspect-ratio:1/1;min-height:0!important;height:auto!important;box-sizing:border-box;overflow:hidden;display:grid!important;place-items:center!important;padding:10px!important;margin:0 auto!important;}
+body .workspace-shell .parent-dashboard .parent-qr-code {width:100%!important;max-width:200px!important;min-width:0!important;display:grid!important;place-items:center!important;overflow:hidden;}
+body .workspace-shell .parent-dashboard .parent-qr-code canvas,
+body .workspace-shell .parent-dashboard .parent-qr-code img {display:block!important;width:100%!important;max-width:200px!important;height:auto!important;aspect-ratio:1/1;object-fit:contain;}
+body .workspace-shell .parent-dashboard .parent-qr-panel>div:last-child {flex:1 1 180px;min-width:0;overflow-wrap:anywhere;}
+body .workspace-shell .parent-dashboard .parent-pickup-person {display:flex;align-items:center;flex-wrap:wrap;gap:12px;min-width:0;padding:14px!important;background:rgba(10,10,16,.34)!important;border:1px solid rgba(255,255,255,.16)!important;}
+body .workspace-shell .parent-dashboard .parent-pickup-person>img,
+body .workspace-shell .parent-dashboard .parent-pickup-avatar {width:48px!important;height:48px!important;flex:0 0 48px;object-fit:cover;border-radius:14px;}
+body .workspace-shell .parent-dashboard .parent-pickup-person>div {flex:1 1 130px;min-width:0;}
+body .workspace-shell .parent-dashboard .parent-pickup-status {min-height:34px!important;padding:7px 12px!important;color:#f8f7ff!important;background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:999px!important;}
+body .workspace-shell .parent-dashboard .parent-menu-item {width:100%;min-width:0;min-height:68px!important;display:flex!important;align-items:center;gap:13px;padding:14px 16px!important;text-align:left;color:#fff!important;background:rgba(255,255,255,.085)!important;border:1px solid rgba(255,255,255,.17)!important;border-radius:18px!important;}
+body .workspace-shell .parent-dashboard .parent-menu-item strong,
+body .workspace-shell .parent-dashboard .parent-menu-item small {display:block;color:#fff!important;}
+body .workspace-shell .parent-dashboard .parent-menu-copy {flex:1;min-width:0;overflow-wrap:anywhere;}
+body .workspace-shell .parent-dashboard .parent-menu-icon,
+body .workspace-shell .parent-dashboard .parent-menu-arrow {color:#d8d0ff!important;}
+body .workspace-shell .parent-dashboard .parent-transport-row {color:#fff!important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.15)!important;}
+body .workspace-shell .parent-dashboard .parent-pickup-add,
+body .workspace-shell .parent-dashboard .parent-pickup-submit {color:#191528!important;background:linear-gradient(100deg,#9a82ff,#f5edff 52%,#ff9e43)!important;border:0!important;border-radius:999px!important;}
+body .workspace-shell .workspace-topbar.parent-workspace-topbar {color:#fff!important;background:rgba(24,22,32,.96)!important;border-bottom:1px solid rgba(255,255,255,.15)!important;box-shadow:0 8px 26px rgba(0,0,0,.22)!important;}
+body .workspace-shell .workspace-topbar.parent-workspace-topbar .workspace-school-name,
+body .workspace-shell .workspace-topbar.parent-workspace-topbar .secondary-button,
+body .workspace-shell .workspace-topbar.parent-workspace-topbar .sign-out-button {color:#fff!important;}
+body .workspace-shell .workspace-topbar.parent-workspace-topbar .secondary-button,
+body .workspace-shell .workspace-topbar.parent-workspace-topbar .sign-out-button {background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,255,255,.19)!important;}
+body .workspace-shell .teacher-workspace {width:100%;min-width:0;box-sizing:border-box;color:#f8f7ff!important;background:radial-gradient(ellipse at 8% 0%,rgba(103,84,211,.28),transparent 42%),radial-gradient(ellipse at 96% 24%,rgba(167,103,78,.15),transparent 38%),linear-gradient(150deg,#211c35 0%,#17151e 55%,#101015 100%)!important;}
+body .workspace-shell .teacher-workspace h1,
+body .workspace-shell .teacher-workspace h2,
+body .workspace-shell .teacher-workspace p,
+body .workspace-shell .teacher-workspace span,
+body .workspace-shell .teacher-workspace small,
+body .workspace-shell .teacher-workspace strong {color:#f8f7ff!important;}
+body .workspace-shell .teacher-workspace .eyebrow {color:#d6ceff!important;}
+body .workspace-shell .teacher-workspace .teacher-class-tabs button {color:#f8f7ff!important;background:rgba(255,255,255,.09)!important;border:1px solid rgba(255,255,255,.18)!important;}
+body .workspace-shell .teacher-workspace .teacher-class-tabs button.active {color:#191528!important;background:linear-gradient(100deg,#9a82ff,#f5edff,#ff9e43)!important;}
+@media(max-width:640px) {
+ body .workspace-shell .parent-dashboard {padding:12px!important;gap:14px!important;}
+ body .workspace-shell .parent-dashboard .parent-qr-panel {flex-direction:column!important;align-items:center!important;}
+ body .workspace-shell .parent-dashboard .parent-qr-display {width:100%!important;max-width:220px!important;flex:0 1 auto!important;}
+ body .workspace-shell .parent-dashboard .parent-qr-panel>div:last-child {width:100%;text-align:left;}
+ body .workspace-shell .parent-dashboard .parent-pickup-heading {display:flex;flex-direction:column;align-items:stretch;gap:14px;}
+ body .workspace-shell .parent-dashboard .parent-pickup-add {align-self:flex-start;min-height:44px;padding:0 20px!important;}
+ body .workspace-shell .parent-dashboard .parent-pickup-person {align-items:flex-start;}
+ body .workspace-shell .parent-dashboard .parent-pickup-person>div {flex-basis:calc(100% - 64px);}
+ body .workspace-shell .parent-dashboard .parent-pickup-status {margin-left:0;}
+ body .workspace-shell .teacher-workspace {padding:12px!important;gap:14px!important;}
+}

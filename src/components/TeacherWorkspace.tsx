@@ -119,18 +119,20 @@ export function TeacherWorkspace({ client, schoolId, schoolName, membershipId, o
     <div className="teacher-workspace-heading">
       <div>
         <button className="back-link" type="button" onClick={onBack}><ArrowLeft size={16}/> Back to dashboard</button>
-        <p className="eyebrow">TEACHING WORKSPACE · {schoolName}</p>
-        <h1>My classes</h1>
-        <p className="muted">Your assigned class registers and today’s gate attendance update automatically as students arrive and leave.</p>
+        <p className="eyebrow">SCHOOL WORKSPACE</p>
+        <h1>Welcome, Teacher.</h1>
+        <p className="muted">{schoolName} · Your assigned classes and live student attendance.</p>
       </div>
       <button className="secondary-button" type="button" onClick={() => void load()} disabled={loading}><RefreshCw size={15}/> Refresh</button>
     </div>
-    <section className="teacher-scan-card"><span className="teacher-scan-icon"><QrCode size={23}/></span><div><h2>Scan student QR</h2><p>Record student arrival, verify departure and confirm authorised pickup.</p><button type="button" className="teacher-scan-action" onClick={onOpenScanner}>Open scanner</button></div></section>\n    {error && <p className="form-error" role="alert">{error}</p>}
+    <section className="teacher-scan-card"><span className="teacher-scan-icon"><QrCode size={23}/></span><div><h2>Scan student QR</h2><p>Record student arrival, verify departure and confirm authorised pickup.</p><button type="button" className="teacher-scan-action" onClick={onOpenScanner}>Open scanner</button></div></section>
+    {error && <p className="form-error" role="alert">{error}</p>}
     {notice && <p className="student-notice" role="status">{notice}</p>}
     {loading ? <p className="empty-state">Loading your class registers…</p> : classes.length === 0 ? (
       <div className="teacher-empty"><BookOpen size={30}/><h2>No class assigned yet</h2><p>Ask your School Admin to create a class and assign it to your teacher account. Once assigned, it will appear here automatically.</p></div>
     ) : <>
-      <div className="teacher-section-label">Class Teacher Workspace</div>\n      <div className="teacher-class-summary"><article><span>Assigned classes</span><strong>{classes.length}</strong></article><article><span>Students in your classes</span><strong>{students.filter(item => item.active).length}</strong></article></div>
+      <div className="teacher-section-label">Class Teacher Workspace</div>
+      <div className="teacher-class-summary"><article><span>Assigned classes</span><strong>{classes.length}</strong></article><article><span>Students in your classes</span><strong>{students.filter(item => item.active).length}</strong></article></div>
       <div className="teacher-class-tabs">{classes.map(item => <button type="button" key={item.id} className={selectedClassId === item.id ? 'active' : ''} onClick={() => setSelectedClassId(item.id)}>{item.class_name}{item.level ? ' · ' + item.level : ''}<span>{students.filter(s => s.class_id === item.id).length}</span></button>)}</div>
       {selectedClass && <section className="teacher-register-panel">
         <div className="teacher-register-heading"><div><p className="eyebrow">CLASS REGISTER</p><h2>{selectedClass.class_name}{selectedClass.level ? ' · ' + selectedClass.level : ''}</h2><p className="muted">{visibleStudents.length} students · {todayPresentCount} currently present today · Attendance syncs live from the gate</p></div><button className="primary-button" type="button" onClick={() => { setShowForm(v => !v); setError(''); setNotice(''); }}><Plus size={16}/>{showForm ? 'Close' : 'Add student'}</button></div>
