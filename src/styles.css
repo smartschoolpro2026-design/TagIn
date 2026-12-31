@@ -2928,3 +2928,12 @@ body .workspace-shell .workspace-topbar .workspace-topbar-section{
   background-image: linear-gradient(100deg, #5146c8 0%, #7650c8 52%, #b65d2e 100%) !important;
   -webkit-text-fill-color: transparent;
 }
+
+
+/* Keep the school identity readable on the light portal login card. */
+.school-portal-shell .school-portal-identity h1 {
+  color: #26324a !important;
+  -webkit-text-fill-color: #26324a !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
