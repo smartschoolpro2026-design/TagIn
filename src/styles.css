@@ -3474,3 +3474,37 @@ body .workspace-shell .workspace-topbar .workspace-topbar-section{
     align-items: start;
   }
 }
+
+
+/* Landing-page frame clarity: use crisp, visible boundaries instead of oversized rounded cards. */
+.public-site .public-preview,
+.public-site .preview-window,
+.public-site .preview-cards article,
+.public-site .preview-float,
+.public-site .public-feature-grid article,
+.public-site .public-security {
+  border: 1px solid #c9d2e5 !important;
+  border-radius: 6px !important;
+}
+.public-site .public-preview {
+  border-width: 2px !important;
+  border-color: #b9c5df !important;
+}
+.public-site .preview-window {
+  border-color: #c7d0e4 !important;
+}
+.public-site .preview-cards article {
+  border-color: #d5dbea !important;
+}
+.public-site .preview-float {
+  right: 10px !important;
+}
+.public-site .public-feature-grid article {
+  box-shadow: 0 2px 8px rgba(35, 42, 83, .06) !important;
+}
+.public-site .public-feature-grid article:hover {
+  transform: translateY(-2px);
+}
+.public-site .public-security {
+  border-color: #c9d2e5 !important;
+}
