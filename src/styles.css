@@ -2899,3 +2899,63 @@ body .workspace-shell .workspace-topbar .workspace-topbar-section{
     border-radius: 18px;
   }
 }
+
+
+/* Contrast correction for the public landing page and school portal login.
+   Keep the premium dark/glass direction while making supporting copy readable. */
+.public-site .public-kicker {
+  color: #c8c2ff;
+}
+.public-site .public-proof span {
+  color: #bdb7ff;
+}
+.public-site .public-footer > span {
+  color: #dedbed;
+}
+.public-site .public-feature-grid article > span,
+.public-site .public-feature-grid article > span * {
+  color: #c5beff;
+}
+.public-site .public-hero-copy > p,
+.public-site .public-section-heading > p,
+.public-site .public-proof p,
+.public-site .public-feature-grid p,
+.public-site .public-school-band p,
+.public-site .public-security p {
+  color: #e7e4f2;
+}
+.public-site .public-trust-line,
+.public-site .public-trust-line * {
+  color: #f0edff;
+}
+.public-site h1 em,
+.public-site h2 em {
+  background-image: linear-gradient(100deg, #d7d2ff 0%, #ffffff 48%, #ffd0a5 100%);
+}
+.school-portal-shell .school-portal-card {
+  background: rgba(19, 18, 30, .88);
+}
+.school-portal-shell .school-portal-card h1,
+.school-portal-shell .school-portal-card h2,
+.school-portal-shell .school-portal-card p,
+.school-portal-shell .school-portal-card label,
+.school-portal-shell .school-portal-card small,
+.school-portal-shell .school-portal-card strong,
+.school-portal-shell .school-portal-loading {
+  color: #ffffff;
+}
+.school-portal-shell .school-portal-remember,
+.school-portal-shell .school-portal-remember span,
+.school-portal-shell .school-portal-forgot,
+.school-portal-shell .school-portal-footer,
+.school-portal-shell .school-portal-footer * {
+  color: #eeeafd;
+}
+.school-portal-shell .school-portal-form > input::placeholder,
+.school-portal-shell .school-portal-password input::placeholder {
+  color: #626477;
+  opacity: 1;
+}
+.school-portal-shell .school-portal-password button {
+  color: #4b3f9d;
+}
