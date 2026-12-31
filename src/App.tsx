@@ -225,7 +225,7 @@ export default function App() {
       return;
     }
     window.history.pushState({ taginNavigation: true, view: currentView, adminRoute: isAdminRoute }, '', navigationUrl);
-  }, [currentView]);
+  }, [currentView, isAdminRoute]);
 
   useEffect(() => {
     const handleBack = (event: PopStateEvent) => {
