@@ -3350,31 +3350,3 @@ body .workspace-shell .workspace-topbar .workspace-topbar-section{
  .parent-pickup-form .parent-photo-drop{padding:10px}
 }
 
-
-/* Make the live demo a clear, unmistakable second action on the public landing page. */
-.public-site .public-hero-actions{flex-wrap:wrap}
-.public-site .public-demo-button{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:12px;
-  min-height:48px;
-  padding:13px 18px;
-  border:2px solid #1d513e;
-  border-radius:9px;
-  background:#fff;
-  color:#1d513e !important;
-  font-size:13px;
-  font-weight:850;
-  line-height:1.25;
-  text-decoration:none;
-  box-shadow:0 5px 16px rgba(29,81,62,.12);
-}
-.public-site .public-demo-button *{color:#1d513e !important}
-.public-site .public-demo-button:hover{background:#edf6ef;box-shadow:0 7px 20px rgba(29,81,62,.18)}
-.public-site .public-demo-button:focus-visible{outline:3px solid #78a98a;outline-offset:3px}
-@media(max-width:700px){
-  .public-site .public-hero-actions{align-items:stretch;flex-direction:column;gap:13px}
-  .public-site .public-hero-actions .public-primary,
-  .public-site .public-hero-actions .public-demo-button{width:100%;min-height:52px}
-}
