@@ -3508,3 +3508,62 @@ body .workspace-shell .workspace-topbar .workspace-topbar-section{
 .public-site .public-security {
   border-color: #c9d2e5 !important;
 }
+
+
+/* Mobile landing-page containment: prevent frames and their contents from exceeding the viewport. */
+.public-site,
+.public-site *,
+.public-site *::before,
+.public-site *::after {
+  box-sizing: border-box;
+}
+@media (max-width: 700px) {
+  .public-site {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  .public-site .public-security {
+    width: calc(100% - 36px);
+    max-width: 1140px;
+    min-width: 0;
+    margin: 36px auto;
+    padding: 24px;
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .public-site .public-security-icon {
+    width: 58px;
+    min-width: 0;
+  }
+  .public-site .public-security > div:nth-child(2) {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .public-site .public-security h2,
+  .public-site .public-security p {
+    width: 100%;
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+  .public-site .public-security .public-primary {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .public-site .public-preview,
+  .public-site .preview-window,
+  .public-site .public-feature-grid article,
+  .public-site .public-school-band,
+  .public-site .public-role-list {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .public-site .preview-float {
+    right: 8px !important;
+    max-width: calc(100% - 16px);
+  }
+}
