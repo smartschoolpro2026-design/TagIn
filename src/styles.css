@@ -2937,3 +2937,262 @@ body .workspace-shell .workspace-topbar .workspace-topbar-section{
   opacity: 1 !important;
   text-shadow: 0 1px 2px rgba(0,0,0,.18) !important;
 }
+
+
+/* Full school portal login redesign — follow the approved dark-glass reference.
+   Scoped only to the unauthenticated school login route. */
+.school-portal-shell{
+  box-sizing:border-box!important;
+  min-height:100svh!important;
+  width:100%!important;
+  display:grid!important;
+  place-items:center!important;
+  padding:clamp(24px,6vh,64px) 18px 150px!important;
+  color:#f7f5ff!important;
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(104,91,220,.72) 0%,rgba(104,91,220,0) 43%),
+    radial-gradient(ellipse at 92% 24%,rgba(156,105,105,.26) 0%,rgba(156,105,105,0) 42%),
+    radial-gradient(ellipse at 50% 100%,rgba(46,38,80,.32) 0%,rgba(16,14,24,0) 52%),
+    linear-gradient(145deg,#28213f 0%,#17151e 56%,#09090d 100%)!important;
+}
+.school-portal-shell .school-portal-card{
+  box-sizing:border-box!important;
+  width:min(100%,640px)!important;
+  padding:clamp(34px,6vw,54px) clamp(24px,5vw,40px) 42px!important;
+  border:1px solid rgba(255,255,255,.24)!important;
+  border-radius:clamp(26px,5vw,42px)!important;
+  color:#f8f6ff!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.075))!important;
+  -webkit-backdrop-filter:blur(26px)!important;
+  backdrop-filter:blur(26px)!important;
+  box-shadow:0 28px 90px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.10)!important;
+}
+.school-portal-shell .school-portal-identity{
+  display:grid!important;
+  justify-items:center!important;
+  text-align:center!important;
+  gap:0!important;
+  margin:0 0 48px!important;
+}
+.school-portal-shell .school-portal-logo,
+.school-portal-shell .school-portal-logo-image{
+  width:clamp(88px,17vw,124px)!important;
+  height:clamp(88px,17vw,124px)!important;
+  margin:0 0 27px!important;
+  flex:0 0 auto!important;
+  border:1px solid rgba(255,255,255,.36)!important;
+  border-radius:50%!important;
+  object-fit:cover!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.18)!important;
+}
+.school-portal-shell .school-portal-logo{
+  display:grid!important;
+  place-items:center!important;
+  background:#fff6d9!important;
+  color:#654718!important;
+  font-size:clamp(28px,5vw,38px)!important;
+}
+.school-portal-shell .school-portal-identity h1{
+  margin:0!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font:800 clamp(27px,4.6vw,38px)/1.2 Manrope,sans-serif!important;
+  letter-spacing:-.025em!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.22)!important;
+}
+.school-portal-shell .school-portal-form{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:12px!important;
+}
+.school-portal-shell .school-portal-form>label:not(.school-portal-remember){
+  margin:12px 0 2px!important;
+  color:#fff!important;
+  font-size:clamp(14px,2vw,17px)!important;
+  font-weight:750!important;
+}
+.school-portal-shell .school-portal-form>input,
+.school-portal-shell .school-portal-password{
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  height:clamp(58px,8vw,72px)!important;
+  border:1px solid rgba(255,255,255,.2)!important;
+  border-radius:999px!important;
+  background:#fff!important;
+  box-shadow:none!important;
+}
+.school-portal-shell .school-portal-form>input{
+  padding:0 24px!important;
+  color:#242337!important;
+  font-size:clamp(16px,2.2vw,19px)!important;
+}
+.school-portal-shell .school-portal-form>input::placeholder,
+.school-portal-shell .school-portal-password input::placeholder{
+  color:#9299a8!important;
+  opacity:1!important;
+}
+.school-portal-shell .school-portal-password{
+  display:flex!important;
+  align-items:center!important;
+  overflow:hidden!important;
+  padding:0 8px 0 22px!important;
+}
+.school-portal-shell .school-portal-password input{
+  box-sizing:border-box!important;
+  flex:1 1 auto!important;
+  width:100%!important;
+  min-width:0!important;
+  height:100%!important;
+  padding:0 4px!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  background:transparent!important;
+  color:#242337!important;
+  font-size:clamp(16px,2.2vw,19px)!important;
+  box-shadow:none!important;
+}
+.school-portal-shell .school-portal-password button{
+  display:grid!important;
+  place-items:center!important;
+  width:48px!important;
+  height:48px!important;
+  flex:0 0 48px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:50%!important;
+  background:transparent!important;
+  color:#5146a5!important;
+}
+.school-portal-shell .school-portal-password button svg{width:21px!important;height:21px!important}
+.school-portal-shell .school-portal-remember{
+  display:flex!important;
+  align-items:center!important;
+  gap:12px!important;
+  margin:12px 4px 18px!important;
+  color:#f8f6ff!important;
+  font-size:clamp(14px,2vw,17px)!important;
+  font-weight:650!important;
+}
+.school-portal-shell .school-portal-remember span{color:#f8f6ff!important}
+.school-portal-shell .school-portal-remember input{
+  width:25px!important;
+  height:25px!important;
+  flex:0 0 25px!important;
+  margin:0!important;
+  accent-color:#a99cff!important;
+}
+.school-portal-shell .school-portal-submit{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:16px!important;
+  width:100%!important;
+  min-height:clamp(64px,8vw,76px)!important;
+  margin:8px 0 12px!important;
+  border:0!important;
+  border-radius:999px!important;
+  background:linear-gradient(100deg,#9a82ff 0%,#f7efff 52%,#ff9e43 100%)!important;
+  color:#171528!important;
+  box-shadow:none!important;
+  font-size:clamp(16px,2.2vw,19px)!important;
+  font-weight:850!important;
+  letter-spacing:.01em!important;
+}
+.school-portal-shell .school-portal-submit *,
+.school-portal-shell .school-portal-submit svg{color:#171528!important}
+.school-portal-shell .school-portal-submit:disabled{opacity:.72!important}
+.school-portal-shell .school-portal-forgot{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:8px!important;
+  margin:20px 0 0!important;
+  color:#e7e3f1!important;
+  font-size:clamp(13px,1.9vw,16px)!important;
+  text-align:center!important;
+}
+.school-portal-shell .school-portal-card .forgot-password-link{
+  padding:0!important;
+  color:#c9bfff!important;
+  font-weight:750!important;
+  text-decoration:underline!important;
+  text-underline-offset:4px!important;
+}
+.school-portal-shell .school-portal-footer{
+  display:grid!important;
+  gap:7px!important;
+  margin:38px 0 0!important;
+  padding:25px 0 0!important;
+  border-top:2px solid rgba(255,255,255,.7)!important;
+  color:#d8d4e4!important;
+  text-align:center!important;
+}
+.school-portal-shell .school-portal-footer strong{
+  color:#fff!important;
+  font-size:clamp(15px,2vw,18px)!important;
+  font-weight:800!important;
+}
+.school-portal-shell .school-portal-footer span{
+  color:#d8d4e4!important;
+  font-size:clamp(12px,1.8vw,15px)!important;
+}
+.school-portal-shell .school-portal-error{
+  color:#ffe5e5!important;
+  background:rgba(125,20,35,.32)!important;
+  border:1px solid rgba(255,170,180,.42)!important;
+  border-radius:12px!important;
+}
+.school-portal-shell .school-portal-loading{color:#fff!important}
+.school-portal-shell .school-portal-form>input:focus,
+.school-portal-shell .school-portal-password:focus-within{
+  border-color:#b8aaff!important;
+  box-shadow:0 0 0 3px rgba(184,170,255,.22)!important;
+}
+.school-portal-shell~.tagin-install-banner,
+.tagin-install-banner{
+  z-index:1500!important;
+  width:min(650px,calc(100% - 28px))!important;
+  gap:14px!important;
+  padding:16px 18px!important;
+  border:1px solid #e3e8e4!important;
+  border-radius:18px!important;
+  background:#fff!important;
+  box-shadow:0 10px 34px rgba(0,0,0,.22)!important;
+}
+.tagin-install-copy strong{color:#214536!important;font-size:16px!important}
+.tagin-install-copy span{color:#68776f!important;font-size:13px!important;line-height:1.5!important}
+.tagin-install-actions button:first-child{
+  min-height:48px!important;
+  padding:0 17px!important;
+  border:0!important;
+  border-radius:12px!important;
+  background:#174f3d!important;
+  color:#fff!important;
+  font-size:14px!important;
+  font-weight:800!important;
+}
+.tagin-install-actions .tagin-install-dismiss{
+  width:42px!important;
+  height:42px!important;
+  border:1px solid #e2e9e1!important;
+  border-radius:12px!important;
+  background:#fff!important;
+  color:#65736c!important;
+  font-size:22px!important;
+}
+@media(max-width:600px){
+  .school-portal-shell{padding:28px 16px 150px!important}
+  .school-portal-shell .school-portal-card{padding:34px 22px 30px!important}
+  .school-portal-shell .school-portal-identity{margin-bottom:34px!important}
+  .school-portal-shell .school-portal-logo,
+  .school-portal-shell .school-portal-logo-image{margin-bottom:22px!important}
+  .school-portal-shell .school-portal-footer{margin-top:30px!important;padding-top:20px!important}
+  .tagin-install-banner{align-items:center!important;padding:13px!important}
+  .tagin-install-copy span{max-width:none!important;font-size:11px!important}
+  .tagin-install-copy strong{font-size:14px!important}
+  .tagin-install-actions button:first-child{min-height:42px!important;padding:0 11px!important;font-size:12px!important}
+  .tagin-install-actions .tagin-install-dismiss{width:36px!important;height:36px!important}
+}
