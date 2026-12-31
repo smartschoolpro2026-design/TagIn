@@ -3877,3 +3877,25 @@ body .workspace-shell .workspace-topbar .workspace-topbar-section{
     height: 44px;
   }
 }
+
+
+/* Public landing page additions: compact sections with generous spacing. */
+.public-demo-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800}
+.public-how,.public-benefits{width:min(1140px,calc(100% - 60px));margin:72px auto}
+.public-how-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.public-how-grid article,.public-benefit-grid article{padding:22px 20px;border:1px solid #e2eae0;border-radius:12px;background:#fff}
+.public-how-grid article>span{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;background:#edf6ed;color:#3c8057;font-size:11px;font-weight:900}
+.public-how-grid h3,.public-benefit-grid h3{margin:15px 0 7px;color:#294b3c;font-size:15px}
+.public-how-grid p,.public-benefit-grid p{margin:0;color:#718378;font-size:12px;line-height:1.75}
+.public-live-demo{width:min(1140px,calc(100% - 60px));margin:72px auto;padding:32px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:36px;align-items:center;border:1px solid #e2eae0;border-radius:16px;background:#fff}
+.public-live-demo h2{margin:12px 0;color:#1b4033;font-size:clamp(28px,3.5vw,38px);line-height:1.15;letter-spacing:-1px}
+.public-live-demo h2 em{font-style:normal;color:#4a9166}
+.public-live-demo-copy p{max-width:420px;color:#718378;font-size:13px;line-height:1.8}
+.public-video-placeholder{min-height:205px;padding:25px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:1px dashed #cbd9ce;border-radius:12px;background:linear-gradient(135deg,#f3f7f1,#edf4ef);text-align:center}
+.public-video-play{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#1d513e;color:#fff;transform:rotate(-45deg)}
+.public-video-placeholder strong{color:#294b3c;font-size:14px}
+.public-video-placeholder small{color:#718378;font-size:11px}
+.public-benefit-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.public-benefit-grid article{padding:19px 17px}
+@media(max-width:800px){.public-benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.public-live-demo{grid-template-columns:1fr;gap:18px}}
+@media(max-width:700px){.public-how,.public-benefits,.public-live-demo{width:calc(100% - 40px);margin:48px auto}.public-how-grid{grid-template-columns:1fr;gap:10px}.public-how-grid article{padding:18px}.public-benefit-grid{grid-template-columns:1fr 1fr;gap:9px}.public-benefit-grid article{padding:16px 13px}.public-benefit-grid h3{font-size:13px}.public-live-demo{padding:22px}.public-video-placeholder{min-height:170px}.public-hero-actions{flex-wrap:wrap;gap:14px}}
