@@ -3196,3 +3196,30 @@ body .workspace-shell .workspace-topbar .workspace-topbar-section{
   .tagin-install-actions button:first-child{min-height:42px!important;padding:0 11px!important;font-size:12px!important}
   .tagin-install-actions .tagin-install-dismiss{width:36px!important;height:36px!important}
 }
+
+/* Mobile school-login scroll fix: avoid vertically centering an over-height
+   grid item, which can make the login card feel like it shifts while scrolling.
+   Keep the page as the only scroll container and let the card size naturally. */
+@media (max-width: 600px) {
+  .school-portal-shell {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    min-height: 100svh !important;
+    height: auto !important;
+    padding: 22px 16px 28px !important;
+    overflow: visible !important;
+    overscroll-behavior-y: auto !important;
+  }
+  .school-portal-shell .school-portal-card {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-height: none !important;
+    margin: 0 auto !important;
+    overflow: visible !important;
+  }
+  .school-portal-shell .school-portal-identity {
+    margin-bottom: 26px !important;
+  }
+}
