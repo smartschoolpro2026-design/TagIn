@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { ArrowLeft, BookOpen, Plus, Users, RefreshCw } from 'lucide-react';
+import { ArrowLeft, BookOpen, Plus, Users, RefreshCw, QrCode } from 'lucide-react';
 
 type SchoolClass = { id: string; class_name: string; level: string };
 type Student = { id: string; full_name: string; class_id: string; class_name: string | null; level: string | null; active: boolean; created_at: string };
 type AttendanceEvent = { id: string; student_id: string; event_type: 'check_in' | 'check_out'; created_at: string };
-type Props = { client: SupabaseClient; schoolId: string; schoolName: string; membershipId: string; onBack: () => void };
+type Props = { client: SupabaseClient; schoolId: string; schoolName: string; membershipId: string; onBack: () => void; onOpenScanner: () => void };
 
-export function TeacherWorkspace({ client, schoolId, schoolName, membershipId, onBack }: Props) {
+export function TeacherWorkspace({ client, schoolId, schoolName, membershipId, onBack, onOpenScanner }: Props) {
   const [classes, setClasses] = useState<SchoolClass[]>([]);
   const [students, setStudents] = useState<Student[]>([]);
   const [attendance, setAttendance] = useState<Record<string, AttendanceEvent>>({});
@@ -125,12 +125,12 @@ export function TeacherWorkspace({ client, schoolId, schoolName, membershipId, o
       </div>
       <button className="secondary-button" type="button" onClick={() => void load()} disabled={loading}><RefreshCw size={15}/> Refresh</button>
     </div>
-    {error && <p className="form-error" role="alert">{error}</p>}
+    <section className="teacher-scan-card"><span className="teacher-scan-icon"><QrCode size={23}/></span><div><h2>Scan student QR</h2><p>Record student arrival, verify departure and confirm authorised pickup.</p><button type="button" className="teacher-scan-action" onClick={onOpenScanner}>Open scanner</button></div></section>\n    {error && <p className="form-error" role="alert">{error}</p>}
     {notice && <p className="student-notice" role="status">{notice}</p>}
     {loading ? <p className="empty-state">Loading your class registers…</p> : classes.length === 0 ? (
       <div className="teacher-empty"><BookOpen size={30}/><h2>No class assigned yet</h2><p>Ask your School Admin to create a class and assign it to your teacher account. Once assigned, it will appear here automatically.</p></div>
     ) : <>
-      <div className="teacher-class-summary"><article><span>Assigned classes</span><strong>{classes.length}</strong></article><article><span>Students in your classes</span><strong>{students.filter(item => item.active).length}</strong></article></div>
+      <div className="teacher-section-label">Class Teacher Workspace</div>\n      <div className="teacher-class-summary"><article><span>Assigned classes</span><strong>{classes.length}</strong></article><article><span>Students in your classes</span><strong>{students.filter(item => item.active).length}</strong></article></div>
       <div className="teacher-class-tabs">{classes.map(item => <button type="button" key={item.id} className={selectedClassId === item.id ? 'active' : ''} onClick={() => setSelectedClassId(item.id)}>{item.class_name}{item.level ? ' · ' + item.level : ''}<span>{students.filter(s => s.class_id === item.id).length}</span></button>)}</div>
       {selectedClass && <section className="teacher-register-panel">
         <div className="teacher-register-heading"><div><p className="eyebrow">CLASS REGISTER</p><h2>{selectedClass.class_name}{selectedClass.level ? ' · ' + selectedClass.level : ''}</h2><p className="muted">{visibleStudents.length} students · {todayPresentCount} currently present today · Attendance syncs live from the gate</p></div><button className="primary-button" type="button" onClick={() => { setShowForm(v => !v); setError(''); setNotice(''); }}><Plus size={16}/>{showForm ? 'Close' : 'Add student'}</button></div>
