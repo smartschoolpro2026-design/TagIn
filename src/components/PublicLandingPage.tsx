@@ -1,4 +1,4 @@
-import {ArrowRight,Award,Bell,BusFront,CalendarDays,CheckCircle2,HeartHandshake,LockKeyhole,Users,MessageCircle,Mail,ChevronDown} from 'lucide-react';
+import {ArrowRight,Award,Bell,BusFront,CalendarDays,CheckCircle2,HeartHandshake,LockKeyhole,Users,MessageCircle,ChevronDown} from 'lucide-react';
 export function PublicLandingPage(){
  return <main className="public-site" id="top">
   <header className="public-nav"><a className="public-brand" href="#top" aria-label="TagIn home"><img className="public-brand-logo" src="/tagin-logo.svg" alt="TagIn"/></a><nav aria-label="Main navigation"><a href="#platform">Platform</a><a href="#about">About</a><a href="#schools">For schools</a><a href="#faqs">FAQs</a><a href="#contact">Contact</a></nav></header>
