@@ -3908,3 +3908,57 @@ body .workspace-shell .workspace-topbar .workspace-topbar-section{
 .public-site .public-menu{margin-left:0}
 @media(min-width:701px){.public-site .public-menu{display:none!important}.public-site .public-desktop-nav{display:flex!important}}
 @media(max-width:700px){.public-site .public-desktop-nav{display:none!important}.public-site .public-menu{display:block!important;margin-left:auto}.public-site .public-nav{justify-content:space-between}}
+
+
+/* Landing-page typography: clearer reading sizes on desktop and mobile. */
+.public-site .public-kicker{font-size:12px!important;line-height:1.45;letter-spacing:1.35px}
+.public-site .public-hero-copy>p{font-size:17px!important;line-height:1.75}
+.public-site .public-section-heading>p,
+.public-site .public-security p,
+.public-site .public-school-band p,
+.public-site .public-live-demo-copy p,
+.public-site .public-how-grid p,
+.public-site .public-benefit-grid p{font-size:15px!important;line-height:1.75}
+.public-site .public-proof p{font-size:14px!important;line-height:1.65}
+.public-site .public-feature-grid h3,
+.public-site .public-how-grid h3,
+.public-site .public-benefit-grid h3{font-size:17px!important;line-height:1.4}
+.public-site .public-feature-grid article p{font-size:14px!important;line-height:1.7}
+.public-site .public-school-band h2,
+.public-site .public-security h2{font-size:clamp(30px,3.3vw,38px)!important;line-height:1.2}
+.public-site .public-role-list span{font-size:13px!important;line-height:1.5}
+.public-site .public-faq-list summary{font-size:17px!important;line-height:1.55}
+.public-site .public-faq-list details p{font-size:15.5px!important;line-height:1.75}
+.public-site .public-contact p{font-size:17px!important;line-height:1.75}
+.public-site .public-contact-actions>a{font-size:15px!important}
+.public-site .public-footer-copy nav a,
+.public-site .public-social-link{font-size:14px!important}
+.public-site .public-footer-copy small{font-size:13px!important}
+.public-site .public-desktop-nav a{font-size:14px!important}
+@media(max-width:700px){
+ .public-site .public-hero h1{font-size:clamp(40px,10.5vw,48px)!important;line-height:1.1;letter-spacing:-1.5px}
+ .public-site .public-hero-copy>p{font-size:16px!important;line-height:1.75}
+ .public-site .public-section-heading h2{font-size:clamp(32px,8.5vw,39px)!important;line-height:1.15}
+ .public-site .public-section-heading>p,
+ .public-site .public-security p,
+ .public-site .public-school-band p,
+ .public-site .public-live-demo-copy p,
+ .public-site .public-how-grid p,
+ .public-site .public-benefit-grid p,
+ .public-site .public-feature-grid article p{font-size:14.5px!important;line-height:1.7}
+ .public-site .public-feature-grid h3,
+ .public-site .public-how-grid h3,
+ .public-site .public-benefit-grid h3{font-size:16px!important}
+ .public-site .public-proof p{font-size:14px!important}
+ .public-site .public-role-list span{font-size:13px!important}
+ .public-site .public-faq-list summary{font-size:16.5px!important}
+ .public-site .public-faq-list details p{font-size:15px!important}
+ .public-site .public-contact h2{font-size:clamp(29px,8vw,36px)!important;line-height:1.18}
+ .public-site .public-contact p{font-size:15.5px!important}
+ .public-site .public-footer-copy nav a,
+ .public-site .public-social-link{font-size:14px!important}
+}
+@media(max-width:380px){
+ .public-site .public-hero h1{font-size:39px!important}
+ .public-site .public-hero-copy>p{font-size:15.5px!important}
+}
