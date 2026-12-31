@@ -3354,3 +3354,123 @@ body .workspace-shell .workspace-topbar .workspace-topbar-section{
 /* Keep the WhatsApp sign-up links visually consistent with TagIn's primary actions. */
 .public-site a.public-signup-button{color:#fff;text-decoration:none;cursor:pointer}
 .public-site a.public-signup-button:focus-visible{outline:3px solid #78a98a;outline-offset:3px}
+
+
+/* Landing page finishing pass: fixed-in-view navigation and consistent frame alignment. */
+.public-site {
+  width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+.public-site *,
+.public-site *::before,
+.public-site *::after {
+  box-sizing: border-box;
+}
+.public-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  min-height: 76px;
+  height: auto;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  background: rgba(250, 251, 255, .94) !important;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.public-nav > *,
+.public-nav nav,
+.public-brand {
+  min-width: 0;
+}
+.public-nav nav {
+  align-items: center;
+  flex-wrap: wrap;
+}
+.public-site section,
+.public-site footer,
+.public-site .public-hero-copy,
+.public-site .public-preview,
+.public-site .public-section-heading,
+.public-site .public-feature-grid article,
+.public-site .public-school-band > *,
+.public-site .public-security > *,
+.public-site .preview-window,
+.public-site .preview-body,
+.public-site .preview-cards article {
+  min-width: 0;
+}
+.public-site h1,
+.public-site h2,
+.public-site h3,
+.public-site p,
+.public-site small,
+.public-site strong,
+.public-site span,
+.public-site a {
+  overflow-wrap: anywhere;
+}
+.public-hero-copy > p,
+.public-section-heading > p,
+.public-security p,
+.public-school-band p,
+.public-proof p,
+.public-feature-grid article p {
+  max-width: 100%;
+  text-align: left;
+}
+.public-feature-grid article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+.preview-cards article {
+  text-align: left;
+}
+.public-security > div:nth-child(2) {
+  min-width: 0;
+}
+@media (max-width: 700px) {
+  .public-nav {
+    min-height: 65px;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .public-hero,
+  .public-platform,
+  .public-school-band,
+  .public-security,
+  .public-footer {
+    width: 100%;
+    min-width: 0;
+  }
+  .public-hero-copy,
+  .public-section-heading,
+  .public-school-band > div,
+  .public-security > div:nth-child(2) {
+    width: 100%;
+    min-width: 0;
+  }
+  .public-hero h1 {
+    max-width: 100%;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  .public-preview {
+    width: 100%;
+    max-width: 100%;
+  }
+  .preview-cards article {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .public-proof {
+    text-align: left;
+  }
+  .public-security {
+    align-items: start;
+  }
+}
