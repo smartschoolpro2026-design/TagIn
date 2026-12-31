@@ -2728,3 +2728,174 @@ body .workspace-shell .workspace-topbar .workspace-topbar-section{
 .notification-push-settings .push-browser-help p{font-size:10px}
 @media(max-width:700px){.notification-bell-button{width:32px;height:32px;border-radius:9px}.notification-bell-button svg{width:17px;height:17px}}
 
+
+
+/* Premium glass theme: public landing page and school login.
+   Scoped to these two public entry surfaces; workspace styling is untouched. */
+.public-site,
+.school-portal-shell {
+  color: #f7f6ff;
+  background:
+    radial-gradient(circle at 85% 30%, rgba(176,138,122,.34), transparent 40%),
+    radial-gradient(circle at 15% 8%, rgba(91,83,168,.72), transparent 45%),
+    #100f16;
+}
+.public-site .public-nav,
+.public-site .public-hero,
+.public-site .public-proof,
+.public-site .public-platform,
+.public-site .public-school-band,
+.public-site .public-security,
+.public-site .public-footer {
+  color: #f7f6ff;
+  background: transparent;
+  border-color: rgba(255,255,255,.16);
+}
+.public-site h1,
+.public-site h2,
+.public-site h3,
+.public-site .public-brand,
+.public-site .public-brand strong,
+.public-site .public-nav a {
+  color: #fff;
+}
+.public-site .public-hero-copy p,
+.public-site .public-section-heading p,
+.public-site .public-proof p,
+.public-site .public-platform p,
+.public-site .public-school-band p,
+.public-site .public-security p,
+.public-site .public-footer p,
+.public-site li,
+.public-site small {
+  color: #d9d6e8;
+}
+.public-site .public-feature-grid article,
+.public-site .public-role-list > *,
+.public-site .public-school-band,
+.public-site .public-security {
+  color: #f7f6ff;
+  background: rgba(255,255,255,.085);
+  border: 1px solid rgba(255,255,255,.19);
+  border-radius: 24px;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.public-site .public-feature-grid article h3,
+.public-site .public-feature-grid article strong,
+.public-site .public-role-list > * h3,
+.public-site .public-role-list > * strong {
+  color: #fff;
+}
+.public-site .public-primary,
+.public-site .public-nav-signin,
+.school-portal-shell .school-portal-submit {
+  color: #171528;
+  background: linear-gradient(100deg,#aaa4ff 0%,#f7f4ff 54%,#ffb16b 100%);
+  border: 0;
+  border-radius: 999px;
+}
+.public-site .public-primary *,
+.public-site .public-nav-signin *,
+.school-portal-shell .school-portal-submit * {
+  color: #171528;
+}
+.public-site .public-secondary {
+  color: #f4f1ff;
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 999px;
+}
+.school-portal-shell .school-portal-card {
+  color: #f7f6ff;
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: 30px;
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 30px 80px rgba(0,0,0,.42);
+}
+.school-portal-shell .school-portal-card h1,
+.school-portal-shell .school-portal-card h2,
+.school-portal-shell .school-portal-card p,
+.school-portal-shell .school-portal-card label,
+.school-portal-shell .school-portal-card small,
+.school-portal-shell .school-portal-card strong {
+  color: #f7f6ff;
+}
+.school-portal-shell .school-portal-card input:not([type="checkbox"]) {
+  color: #171528;
+  background: #fff;
+  border-radius: 999px;
+}
+.school-portal-shell .school-portal-forgot,
+.school-portal-shell .school-portal-footer,
+.school-portal-shell .school-portal-footer * {
+  color: #d9d6e8;
+}
+.school-portal-shell .school-portal-error {
+  color: #ffe5e5;
+  background: rgba(125,20,35,.32);
+  border: 1px solid rgba(255,170,180,.42);
+  border-radius: 10px;
+}
+.public-site h1 em,
+.public-site h2 em {
+  color: #d8d1ff;
+  background: linear-gradient(100deg,#c7c1ff 0%,#fff 52%,#ffc18b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.public-site .public-preview {
+  background: rgba(255,255,255,.10);
+  border-color: rgba(255,255,255,.24);
+}
+.public-site .public-preview .preview-float,
+.public-site .public-preview .preview-float * {
+  color: #171528;
+}
+.public-site .public-brand-logo {
+  padding: 4px 8px;
+  background: #fff;
+  border-radius: 12px;
+}
+.public-site .public-feature-grid article > span,
+.public-site .public-feature-grid article > span * {
+  color: #7770df;
+}
+.public-site .public-trust-line,
+.public-site .public-trust-line *,
+.public-site .public-secondary {
+  color: #e9e6f7;
+}
+.school-portal-shell .school-portal-password {
+  overflow: hidden;
+  background: #f4f4f6;
+  border: 0;
+  border-radius: 999px;
+}
+.school-portal-shell .school-portal-password input {
+  color: #171528;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.school-portal-shell .school-portal-password button {
+  color: #5149ad;
+  background: transparent;
+}
+.school-portal-shell .forgot-password-link {
+  color: #d4ceff;
+}
+@media (max-width: 600px) {
+  .school-portal-shell .school-portal-card {
+    border-radius: 24px;
+  }
+  .public-site .public-feature-grid article,
+  .public-site .public-role-list > *,
+  .public-site .public-school-band,
+  .public-site .public-security {
+    border-radius: 18px;
+  }
+}
