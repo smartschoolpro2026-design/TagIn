@@ -3631,3 +3631,101 @@ body .workspace-shell .workspace-topbar .workspace-topbar-section{
     margin-top: 8px;
   }
 }
+
+
+/* Complete public landing-page sections: about, FAQ, contact and footer. */
+.public-about,
+.public-faq,
+.public-contact {
+  width: min(1140px, calc(100% - 64px));
+  margin: 76px auto;
+}
+.public-about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+.public-about-copy p,
+.public-contact p {
+  color: #68718a;
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 0 0 14px;
+}
+.public-faq {
+  display: grid;
+  grid-template-columns: minmax(220px, .8fr) minmax(0, 1.2fr);
+  gap: 48px;
+  align-items: start;
+}
+.public-faq-list { min-width: 0; }
+.public-faq-list details {
+  border-bottom: 1px solid #d9deeb;
+  padding: 18px 0;
+}
+.public-faq-list details:first-child { border-top: 1px solid #d9deeb; }
+.public-faq-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: #202544;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.5;
+  cursor: pointer;
+  list-style: none;
+}
+.public-faq-list summary::-webkit-details-marker { display: none; }
+.public-faq-list summary svg { flex: 0 0 auto; transition: transform .2s ease; }
+.public-faq-list details[open] summary svg { transform: rotate(180deg); }
+.public-faq-list details p {
+  color: #68718a;
+  font-size: 14px;
+  line-height: 1.75;
+  margin: 12px 30px 0 0;
+}
+.public-contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, .8fr);
+  gap: 40px;
+  align-items: center;
+  padding: 38px;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #f0efff, #eef9f8);
+}
+.public-contact h2 { color: #202544; }
+.public-contact-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-width: 0; }
+.public-contact-actions .public-primary { width: 100%; justify-content: center; gap: 10px; }
+.public-contact-actions > span { display: inline-flex; align-items: center; gap: 8px; color: #59627b; font-size: 14px; }
+.public-footer { align-items: flex-start; gap: 24px; }
+.public-footer-copy { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.public-footer-copy nav { display: flex; flex-wrap: wrap; gap: 18px; }
+.public-footer-copy nav a,
+.public-social-link { color: #59627b; font-size: 13px; text-decoration: none; }
+.public-social-link { display: inline-flex; align-items: center; gap: 7px; }
+.public-footer-copy small { color: #858da2; font-size: 12px; }
+@media (max-width: 700px) {
+  .public-about,
+  .public-faq,
+  .public-contact {
+    width: calc(100% - 40px);
+    max-width: 100%;
+    margin: 48px auto;
+    min-width: 0;
+  }
+  .public-about,
+  .public-faq,
+  .public-contact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .public-about-copy p,
+  .public-contact p { font-size: 14px; }
+  .public-contact { padding: 24px 20px; }
+  .public-contact-actions .public-primary { min-height: 54px; }
+  .public-footer { flex-direction: column; align-items: flex-start; }
+  .public-footer-copy { align-items: flex-start; width: 100%; }
+  .public-footer-copy nav { gap: 14px; }
+}
