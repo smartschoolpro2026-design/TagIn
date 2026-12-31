@@ -3736,3 +3736,144 @@ body .workspace-shell .workspace-topbar .workspace-topbar-section{
 .public-social-placeholder svg { width:17px; height:17px; }
 .public-social-link { display:inline-flex; align-items:center; gap:7px; }
 @media (max-width:700px) { .public-social-links { gap:12px; } }
+
+
+/* Public navigation: persistent, full-width header with direct section links. */
+.public-site .public-nav {
+  max-width: none !important;
+  width: 100%;
+  min-height: 76px;
+  padding: 12px clamp(18px, 4vw, 48px);
+  border-bottom: 1px solid #e1e5ef;
+}
+.public-site .public-nav nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: clamp(14px, 2.8vw, 32px);
+}
+.public-site .public-nav nav a {
+  color: #46516e;
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .18s ease;
+}
+.public-site .public-nav nav a:hover,
+.public-site .public-nav nav a:focus-visible {
+  color: #315f9b;
+}
+.public-site section[id],
+.public-site main[id] {
+  scroll-margin-top: 92px;
+}
+.public-site .public-whatsapp-social {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #858da2;
+  border: 1px solid #d9deeb;
+  border-radius: 50%;
+  background: rgba(255,255,255,.55);
+}
+.public-site .public-whatsapp-social svg {
+  width: 17px;
+  height: 17px;
+}
+@media (max-width: 700px) {
+  .public-site .public-nav {
+    min-height: 0;
+    padding: 10px 14px;
+    gap: 12px;
+  }
+  .public-site .public-nav nav {
+    gap: 8px 15px;
+  }
+  .public-site .public-nav nav a {
+    font-size: 11px;
+  }
+}
+
+
+/* Clean landing header with a single top-right expandable navigation control. */
+.public-site .public-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+}
+.public-site .public-menu {
+  position: relative;
+  margin-left: auto;
+  z-index: 120;
+}
+.public-site .public-menu > summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid #d9deeb;
+  border-radius: 10px;
+  color: #263451;
+  background: #fff;
+  cursor: pointer;
+  list-style: none;
+  transition: background .18s ease, border-color .18s ease;
+}
+.public-site .public-menu > summary::-webkit-details-marker { display: none; }
+.public-site .public-menu > summary:hover,
+.public-site .public-menu[open] > summary {
+  background: #f1f4fa;
+  border-color: #b9c5df;
+}
+.public-site .public-menu > summary:focus-visible {
+  outline: 3px solid rgba(49,95,155,.28);
+  outline-offset: 3px;
+}
+.public-site .public-menu > nav {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  width: min(260px, calc(100vw - 32px));
+  padding: 8px;
+  border: 1px solid #dce2ee;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 14px 38px rgba(26, 39, 68, .16);
+}
+.public-site .public-menu > nav a {
+  display: block;
+  padding: 13px 14px;
+  border-radius: 8px;
+  color: #34415f;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: normal;
+}
+.public-site .public-menu > nav a:hover,
+.public-site .public-menu > nav a:focus-visible {
+  color: #244f86;
+  background: #f0f3f9;
+  outline: none;
+}
+@media (max-width: 700px) {
+  .public-site .public-nav {
+    min-height: 64px;
+    padding: 9px 16px;
+  }
+  .public-site .public-menu > summary {
+    width: 44px;
+    height: 44px;
+  }
+}
