@@ -3729,3 +3729,10 @@ body .workspace-shell .workspace-topbar .workspace-topbar-section{
   .public-footer-copy { align-items: flex-start; width: 100%; }
   .public-footer-copy nav { gap: 14px; }
 }
+
+
+.public-social-links { display:flex; flex-wrap:wrap; align-items:center; gap:14px; }
+.public-social-placeholder { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border:1px solid #d9deeb; border-radius:50%; color:#858da2; background:rgba(255,255,255,.55); opacity:.72; }
+.public-social-placeholder svg { width:17px; height:17px; }
+.public-social-link { display:inline-flex; align-items:center; gap:7px; }
+@media (max-width:700px) { .public-social-links { gap:12px; } }
