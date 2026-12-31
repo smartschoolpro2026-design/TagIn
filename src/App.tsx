@@ -56,7 +56,8 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [isOnline, setIsOnline] = useState(() => navigator.onLine);
   const [accountReload, setAccountReload] = useState(0);
-  const [showSignIn, setShowSignIn] = useState(() => window.location.pathname === '/signin');
+  const [isAdminRoute, setIsAdminRoute] = useState(() => window.location.pathname === '/admin');
+  const [showSignIn, setShowSignIn] = useState(() => window.location.pathname === '/admin' || window.location.pathname === '/signin');
   const [isQrEntry, setIsQrEntry] = useState(() => window.location.pathname === '/scan');
   const [schoolPortalSlug] = useState(() => { const parts = window.location.pathname.split('/').filter(Boolean); return parts[0] === 's' && /^[a-z0-9-]+$/.test(parts[1] ?? '') ? parts[1] : ''; });
   const [roleMode, setRoleMode] = useState<'choose'|'staff'|'parent'|''>('');
@@ -208,12 +209,12 @@ export default function App() {
     // Keep a same-page history entry so Android's hardware Back button is
     // handled by TagIn instead of immediately leaving the app on first entry.
     const navigationUrl = currentView === 'signin'
-      ? (schoolPortalSlug ? `/s/${schoolPortalSlug}/` : '/signin')
-      : currentView === 'home' || window.location.pathname === '/signin'
+      ? (schoolPortalSlug ? `/s/${schoolPortalSlug}/` : isAdminRoute ? '/admin' : '/signin')
+      : currentView === 'home' || window.location.pathname === '/signin' || window.location.pathname === '/admin'
         ? '/'
         : window.location.href;
     if (!navigationReady.current) {
-      const rootState = { taginNavigation: true, view: currentView, guard: true };
+      const rootState = { taginNavigation: true, view: currentView, guard: true, adminRoute: isAdminRoute };
       window.history.replaceState(rootState, '', navigationUrl);
       window.history.pushState(rootState, '', navigationUrl);
       navigationReady.current = true;
@@ -223,7 +224,7 @@ export default function App() {
       restoringNavigation.current = false;
       return;
     }
-    window.history.pushState({ taginNavigation: true, view: currentView }, '', navigationUrl);
+    window.history.pushState({ taginNavigation: true, view: currentView, adminRoute: isAdminRoute }, '', navigationUrl);
   }, [currentView]);
 
   useEffect(() => {
@@ -237,8 +238,8 @@ export default function App() {
           restoringNavigation.current = true;
           setShowSchoolManagement(rootView === 'school-management');
           setActiveWorkspace(rootView === 'dashboard' || rootView === 'home' || rootView === 'signin' || rootView === 'school-management' ? '' : rootView as typeof activeWorkspace);
-          if (rootView === 'signin') setShowSignIn(true);
-          else if (rootView === 'home') setShowSignIn(false);
+          if (rootView === 'signin') { setShowSignIn(true); setIsAdminRoute(window.location.pathname === '/admin'); }
+          else if (rootView === 'home') { setShowSignIn(false); setIsAdminRoute(false); }
         } else {
           const rootState = { taginNavigation: true, view: currentView, guard: true };
           window.history.pushState(rootState, '', window.location.href);
@@ -249,8 +250,8 @@ export default function App() {
       const view = state.view ?? 'home';
       setShowSchoolManagement(view === 'school-management');
       setActiveWorkspace(view === 'dashboard' || view === 'home' || view === 'signin' || view === 'school-management' ? '' : view as typeof activeWorkspace);
-      if (view === 'signin') setShowSignIn(true);
-      else if (view === 'home') setShowSignIn(false);
+      if (view === 'signin') { setShowSignIn(true); setIsAdminRoute(window.location.pathname === '/admin'); }
+      else if (view === 'home') { setShowSignIn(false); setIsAdminRoute(false); }
     };
     window.addEventListener('popstate', handleBack);
     return () => window.removeEventListener('popstate', handleBack);
@@ -526,10 +527,12 @@ export default function App() {
   if (loading) return <main className="auth-shell"><Brand /><div className="loading-card">Loading your secure school workspace…</div></main>;
 
   if (!session && schoolPortalSlug) return <SchoolPortalLogin client={client!} slug={schoolPortalSlug} />;
-  if (!session && !showSignIn) return <PublicLandingPage onSignIn={() => setShowSignIn(true)} />;
+  if (!session && !showSignIn) return <PublicLandingPage />;
   if (!session) {
-    return <main className="auth-shell"><button className="login-home-link" type="button" onClick={() => setShowSignIn(false)}>← Back to TagIn home</button><section className="auth-card"><div className="auth-brand-mark"><img src="/tagin-logo.svg" alt="TagIn" /></div><form className="auth-form" onSubmit={signIn}><label htmlFor="phone">Phone number</label><input id="phone" type="tel" autoComplete="tel" placeholder="08012345678" inputMode="tel" value={phone} onChange={(event) => setPhone(event.target.value)} required /><label htmlFor="password">Password</label><div className="password-field"><input id="password" type={showPassword ? "text" : "password"} autoComplete="current-password" placeholder="Enter your password" value={password} onChange={(event) => setPassword(event.target.value)} required /><button className="password-toggle" type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword}>{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}<span>{showPassword ? "Hide" : "Show"}</span></button></div>{error && <p className="form-error" role="alert">{error}</p>}<button className="primary-button" type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'} <ArrowRight size={17} /></button></form><p className="login-reset-note">Need help signing in? <button type="button" className="forgot-password-link" onClick={() => setError("Password recovery is managed securely by your school. Please contact your school administrator with your registered phone number. Never share your current password.")}>Forgot password?</button></p></section><p className="security-note"><ShieldCheck size={14} /> Your school data is protected by role-based access controls.</p><TagInAuthFooter /></main>;
+    return <main className="auth-shell"><button className="login-home-link" type="button" onClick={() => { setShowSignIn(false); setIsAdminRoute(false); }}>← Back to TagIn home</button><section className="auth-card"><div className="auth-brand-mark"><img src="/tagin-logo.svg" alt="TagIn" /></div>{isAdminRoute && <><p className="eyebrow">PLATFORM ADMINISTRATOR</p><h1>Sign in to TagIn administration.</h1></>}<form className="auth-form" onSubmit={signIn}><label htmlFor="phone">Phone number</label><input id="phone" type="tel" autoComplete="tel" placeholder="08012345678" inputMode="tel" value={phone} onChange={(event) => setPhone(event.target.value)} required /><label htmlFor="password">Password</label><div className="password-field"><input id="password" type={showPassword ? "text" : "password"} autoComplete="current-password" placeholder="Enter your password" value={password} onChange={(event) => setPassword(event.target.value)} required /><button className="password-toggle" type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword}>{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}<span>{showPassword ? "Hide" : "Show"}</span></button></div>{error && <p className="form-error" role="alert">{error}</p>}<button className="primary-button" type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'} <ArrowRight size={17} /></button></form><p className="login-reset-note">Need help signing in? <button type="button" className="forgot-password-link" onClick={() => setError("Password recovery is managed securely by your school. Please contact your school administrator with your registered phone number. Never share your current password.")}>Forgot password?</button></p></section><p className="security-note"><ShieldCheck size={14} /> Your school data is protected by role-based access controls.</p><TagInAuthFooter /></main>;
   }
+  if (isAdminRoute && profile && profile.platform_role !== 'super_admin') return <main className="auth-shell"><Brand /><section className="auth-card"><div className="auth-icon"><ShieldCheck size={25}/></div><p className="eyebrow">ADMIN ACCESS RESTRICTED</p><h1>This account is not a platform administrator.</h1><p className="muted">The /admin address is reserved for the TagIn platform administrator. Please use your school's own portal to access your school workspace.</p><button className="primary-button" type="button" onClick={signOut}>Sign out <ArrowRight size={17}/></button></section></main>;
+
   if (profile?.must_change_password) {
     return <main className="auth-shell"><Brand /><section className="auth-card"><div className="auth-icon"><ShieldCheck size={25} /></div><p className="eyebrow">SECURITY CHECK</p><h1>Create your new password.</h1><p className="muted">For your protection, change the temporary password before continuing.</p><form className="auth-form" onSubmit={changePassword}><label htmlFor="new-password">New password</label><input id="new-password" type="password" autoComplete="new-password" minLength={12} placeholder="At least 12 characters" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} required />{error && <p className="form-error" role="alert">{error}</p>}<button className="primary-button" type="submit" disabled={busy}>{busy ? 'Updating…' : 'Update password'} <ArrowRight size={17} /></button></form></section></main>;
   }
