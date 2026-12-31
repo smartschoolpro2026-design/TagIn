@@ -3350,3 +3350,7 @@ body .workspace-shell .workspace-topbar .workspace-topbar-section{
  .parent-pickup-form .parent-photo-drop{padding:10px}
 }
 
+
+/* Keep the WhatsApp sign-up links visually consistent with TagIn's primary actions. */
+.public-site a.public-signup-button{color:#fff;text-decoration:none;cursor:pointer}
+.public-site a.public-signup-button:focus-visible{outline:3px solid #78a98a;outline-offset:3px}
