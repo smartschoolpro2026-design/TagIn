@@ -2930,10 +2930,10 @@ body .workspace-shell .workspace-topbar .workspace-topbar-section{
 }
 
 
-/* Keep the school identity readable on the light portal login card. */
+/* Match the premium dark-glass school login reference: keep the school name bright white. */
 .school-portal-shell .school-portal-identity h1 {
-  color: #26324a !important;
-  -webkit-text-fill-color: #26324a !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
   opacity: 1 !important;
-  text-shadow: none !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.18) !important;
 }
