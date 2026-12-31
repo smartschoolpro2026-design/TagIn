@@ -3333,3 +3333,19 @@ body .workspace-shell .workspace-topbar .workspace-topbar-section{
     margin-bottom: 10px !important;
   }
 }
+
+
+/* Keep the parent Assign Pickup form and every field inside its panel */
+.parent-pickup-form{width:100%;max-width:100%;min-width:0;grid-template-columns:minmax(0,1fr)}
+.parent-pickup-form>*{min-width:0;max-width:100%}
+.parent-pickup-form>label{width:100%;min-width:0}
+.parent-pickup-form input:not([type=file]),
+.parent-pickup-form select{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%}
+.parent-pickup-form .parent-photo-drop{box-sizing:border-box;width:100%;min-width:0;max-width:100%}
+.parent-pickup-form .parent-photo-drop>span{min-width:0;max-width:100%;flex-wrap:wrap;overflow-wrap:anywhere}
+.parent-pickup-form .parent-photo-drop input{display:block;width:100%;min-width:0;max-width:100%}
+@media(max-width:600px){
+ .parent-pickup-section{min-width:0;padding:16px}
+ .parent-pickup-form{padding:13px}
+ .parent-pickup-form .parent-photo-drop{padding:10px}
+}
