@@ -1,12 +1,11 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowRight, Eye, EyeOff } from 'lucide-react';
 import type { SupabaseClient, Session } from '@supabase/supabase-js';
-import { ThemeToggle } from './ThemeToggle';
 
 type SchoolPortal = { id: string; name: string; slug: string; logo_url: string | null; status: 'active' | 'suspended' };
-type Props = { client: SupabaseClient; slug: string; theme: 'light' | 'dark'; onToggleTheme: () => void };
+type Props = { client: SupabaseClient; slug: string };
 
-export function SchoolPortalLogin({ client, slug, theme, onToggleTheme }: Props) {
+export function SchoolPortalLogin({ client, slug }: Props) {
   const [school, setSchool] = useState<SchoolPortal | null>(null);
   const [loading, setLoading] = useState(true);
   const [phone, setPhone] = useState('');
@@ -52,7 +51,6 @@ export function SchoolPortalLogin({ client, slug, theme, onToggleTheme }: Props)
 
   const initials = school?.name.split(/\\s+/).filter(Boolean).slice(0, 2).map(word => word[0]).join('').toUpperCase() || 'S';
   return <main className="school-portal-shell">
-    <ThemeToggle theme={theme} onToggle={onToggleTheme} />
     <section className="school-portal-card">
       {loading ? <div className="school-portal-loading">Loading school portal…</div> : school ? <>
         <header className="school-portal-identity">
