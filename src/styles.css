@@ -3899,3 +3899,12 @@ body .workspace-shell .workspace-topbar .workspace-topbar-section{
 .public-benefit-grid article{padding:19px 17px}
 @media(max-width:800px){.public-benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.public-live-demo{grid-template-columns:1fr;gap:18px}}
 @media(max-width:700px){.public-how,.public-benefits,.public-live-demo{width:calc(100% - 40px);margin:48px auto}.public-how-grid{grid-template-columns:1fr;gap:10px}.public-how-grid article{padding:18px}.public-benefit-grid{grid-template-columns:1fr 1fr;gap:9px}.public-benefit-grid article{padding:16px 13px}.public-benefit-grid h3{font-size:13px}.public-live-demo{padding:22px}.public-video-placeholder{min-height:170px}.public-hero-actions{flex-wrap:wrap;gap:14px}}
+
+
+/* Responsive public navigation: direct links on desktop, hamburger on mobile. */
+.public-site .public-desktop-nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(18px,3vw,36px);margin-left:auto;margin-right:0}
+.public-site .public-desktop-nav a{color:#46516e;text-decoration:none;font-size:13px;font-weight:750;white-space:nowrap;transition:color .18s ease}
+.public-site .public-desktop-nav a:hover,.public-site .public-desktop-nav a:focus-visible{color:#6654bd}
+.public-site .public-menu{margin-left:0}
+@media(min-width:701px){.public-site .public-menu{display:none!important}.public-site .public-desktop-nav{display:flex!important}}
+@media(max-width:700px){.public-site .public-desktop-nav{display:none!important}.public-site .public-menu{display:block!important;margin-left:auto}.public-site .public-nav{justify-content:space-between}}
