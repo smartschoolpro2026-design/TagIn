@@ -119,9 +119,9 @@ export function TeacherWorkspace({ client, schoolId, schoolName, membershipId, o
     <div className="teacher-workspace-heading">
       <div>
         <button className="back-link" type="button" onClick={onBack}><ArrowLeft size={16}/> Back to dashboard</button>
-        <p className="eyebrow">SCHOOL WORKSPACE</p>
-        <h1>Welcome, Teacher.</h1>
-        <p className="muted">{schoolName} · Your assigned classes and live student attendance.</p>
+        <p className="eyebrow">TEACHING WORKSPACE · {schoolName}</p>
+        <h1>My classes</h1>
+        <p className="muted">Your assigned class registers and today’s gate attendance update automatically as students arrive and leave.</p>
       </div>
       <button className="secondary-button" type="button" onClick={() => void load()} disabled={loading}><RefreshCw size={15}/> Refresh</button>
     </div>
@@ -131,7 +131,6 @@ export function TeacherWorkspace({ client, schoolId, schoolName, membershipId, o
     {loading ? <p className="empty-state">Loading your class registers…</p> : classes.length === 0 ? (
       <div className="teacher-empty"><BookOpen size={30}/><h2>No class assigned yet</h2><p>Ask your School Admin to create a class and assign it to your teacher account. Once assigned, it will appear here automatically.</p></div>
     ) : <>
-      <div className="teacher-section-label">Class Teacher Workspace</div>
       <div className="teacher-class-summary"><article><span>Assigned classes</span><strong>{classes.length}</strong></article><article><span>Students in your classes</span><strong>{students.filter(item => item.active).length}</strong></article></div>
       <div className="teacher-class-tabs">{classes.map(item => <button type="button" key={item.id} className={selectedClassId === item.id ? 'active' : ''} onClick={() => setSelectedClassId(item.id)}>{item.class_name}{item.level ? ' · ' + item.level : ''}<span>{students.filter(s => s.class_id === item.id).length}</span></button>)}</div>
       {selectedClass && <section className="teacher-register-panel">
