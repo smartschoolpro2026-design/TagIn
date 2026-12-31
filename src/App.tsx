@@ -623,7 +623,7 @@ export default function App() {
     ) : activeWorkspace === 'staff' && isSchoolAdmin && selectedMembership ? (
       <StaffWorkspace client={client!} schoolId={selectedMembership.school_id} schoolName={schoolName} schoolSlug={selectedMembership.schools?.slug ?? ''} onBack={() => setActiveWorkspace('')} />
     ) : activeWorkspace === 'teacher' && selectedMembership?.role === 'staff' ? (
-      <TeacherWorkspace client={client!} schoolId={selectedMembership.school_id} schoolName={schoolName} membershipId={selectedMembership.id} onBack={() => setActiveWorkspace('')} />
+      <TeacherWorkspace client={client!} schoolId={selectedMembership.school_id} schoolName={schoolName} membershipId={selectedMembership.id} onBack={() => setActiveWorkspace('')} onOpenScanner={() => setActiveWorkspace('attendance-scan')} />
     ) : (activeWorkspace === 'attendance' || activeWorkspace === 'attendance-scan') && selectedMembership && session ? (
       <AttendanceWorkspace client={client!} schoolId={selectedMembership.school_id} schoolName={selectedMembership.schools?.name ?? 'Your school'} actorName={profile.full_name} canCheckIn={canCheckIn} canCheckOut={canCheckOut} startInScanMode={activeWorkspace === 'attendance-scan'} isActive={activeWorkspace === 'attendance' || activeWorkspace === 'attendance-scan'} onBack={() => setActiveWorkspace('')} />
     ) : activeWorkspace === 'students-advanced' && isSchoolAdmin && selectedMembership && session ? (
