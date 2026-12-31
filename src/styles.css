@@ -3736,3 +3736,64 @@ body .workspace-shell .workspace-topbar .workspace-topbar-section{
 .public-social-placeholder svg { width:17px; height:17px; }
 .public-social-link { display:inline-flex; align-items:center; gap:7px; }
 @media (max-width:700px) { .public-social-links { gap:12px; } }
+
+
+/* Public navigation: persistent, full-width header with direct section links. */
+.public-site .public-nav {
+  max-width: none !important;
+  width: 100%;
+  min-height: 76px;
+  padding: 12px clamp(18px, 4vw, 48px);
+  border-bottom: 1px solid #e1e5ef;
+}
+.public-site .public-nav nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: clamp(14px, 2.8vw, 32px);
+}
+.public-site .public-nav nav a {
+  color: #46516e;
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .18s ease;
+}
+.public-site .public-nav nav a:hover,
+.public-site .public-nav nav a:focus-visible {
+  color: #315f9b;
+}
+.public-site section[id],
+.public-site main[id] {
+  scroll-margin-top: 92px;
+}
+.public-site .public-whatsapp-social {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #858da2;
+  border: 1px solid #d9deeb;
+  border-radius: 50%;
+  background: rgba(255,255,255,.55);
+}
+.public-site .public-whatsapp-social svg {
+  width: 17px;
+  height: 17px;
+}
+@media (max-width: 700px) {
+  .public-site .public-nav {
+    min-height: 0;
+    padding: 10px 14px;
+    gap: 12px;
+  }
+  .public-site .public-nav nav {
+    gap: 8px 15px;
+  }
+  .public-site .public-nav nav a {
+    font-size: 11px;
+  }
+}
